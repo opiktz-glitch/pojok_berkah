@@ -3,12 +3,15 @@
 Landing site and PHP CMS for the Pojok Berkah service directory.
 
 > ⚠️ **INI ADALAH README ROOT** — untuk pengguna & admin (Bahasa Inggris).
-> Full documentation (Indonesian) is available in [`docs/INDEX-DOKUMEN.md`](docs/INDEX-DOKUMEN.md):
-> - [01 — System Guide & Architecture](docs/01-panduan-sistem.md)
-> - [02 — CMS User Guide & API Documentation](docs/02-panduan-pengguna-cms.md)
-> - [03 — Contribution & Coding Standards](docs/03-panduan-kontribusi-style.md)
-> - [04 — Development Roadmap](docs/04-roadmap.md)
+> Full development documentation (Indonesian) is available in [`docs/DEVELOPMENT.md`](docs/DEVELOPMENT.md).
+>
+> Project references:
+> - [Development Guide](docs/DEVELOPMENT.md)
+> - [Development Roadmap](docs/ROADMAP.md)
 > - [CHANGELOG](docs/CHANGELOG.md)
+> - [Security](docs/SECURITY.md)
+> - [SEO](docs/SEO.md)
+> - [UI/UX](docs/UI.md)
 
 ## Requirements
 

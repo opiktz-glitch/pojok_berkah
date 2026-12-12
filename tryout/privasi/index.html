@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#F4F8FC">
+<title>Draf Kebijakan Privasi Tryout TKA | Pojok Berkah</title>
+<meta name="description" content="Draf kebijakan privasi Tryout TKA Pojok Berkah. Rincian pengelolaan data harus dikonfirmasi sebelum dokumen ini berlaku.">
+<link rel="canonical" href="https://pojokberkah.online/tryout/privasi/">
+<meta name="robots" content="noindex, nofollow">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Draf Kebijakan Privasi Tryout TKA | Pojok Berkah">
+<meta property="og:description" content="Draf privasi Tryout TKA yang masih perlu ditinjau dan dilengkapi.">
+<meta property="og:url" content="https://pojokberkah.online/tryout/privasi/">
+<meta property="og:site_name" content="Pojok Berkah">
+<link rel="icon" type="image/png" sizes="32x32" href="../../assets/icons/favicon-32x32.png">
+<link rel="icon" href="../../assets/icons/favicon.ico" sizes="any">
+<link rel="stylesheet" href="../../assets/css/design-tokens.css?v=20261212-5">
+<link rel="stylesheet" href="../../assets/css/components.css?v=20261212-6">
+<link rel="stylesheet" href="../tryout.css?v=20261212-1">
+</head>
+<body>
+<header class="tryout-header">
+  <div class="tryout-wrap tryout-top">
+    <a class="tryout-brand" href="../"><span class="tryout-brand-mark" aria-hidden="true">P</span><span>Pojok Berkah<small>Tryout TKA</small></span></a>
+    <nav class="tryout-nav" aria-label="Navigasi dokumen">
+      <a href="../">Tryout TKA</a>
+      <a href="../bantuan/">Bantuan</a>
+    </nav>
+  </div>
+</header>
+<main class="tryout-wrap tryout-page">
+  <span class="tryout-kicker">Dokumen untuk ditinjau</span>
+  <h1>Draf Kebijakan Privasi Tryout TKA</h1>
+  <p class="tryout-page-lead">Diperbarui 12 Desember 2026. Draf ini disusun dari pemeriksaan kode aplikasi yang tersedia. Kebijakan Privasi Pojok Berkah saat ini hanya menjelaskan situs hub, bukan pemrosesan data di aplikasi ujian.</p>
+  <aside class="draft-notice" aria-label="Status dokumen">
+    <strong>Belum menjadi kebijakan resmi</strong>
+    <p>Deployment produksi, pengaturan penyedia, masa simpan, dan aturan untuk siswa perlu dikonfirmasi oleh pengelola. Jangan mengandalkan halaman ini sebagai pemberitahuan privasi final sebelum peninjauan selesai.</p>
+  </aside>
+  <article class="tryout-prose">
+    <section><h2>1. Pengendali dan ruang lingkup</h2><p>Draf ini membahas aplikasi Tryout TKA. Identitas pihak yang menentukan tujuan pemrosesan data dan hubungan tanggung jawab antara pengelola aplikasi, Pojok Berkah, serta sekolah belum dikonfirmasi. Kebijakan Privasi situs utama Pojok Berkah hanya membahas situs hub dan tidak menggantikan pemberitahuan untuk aplikasi ini.</p></section>
+    <section><h2>2. Data akun dan profil</h2><p>Skema aplikasi yang diperiksa menyimpan nama pengguna, hash kata sandi, nama lengkap bila tersedia, peran, status aktif, waktu pembuatan akun, dan penanda sesi login aktif. Profil siswa dapat mencakup kode siswa, nama, sekolah, tingkat/kelas; profil guru dapat mencakup kode guru, nama, dan sekolah. Model akun saat ini tidak memuat alamat email atau nomor telepon. Registrasi mandiri dan verifikasi email dalam rencana produk belum terverifikasi sebagai fitur aktif.</p></section>
+    <section><h2>3. Data belajar dan aktivitas</h2><p>Aplikasi menyimpan konten soal dan opsi jawaban, termasuk materi atau gambar yang dimasukkan pengelola; jawaban yang dipilih; waktu mulai dan selesai; status pengerjaan; skor dan ringkasan hasil. Untuk attempt tryout juga terdapat penghitung perpindahan tab/jendela. Latihan menyimpan status, urutan soal, jumlah benar/salah/tidak dijawab, dan jawaban latihan. Aplikasi juga memiliki notifikasi dan catatan audit untuk tindakan tertentu oleh admin/guru. Rincian kategori dan masa simpan harus dikonfirmasi terhadap deployment aktif.</p></section>
+    <section><h2>4. Informasi teknis dan penyimpanan di browser</h2><p>Backend membaca alamat dari header proxy <code>X-Real-IP</code> atau <code>X-Forwarded-For</code> untuk pembatasan percobaan login; kegagalan login disimpan sementara di memori proses. Server hosting atau reverse proxy dapat mencatat permintaan teknis sesuai konfigurasi operator. Frontend menyimpan token akses JWT di <code>localStorage</code> browser untuk mempertahankan sesi. Pengelola perlu memeriksa konfigurasi log dan masa simpan aktual pada setiap lingkungan produksi.</p></section>
+    <section><h2>5. Tujuan penggunaan dan pihak yang dapat mengakses</h2><p>Data digunakan untuk autentikasi, pengelolaan akun dan konten, penyelenggaraan tryout/latihan, penyimpanan hasil, laporan, notifikasi, serta keamanan dan pemeliharaan layanan. Fitur aplikasi mengatur akses berdasarkan peran; admin dan guru dapat memiliki akses ke data akademik sesuai fungsi yang tersedia. Batas akses organisasi pada rencana multi-tenant belum terverifikasi sebagai implementasi aktif dan tidak boleh dijanjikan sebelum diuji.</p></section>
+    <section><h2>6. Database dan pemrosesan AI</h2><p>Aplikasi menggunakan PostgreSQL dengan alamat koneksi yang dikonfigurasi operator. Nama penyedia dan lokasi database yang melayani pengguna harus dikonfirmasi untuk deployment produksi. Fitur pembuatan atau analisis soal dapat mengirim teks prompt dan materi yang diberikan pengguna ke provider AI yang dipilih. Ollama dapat berjalan pada mesin yang dikonfigurasi; bila Google Gemini dipilih, permintaan dikirim ke layanan Google. Jangan masukkan data pribadi siswa ke prompt kecuali benar-benar diperlukan dan sudah memperoleh persetujuan serta pengaturan yang sesuai. Pengelola harus mencantumkan provider, pengaturan, dan ketentuan pemrosesannya yang benar-benar digunakan.</p></section>
+    <section><h2>7. Penyedia lain</h2><p>Landing ini memuat font dari Google Fonts. Hosting frontend, backend, database, jaringan pengiriman konten, dan layanan lain dapat berbeda antar deployment. Daftar penyedia, lokasi pemrosesan, dan peran mereka belum diverifikasi di sini; pengelola perlu mencatat konfigurasi produksi yang aktif sebelum menerbitkan kebijakan final.</p></section>
+    <section><h2>8. Retensi, penghapusan, dan permintaan pengguna</h2><p>Belum ada masa retensi umum yang dapat dipastikan dari kode. Penghapusan profil atau akun memiliki batasan bila masih terkait riwayat, attempt, atau konten; tidak ada alur penghapusan akun mandiri yang terverifikasi. Pengelola dan sekolah perlu menetapkan cara mengajukan akses, koreksi, atau penghapusan data, pengecualian yang diperlukan, masa penyimpanan, backup, dan jadwal penghapusan backup.</p></section>
+    <section><h2>9. Pengguna usia sekolah</h2><p>Aplikasi digunakan untuk siswa. Kebijakan usia, dasar pemrosesan, peran sekolah/orang tua/wali, dan pemberitahuan yang sesuai belum ditetapkan oleh draf teknis ini. Pengelola perlu meninjau kewajiban yang berlaku dan menetapkan proses yang sesuai sebelum pendaftaran atau penggunaan publik diperluas.</p></section>
+    <section><h2>10. Keamanan, perubahan, dan kontak</h2><p>Aplikasi menggunakan autentikasi berbasis token dan hash kata sandi, namun tidak ada sistem yang dapat dijanjikan bebas risiko. Untuk pertanyaan sementara, hubungi <a href="mailto:admin@pojokberkah.online">admin@pojokberkah.online</a>; pastikan dahulu alamat tersebut adalah kanal resmi pengelola aplikasi. Isi final perlu menyebut tanggal berlaku, cara pemberitahuan perubahan, dan kontak penanganan permintaan privasi.</p></section>
+  </article>
+</main>
+<footer class="tryout-footer">
+  <div class="tryout-wrap">
+    <div class="tryout-footer-row"><strong>Pojok Berkah · Tryout TKA</strong><a href="mailto:admin@pojokberkah.online">Hubungi tim</a></div>
+    <nav class="tryout-footer-nav" aria-label="Tautan informasi"><a href="../">Tryout TKA</a><a href="../bantuan/">Bantuan</a><a href="../syarat/">Draf Syarat &amp; Ketentuan</a></nav>
+  </div>
+</footer>
+</body>
+</html>

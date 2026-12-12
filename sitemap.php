@@ -47,6 +47,18 @@ echo "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n";
     <priority>0.8</priority>
   </url>
   <url>
+    <loc>https://pojokberkah.online/tryout/</loc>
+    <lastmod><?= htmlspecialchars(sitemapLastmod('tryout/index.html'), ENT_XML1, 'UTF-8') ?></lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://pojokberkah.online/tryout/bantuan/</loc>
+    <lastmod><?= htmlspecialchars(sitemapLastmod('tryout/bantuan/index.html'), ENT_XML1, 'UTF-8') ?></lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.5</priority>
+  </url>
+  <url>
     <loc>https://pojokberkah.online/artikel/</loc>
     <lastmod><?= htmlspecialchars($latestArticleDate !== '' ? $latestArticleDate : sitemapLastmod('artikel.php'), ENT_XML1, 'UTF-8') ?></lastmod>
     <changefreq>weekly</changefreq>

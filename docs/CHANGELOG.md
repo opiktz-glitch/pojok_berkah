@@ -2,13 +2,22 @@
 
 Semua perubahan tercatat dalam file ini. Format berdasarkan [Keep a Changelog](https://keepachangelog.com/id/1.0.0/).
 
+## [Unreleased]
+
+### Ditambahkan
+
+- **Hub Tryout TKA:** Menambahkan landing produk di `/tryout/` dan panduan pengguna di `/tryout/bantuan/`; kartu Tryout pada beranda dan halaman Tentang mengarah ke landing tersebut.
+- **Draf ketentuan TKA:** Menambahkan halaman draf Syarat & Ketentuan dan Kebijakan Privasi yang diberi `noindex` sampai disetujui. Isi draf diselaraskan dengan implementasi TKA yang diperiksa, dengan hal yang belum terkonfirmasi tetap ditandai.
+- **SEO Tryout:** Menambahkan landing dan panduan ke sitemap dinamis; draf legal tidak dimasukkan.
+
 ## [1.1.0] — 17–18 Oktober 2026
 
 ### 🚀 Optimasi SEO Komprehensif & Pembersihan Kode
 
 - **Peta Situs (Sitemap):** Menambahkan URL katalog `/artikel/` dan artikel terbit ke `sitemap.php` dinamis serta `sitemap.xml` statis dengan prioritas dan tanggal terbaru.
 - **Robots.txt & Proteksi Server:** Menerapkan `robots.txt` ultra-clean (Allow: / + deklarasi sitemap) sesuai panduan Google Search Console agar crawler dapat membaca header `X-Robots-Tag: noindex` pada admin dan merayapi gambar unggulan artikel secara mulus, sementara folder privat (`data/`, `docs/`, `_arsip/`) diblokir keras dengan HTTP 404 via `.htaccess`.
-- **Konsolidasi Dokumentasi:** Menyederhanakan 15 file markdown menjadi 5 dokumen inti terstruktur (`01-panduan-sistem.md`, `02-panduan-pengguna-cms.md`, `03-panduan-kontribusi-style.md`, `04-roadmap.md`, `CHANGELOG.md`) dan mengarsipkan proposal lama ke `_arsip/docs_lama/`.
+- **Konsolidasi Dokumentasi:** Menggabungkan panduan sistem, CMS, dan kontribusi menjadi `DEVELOPMENT.md`, mempertahankan roadmap dan changelog sebagai dokumen terpisah, serta mengarsipkan proposal lama ke `_arsip/docs_lama/`.
+- **Dokumentasi Rekomendasi:** Mengganti nama dokumen rekomendasi menjadi `SECURITY.md`, `SEO.md`, dan `UI.md`; status pekerjaan yang belum dijadwalkan dicatat di `ROADMAP.md`.
 - **Meta Robots:** Menambahkan `<meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">` di semua halaman publik (`index.html`, `tentang-kami.html`, `kebijakan-privasi.html`, `syarat-ketentuan.html`, `artikel.php`) dan `noindex, follow` pada artikel 404.
 - **Open Graph & Twitter Cards:** Melengkapi Open Graph dan Twitter Cards pada `artikel.php` (`summary_large_image`, fallback gambar `assets/img/og-image.jpg`, dan teks alt).
 - **Data Terstruktur (Schema.org JSON-LD):**
@@ -16,7 +25,7 @@ Semua perubahan tercatat dalam file ini. Format berdasarkan [Keep a Changelog](h
   - Menerapkan skema `AboutPage` di `tentang-kami.html`, `WebPage` di halaman legal, `Article` di detail artikel, serta `CollectionPage` di katalog artikel.
   - Menambahkan skema **`BreadcrumbList`** di seluruh subhalaman untuk breadcrumb SERP Google.
   - Memperbarui `pbApplyFaq` di `admin/lib/public_render.php` agar schema `FAQPage` di `<head>` ikut ter-update otomatis di server saat admin mengubah FAQ di CMS.
-- **Kompatibilitas PHP 7.4+:** Mengganti operator nullsafe `?->` di `admin/actions/import_artikel.php` dengan pengecekan `if ($node->parentNode !== null)` agar aman dijalankan di hosting PHP lama.
+- **Kompatibilitas PHP 8.0+:** Mengganti operator nullsafe `?->` di `admin/actions/import_artikel.php` dengan pengecekan `if ($node->parentNode !== null)` agar aman dijalankan di InfinityFree PHP 8.3.
 - **Pembersihan Kode & File Sampah:**
   - Menghapus file sampah dan dead code: `.admin.css` (root), `admin/image.php`, `admin/lib/images.php`, dan `docs/artikel-pengenalan-parkir-kamera-otomatis.txt`.
   - Menghapus blok dead code penanganan `$_GET['image']` di `admin/index.php`.
@@ -62,11 +71,11 @@ Semua perubahan tercatat dalam file ini. Format berdasarkan [Keep a Changelog](h
 - `admin/index.php`: tab aktif dirender server via `?tab=` (`$activeTab` + `$validTabs`, default `whatsapp`); link tab jadi `admin.php?tab=...` dengan class `tab-active` dari PHP. Setelah POST, tab relevan dipertahankan via pemetaan `action` → tab (upload `logo` → tab Logo, slot lain → tab Gambar) tanpa input hidden tambahan.
 - `admin/index.php`: blok `<script>` tab jadi enhancement saja (`activate(target, syncUrl)` + `data-tab`, `preventDefault`, `replaceState admin.php?tab=`); tanpa JS, link `?tab=` tetap pindah tab via full reload.
 - `admin/views/tab-faq.php` + `admin/index.php`: tambah FAQ tanpa JS via `?faq_extra=N` (baris kosong, maks 20, hanya saat GET) + tombol link "Tambah baris (tanpa JS)"; hapus item tanpa JS = kosongkan kolom lalu Simpan FAQ. Tombol JS `Tambah pertanyaan`/`Hapus` tetap ada sebagai enhancement.
-- Verifikasi: render `?tab=gambar` OK (link tab, panel gambar aktif, panel WA nonaktif, link FAQ tanpa-JS, komentar enhancement, nol `href="#tab-"`); `php -l` lolos; scan `str_starts_with|str_contains|str_ends_with` di `admin/` bersih (kompatibel PHP 7.4+).
+- Verifikasi: render `?tab=gambar` OK (link tab, panel gambar aktif, panel WA nonaktif, link FAQ tanpa-JS, komentar enhancement, nol `href="#tab-"`); `php -l` lolos; scan `str_starts_with|str_contains|str_ends_with` di `admin/` bersih (kompatibel PHP 8.0+).
 
 ## [1.0.6] — 17 Oktober 2026
 
-### 🐛 Perbaikan Tab Admin Macet di Live (PHP 7 di Hosting)
+### 🐛 Perbaikan Tab Admin Macet di Live (Hosting PHP Lama)
 
 - `admin/lib/normalize.php`: `str_starts_with($digits, '0')` → `strpos($digits, '0') === 0`.
 - `admin/views/tab-logo.php`, `admin/views/tab-gambar.php`: `str_starts_with(...)` → `strpos(...) === 0`.
