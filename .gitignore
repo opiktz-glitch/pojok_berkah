@@ -5,5 +5,8 @@
 /make_icons.py
 # Folder arsip lokal — jangan commit & jangan deploy
 /_arsip/
-# Editor / IDE settings
+# Editor / IDE / local AI tooling
 .vscode/
+/.agents/
+/.clineignore
+/graphify-out/
