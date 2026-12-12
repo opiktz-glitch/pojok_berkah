@@ -63,8 +63,14 @@ jobs:
             **/.git*/**
             **/node_modules/**
             **/.github/**
+            **/.agents/**
+            **/.vscode/**
+            .clineignore
             .gitignore
             README.md
+            docs/**
+            graphify-out/**
+            make_icons.py
             data/storage.php
             data/storage.example.php
             _arsip/**
