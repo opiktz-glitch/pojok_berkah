@@ -15,9 +15,9 @@
         </div>
         <div class="actions">
             <?php if (count($faqItems) < 20): ?>
-                <a class="secondary button" href="admin.php?tab=faq&amp;faq_extra=<?= (int)($faqExtra + 1) ?>">Tambah baris</a>
+                <a class="btn btn-secondary" href="<?= $adminUrlPrefix ?>admin.php?tab=faq&amp;faq_extra=<?= (int)($faqExtra + 1) ?>">Tambah baris</a>
             <?php endif; ?>
-            <button class="primary" type="submit">Simpan FAQ</button>
+            <button type="submit" class="btn btn-primary btn-save" data-loading-text="Menyimpan...">Simpan FAQ</button>
         </div>
         <p class="hint">Baris yang pertanyaan atau jawabannya kosong tidak disimpan. Centang "Hapus saat disimpan" untuk membuang item. Klik "Simpan FAQ" dulu sebelum "Tambah baris" agar isian yang sedang diedit tidak hilang.</p>
     </form>

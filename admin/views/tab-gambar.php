@@ -5,20 +5,17 @@
         <?php foreach ($imageSlots as $slot => $label): ?>
             <?php if ($slot === 'logo') continue; ?>
             <article class="image-card">
-                <?php if ($imageSources[$slot] !== ''): ?>
-                    <img src="<?= escapeHtml($imageSources[$slot]) ?>" alt="Pratinjau <?= escapeHtml($label) ?>">
-                <?php else: ?>
-                    <div class="image-placeholder" aria-label="Gambar bawaan"><span class="mark">P</span></div>
-                <?php endif; ?>
+                <img class="upload-preview"<?php if ($imageSources[$slot] !== ''): ?> src="<?= escapeHtml($imageSources[$slot]) ?>"<?php endif; ?> alt="Pratinjau <?= escapeHtml($label) ?>"<?= $imageSources[$slot] === '' ? ' hidden' : '' ?>>
+                <div class="image-placeholder" role="img" aria-label="Gambar bawaan"<?= $imageSources[$slot] !== '' ? ' hidden' : '' ?>><span class="mark">P</span></div>
                 <p class="image-status"><?= strpos($imageSources[$slot], 'admin.php?image=') === 0 ? 'Gambar kustom aktif' : 'Gambar bawaan aktif' ?></p>
                 <form method="post" enctype="multipart/form-data">
                     <input type="hidden" name="csrf" value="<?= escapeHtml($csrf) ?>">
                     <input type="hidden" name="image_slot" value="<?= escapeHtml($slot) ?>">
                     <label for="image-<?= escapeHtml($slot) ?>"><?= escapeHtml($label) ?></label>
-                    <input id="image-<?= escapeHtml($slot) ?>" type="file" name="service_image" accept="image/jpeg,image/png,image/webp">
+                    <input id="image-<?= escapeHtml($slot) ?>" type="file" name="service_image" accept="image/jpeg,image/png,image/webp" data-max-size="5">
                     <div class="image-actions">
-                        <button class="primary" type="submit" name="action" value="upload_image">Unggah gambar</button>
-                        <button class="image-reset" type="submit" name="action" value="remove_image">Gambar bawaan</button>
+                        <button type="submit" name="action" value="upload_image" class="btn btn-primary btn-save" data-loading-text="Mengunggah...">Unggah gambar</button>
+                        <button type="submit" name="action" value="remove_image" class="btn btn-secondary image-reset">Gambar bawaan</button>
                     </div>
                 </form>
             </article>

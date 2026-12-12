@@ -60,12 +60,13 @@ function handleSaveFaq(array $settings, string $storagePath, string $csrf, bool 
         return $settings;
     }
 
-    $settings['faq'] = $faq;
-    if (saveSettings($storagePath, $settings)) {
-        $flash = 'FAQ berhasil disimpan.';
-    } else {
+    $updatedSettings = $settings;
+    $updatedSettings['faq'] = $faq;
+    if (!saveSettings($storagePath, $updatedSettings)) {
         $flash = 'FAQ tidak dapat disimpan. Pastikan folder data bisa ditulis oleh PHP.';
+        return $settings;
     }
 
-    return $settings;
+    $flash = 'FAQ berhasil disimpan.';
+    return $updatedSettings;
 }

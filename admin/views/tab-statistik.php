@@ -16,6 +16,6 @@
             <label for="stat-kitchen-value">Nilai Alfi Kitchen<input id="stat-kitchen-value" name="stats[kitchen][value]" maxlength="80" value="<?= escapeHtml($stats['kitchen']['value']) ?>" required></label>
             <label for="stat-kitchen-label">Label<input id="stat-kitchen-label" name="stats[kitchen][label]" maxlength="120" value="<?= escapeHtml($stats['kitchen']['label']) ?>" required></label>
         </div>
-        <div class="actions"><button class="primary" type="submit">Simpan statistik</button></div>
+        <div class="actions"><button type="submit" class="btn btn-primary btn-save" data-loading-text="Menyimpan...">Simpan statistik</button></div>
     </form>
 </div>

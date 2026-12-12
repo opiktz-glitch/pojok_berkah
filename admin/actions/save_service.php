@@ -70,14 +70,15 @@ function handleSaveServiceNames(array $settings, string $storagePath, string $cs
         $names[$slot] = $name;
     }
 
-    $settings['service_names'] = $names;
-    if (saveSettings($storagePath, $settings)) {
-        $flash = 'Nama layanan berhasil diperbarui.';
-    } else {
+    $updatedSettings = $settings;
+    $updatedSettings['service_names'] = $names;
+    if (!saveSettings($storagePath, $updatedSettings)) {
         $flash = 'Nama layanan tidak dapat disimpan. Pastikan folder data bisa ditulis oleh PHP.';
+        return $settings;
     }
 
-    return $settings;
+    $flash = 'Nama layanan berhasil diperbarui.';
+    return $updatedSettings;
 }
 
 function handleSaveServiceDescriptions(array $settings, string $storagePath, string $csrf, bool $isAuthenticated, string &$flash): array
@@ -113,14 +114,15 @@ function handleSaveServiceDescriptions(array $settings, string $storagePath, str
         $descriptions[$slot] = $description;
     }
 
-    $settings['service_descriptions'] = $descriptions;
-    if (saveSettings($storagePath, $settings)) {
-        $flash = 'Deskripsi layanan berhasil diperbarui.';
-    } else {
+    $updatedSettings = $settings;
+    $updatedSettings['service_descriptions'] = $descriptions;
+    if (!saveSettings($storagePath, $updatedSettings)) {
         $flash = 'Deskripsi layanan tidak dapat disimpan. Pastikan folder data bisa ditulis oleh PHP.';
+        return $settings;
     }
 
-    return $settings;
+    $flash = 'Deskripsi layanan berhasil diperbarui.';
+    return $updatedSettings;
 }
 function handleSaveServiceUrls(array $settings, string $storagePath, string $csrf, bool $isAuthenticated, string &$flash): array
 {
@@ -160,14 +162,15 @@ function handleSaveServiceUrls(array $settings, string $storagePath, string $csr
         $urls[$slot] = $normalized;
     }
 
-    $settings['service_urls'] = $urls;
-    if (saveSettings($storagePath, $settings)) {
-        $flash = 'Alamat layanan berhasil diperbarui.';
-    } else {
+    $updatedSettings = $settings;
+    $updatedSettings['service_urls'] = $urls;
+    if (!saveSettings($storagePath, $updatedSettings)) {
         $flash = 'Alamat layanan tidak dapat disimpan. Pastikan folder data bisa ditulis oleh PHP.';
+        return $settings;
     }
 
-    return $settings;
+    $flash = 'Alamat layanan berhasil diperbarui.';
+    return $updatedSettings;
 }
 
 function handleSaveServiceTags(array $settings, string $storagePath, string $csrf, bool $isAuthenticated, string &$flash): array
@@ -209,12 +212,13 @@ function handleSaveServiceTags(array $settings, string $storagePath, string $csr
         $tags[$slot] = $tagList;
     }
 
-    $settings['service_tags'] = $tags;
-    if (saveSettings($storagePath, $settings)) {
-        $flash = 'Tag layanan berhasil diperbarui.';
-    } else {
+    $updatedSettings = $settings;
+    $updatedSettings['service_tags'] = $tags;
+    if (!saveSettings($storagePath, $updatedSettings)) {
         $flash = 'Tag layanan tidak dapat disimpan. Pastikan folder data bisa ditulis oleh PHP.';
+        return $settings;
     }
 
-    return $settings;
+    $flash = 'Tag layanan berhasil diperbarui.';
+    return $updatedSettings;
 }

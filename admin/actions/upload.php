@@ -77,13 +77,20 @@ function handleUploadImage(array $settings, string $storagePath, string $csrf, b
         $flash = 'Folder upload tidak bisa dibuat.';
         return $settings;
     }
-    foreach (['jpg', 'png', 'webp'] as $oldExt) {
-        $oldFile = $uploadDir . '/service_' . $imageSlot . '.' . $oldExt;
-        if (is_file($oldFile) && $oldExt !== $ext) {
-            @unlink($oldFile);
-        }
-    }
     $destFile = $uploadDir . '/service_' . $imageSlot . '.' . $ext;
+    $destinationExisted = is_file($destFile);
+    $previousData = $destinationExisted ? file_get_contents($destFile) : null;
+    if ($destinationExisted && $previousData === false) {
+        $flash = 'Gambar lama tidak dapat dicadangkan.';
+        return $settings;
+    }
+    $restoreDestination = static function () use ($destinationExisted, $destFile, $previousData): bool {
+        if ($destinationExisted) {
+            return file_put_contents($destFile, $previousData, LOCK_EX) !== false;
+        }
+        return !is_file($destFile) || unlink($destFile);
+    };
+
     $imageData = file_get_contents((string)$file['tmp_name']);
     if ($imageData === false) {
         $flash = 'Gagal membaca file gambar.';
@@ -91,21 +98,37 @@ function handleUploadImage(array $settings, string $storagePath, string $csrf, b
     }
     if (file_put_contents($destFile, $imageData, LOCK_EX) === false) {
         $flash = 'Gagal menyimpan file gambar.';
+        if (!$restoreDestination()) {
+            $flash .= ' File gambar sebelumnya gagal dipulihkan.';
+        }
         return $settings;
     }
 
-    if (!isset($settings['images'])) {
-        $settings['images'] = [];
+    $updatedSettings = $settings;
+    if (!isset($updatedSettings['images'])) {
+        $updatedSettings['images'] = [];
     }
-    $settings['images'][$imageSlot] = 'data/uploads/service_' . $imageSlot . '.' . $ext . '?v=' . substr(sha1($imageData), 0, 8);
+    $updatedSettings['images'][$imageSlot] = 'data/uploads/service_' . $imageSlot . '.' . $ext . '?v=' . substr(sha1($imageData), 0, 8);
 
-    if (saveSettings($storagePath, $settings)) {
-        $flash = 'Gambar berhasil diunggah.';
-    } else {
+    if (!saveSettings($storagePath, $updatedSettings)) {
         $flash = 'Gambar tidak dapat disimpan. Pastikan folder data bisa ditulis oleh PHP.';
+        if (!$restoreDestination()) {
+            $flash .= ' File gambar sebelumnya gagal dipulihkan.';
+        }
+        return $settings;
     }
 
-    return $settings;
+    $cleanupFailed = false;
+    foreach (['jpg', 'png', 'webp'] as $oldExt) {
+        $oldFile = $uploadDir . '/service_' . $imageSlot . '.' . $oldExt;
+        if (is_file($oldFile) && $oldExt !== $ext && !unlink($oldFile)) {
+            $cleanupFailed = true;
+        }
+    }
+    $flash = $cleanupFailed
+        ? 'Peringatan: gambar berhasil diunggah, tetapi file gambar lama tidak dapat dibersihkan.'
+        : 'Gambar berhasil diunggah.';
+    return $updatedSettings;
 }
 
 function handleRemoveImage(array $settings, string $storagePath, string $csrf, bool $isAuthenticated, string &$flash): array
@@ -137,23 +160,28 @@ function handleRemoveImage(array $settings, string $storagePath, string $csrf, b
         return $settings;
     }
 
-    if (!isset($settings['images'])) {
-        $settings['images'] = [];
+    $updatedSettings = $settings;
+    if (!isset($updatedSettings['images'])) {
+        $updatedSettings['images'] = [];
     }
-    unset($settings['images'][$imageSlot]);
+    unset($updatedSettings['images'][$imageSlot]);
+
+    if (!saveSettings($storagePath, $updatedSettings)) {
+        $flash = 'Gagal mengembalikan gambar bawaan. Pastikan folder data bisa ditulis oleh PHP.';
+        return $settings;
+    }
+
     $uploadDir = dirname($storagePath) . '/uploads';
+    $cleanupFailed = false;
     foreach (['jpg', 'png', 'webp'] as $ext) {
         $oldFile = $uploadDir . '/service_' . $imageSlot . '.' . $ext;
-        if (is_file($oldFile)) {
-            @unlink($oldFile);
+        if (is_file($oldFile) && !unlink($oldFile)) {
+            $cleanupFailed = true;
         }
     }
 
-    if (saveSettings($storagePath, $settings)) {
-        $flash = 'Gambar kembali ke bawaan.';
-    } else {
-        $flash = 'Gagal mengembalikan gambar bawaan. Pastikan folder data bisa ditulis oleh PHP.';
-    }
-
-    return $settings;
+    $flash = $cleanupFailed
+        ? 'Peringatan: gambar kembali ke bawaan, tetapi file gambar lama tidak dapat dihapus.'
+        : 'Gambar kembali ke bawaan.';
+    return $updatedSettings;
 }

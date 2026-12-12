@@ -16,7 +16,7 @@
                 <input id="service-name-kitchen" name="service_names[kitchen]" type="text" maxlength="100" value="<?= escapeHtml($serviceNames['kitchen']) ?>" required>
                 <label for="service-name-parkir">Parkir</label>
                 <input id="service-name-parkir" name="service_names[parkir]" type="text" maxlength="100" value="<?= escapeHtml($serviceNames['parkir']) ?>" required>
-                <div class="actions"><button class="primary" type="submit">Simpan nama</button></div>
+                <div class="actions"><button type="submit" class="btn btn-primary btn-save" data-loading-text="Menyimpan...">Simpan nama</button></div>
             </form>
         </div>
         <div class="service-content-group">
@@ -31,7 +31,7 @@
                 <input id="service-url-gadai" name="service_urls[gadai]" type="url" maxlength="2048" value="<?= escapeHtml($serviceUrls['gadai']) ?>" required>
                 <label for="service-url-kitchen"><?= escapeHtml($serviceNames['kitchen']) ?></label>
                 <input id="service-url-kitchen" name="service_urls[kitchen]" type="url" maxlength="2048" value="<?= escapeHtml($serviceUrls['kitchen']) ?>" required>
-                <div class="actions"><button class="primary" type="submit">Simpan URL</button></div>
+                <div class="actions"><button type="submit" class="btn btn-primary btn-save" data-loading-text="Menyimpan...">Simpan URL</button></div>
             </form>
         </div>
         <div class="service-content-group">
@@ -48,7 +48,7 @@
                 <textarea id="description-kitchen" name="service_descriptions[kitchen]" maxlength="500" rows="3" required><?= escapeHtml($serviceDescriptions['kitchen']) ?></textarea>
                 <label for="description-parkir"><?= escapeHtml($serviceNames['parkir']) ?></label>
                 <textarea id="description-parkir" name="service_descriptions[parkir]" maxlength="500" rows="3" required><?= escapeHtml($serviceDescriptions['parkir']) ?></textarea>
-                <div class="actions"><button class="primary" type="submit">Simpan deskripsi</button></div>
+                <div class="actions"><button type="submit" class="btn btn-primary btn-save" data-loading-text="Menyimpan...">Simpan deskripsi</button></div>
             </form>
         </div>
         <div class="service-content-group">
@@ -65,7 +65,7 @@
                 <textarea id="tags-kitchen" name="service_tags[kitchen]" maxlength="2000" rows="3"><?= escapeHtml(implode("\n", $serviceTags['kitchen'])) ?></textarea>
                 <label for="tags-parkir"><?= escapeHtml($serviceNames['parkir']) ?></label>
                 <textarea id="tags-parkir" name="service_tags[parkir]" maxlength="2000" rows="3"><?= escapeHtml(implode("\n", $serviceTags['parkir'])) ?></textarea>
-                <div class="actions"><button class="primary" type="submit">Simpan tag</button></div>
+                <div class="actions"><button type="submit" class="btn btn-primary btn-save" data-loading-text="Menyimpan...">Simpan tag</button></div>
             </form>
         </div>
     </div>

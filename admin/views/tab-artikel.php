@@ -30,29 +30,29 @@ if (!preg_match('~^data:image/(?:jpeg|png|webp);base64,[A-Za-z0-9+/=]+$~', $view
 </div>
 
 <?php if ($viewing !== null): ?>
-  <section class="article-preview-card" aria-labelledby="article-preview-title">
-    <div class="article-preview-head"><div><span class="hint">Pratinjau artikel · <?= escapeHtml(($viewing['status'] ?? 'draft') === 'published' ? 'Published' : 'Draft') ?></span><h3 id="article-preview-title"><?= escapeHtml($viewing['title'] ?? '') ?></h3></div><a class="button secondary" href="admin.php?tab=artikel">Tutup pratinjau</a></div>
+  <section class="article-preview-card card" aria-labelledby="article-preview-title">
+    <div class="article-preview-head"><div><span class="hint">Pratinjau artikel · <?= escapeHtml(($viewing['status'] ?? 'draft') === 'published' ? 'Published' : 'Draft') ?></span><h3 id="article-preview-title"><?= escapeHtml($viewing['title'] ?? '') ?></h3></div><a class="btn btn-secondary" href="<?= $adminUrlPrefix ?>admin.php?tab=artikel">Tutup pratinjau</a></div>
     <p class="article-preview-excerpt"><?= escapeHtml($viewing['excerpt'] ?? '') ?></p>
     <?php if ($viewingImage !== ''): ?><img class="article-preview-cover" src="<?= escapeHtml($viewingImage) ?>" alt="<?= escapeHtml($viewing['image_alt'] ?? '') ?>"><?php endif; ?>
     <div class="article-preview-content"><?= escapeHtml($viewing['content'] ?? '') ?></div>
   </section>
 <?php endif; ?>
 
-<section class="article-editor" aria-labelledby="article-form-title">
+<section class="article-editor card" aria-labelledby="article-form-title">
   <div class="article-editor-head">
     <div><h3 id="article-form-title"><?= $editing !== null ? 'Edit artikel' : 'Tambah artikel' ?></h3><p class="form-copy"><?= $editing !== null ? 'Perbarui informasi artikel lalu simpan perubahan.' : 'Pilih cara menyiapkan artikel. Kamu bisa menyunting hasil impor sebelum menyimpannya.' ?></p></div>
-    <?php if ($editing !== null): ?><a class="button secondary" href="admin.php?tab=artikel">Batal mengedit</a><?php endif; ?>
+    <?php if ($editing !== null): ?><a class="btn btn-secondary" href="<?= $adminUrlPrefix ?>admin.php?tab=artikel">Batal mengedit</a><?php endif; ?>
   </div>
 
   <?php if ($editing === null): ?>
-    <form method="post" enctype="multipart/form-data" class="article-file-box">
+    <form method="post" enctype="multipart/form-data" class="article-file-box field">
       <input type="hidden" name="csrf" value="<?= escapeHtml($csrf) ?>">
       <input type="hidden" name="action" value="import_artikel">
       <label for="article-file">Ambil isi dari file <span class="hint-inline">(opsional)</span>
         <input id="article-file" name="artikel_file" type="file" accept=".html,.htm,.md,.markdown,.txt,text/html,text/plain,text/markdown" required>
       </label>
-      <p class="hint">Format HTML, MD, atau TXT · Maksimal 2 MB. Isi file dibaca di server lalu dimasukkan ke formulir di bawah; belum tersimpan sebelum kamu menekan "Simpan artikel".</p>
-      <div class="actions"><button type="submit" class="secondary">Isi formulir dari file</button></div>
+      <p class="field-hint">Format HTML, MD, atau TXT · Maksimal 2 MB. Isi file dibaca di server lalu dimasukkan ke formulir di bawah; belum tersimpan sebelum kamu menekan "Simpan artikel".</p>
+      <div class="actions"><button type="submit" class="btn btn-secondary">Isi formulir dari file</button></div>
     </form>
   <?php endif; ?>
 
@@ -60,66 +60,80 @@ if (!preg_match('~^data:image/(?:jpeg|png|webp);base64,[A-Za-z0-9+/=]+$~', $view
     <input type="hidden" name="csrf" value="<?= escapeHtml($csrf) ?>">
     <input type="hidden" name="action" value="save_artikel">
     <input type="hidden" name="artikel_editing_slug" value="<?= escapeHtml($editingSlugVal) ?>">
-    <label>Judul artikel
-      <input type="text" name="artikel_title" value="<?= escapeHtml($editing['title'] ?? ($draft['title'] ?? '')) ?>" minlength="5" maxlength="120" required placeholder="Contoh: Mengenal Sistem Parkir Kamera Otomatis">
-    </label>
-    <label>Slug URL <span class="hint-inline">(boleh dikosongkan, dibuat otomatis dari judul)</span>
-      <input type="text" name="artikel_slug" value="<?= escapeHtml($editingSlugVal) ?>" maxlength="60" pattern="[a-z0-9]+(?:-[a-z0-9]+)*" placeholder="parkir-kamera-otomatis">
-      <span class="hint">Huruf kecil, angka, dan tanda hubung.</span>
-    </label>
-    <label>Ringkasan
-      <textarea name="artikel_excerpt" minlength="20" maxlength="320" required rows="3" placeholder="Ringkasan singkat untuk daftar artikel dan hasil pencarian."><?= escapeHtml($editing['excerpt'] ?? ($draft['excerpt'] ?? '')) ?></textarea>
-      <span class="hint">20–320 karakter.</span>
-    </label>
-    <label>Isi artikel
-      <textarea name="artikel_content" minlength="100" maxlength="30000" required rows="14" placeholder="Tulis artikel di sini. Pisahkan paragraf dengan baris kosong."><?= escapeHtml($editing['content'] ?? ($draft['content'] ?? '')) ?></textarea>
-      <span class="hint">Teks biasa · 100–30.000 karakter. Baris baru akan dipertahankan di halaman artikel.</span>
-    </label>
-    <div class="article-image-field">
-      <label for="artikel-image">Gambar utama <span class="hint-inline">(opsional)</span>
-        <input type="file" id="artikel-image" name="artikel_image" accept="image/jpeg,image/png,image/webp,.jpg,.jpeg,.png,.webp">
-      </label>
-      <span class="hint">JPG, PNG, atau WebP · Maksimal 2 MB. Rasio lanskap sekitar 1200 × 630 px disarankan.</span>
-      <label for="artikel-image-alt">Teks alternatif gambar
-        <input type="text" id="artikel-image-alt" name="artikel_image_alt" maxlength="180" value="<?= escapeHtml($editing['image_alt'] ?? '') ?>" placeholder="Contoh: Kamera di gerbang masuk area parkir">
-      </label>
-      <span class="hint">Jelaskan isi gambar secara singkat untuk pembaca dan teknologi bantu.</span>
+    <div class="field">
+      <label for="artikel-title">Judul artikel</label>
+      <input type="text" id="artikel-title" name="artikel_title" value="<?= escapeHtml($editing['title'] ?? ($draft['title'] ?? '')) ?>" minlength="5" maxlength="120" required placeholder="Contoh: Mengenal Sistem Parkir Kamera Otomatis">
+    </div>
+    <div class="field">
+      <label for="artikel-slug">Slug URL <span class="hint-inline">(boleh dikosongkan, dibuat otomatis dari judul)</span></label>
+      <input type="text" id="artikel-slug" name="artikel_slug" value="<?= escapeHtml($editingSlugVal) ?>" maxlength="60" pattern="[a-z0-9]+(?:-[a-z0-9]+)*" placeholder="parkir-kamera-otomatis">
+      <span class="field-hint">Huruf kecil, angka, dan tanda hubung.</span>
+    </div>
+    <div class="field">
+      <label for="artikel-excerpt">Ringkasan</label>
+      <textarea id="artikel-excerpt" name="artikel_excerpt" minlength="20" maxlength="320" required rows="3" placeholder="Ringkasan singkat untuk daftar artikel dan hasil pencarian."><?= escapeHtml($editing['excerpt'] ?? ($draft['excerpt'] ?? '')) ?></textarea>
+      <span class="field-hint">20–320 karakter.</span>
+    </div>
+    <div class="field">
+      <label for="artikel-content">Isi artikel</label>
+      <textarea id="artikel-content" name="artikel_content" minlength="100" maxlength="30000" required rows="14" placeholder="Tulis artikel di sini. Pisahkan paragraf dengan baris kosong."><?= escapeHtml($editing['content'] ?? ($draft['content'] ?? '')) ?></textarea>
+      <span class="field-hint">Teks biasa · 100–30.000 karakter. Baris baru akan dipertahankan di halaman artikel.</span>
+    </div>
+    <div class="article-image-field field">
+      <label for="artikel-image">Gambar utama <span class="hint-inline">(opsional)</span></label>
+      <input type="file" id="artikel-image" name="artikel_image" accept="image/jpeg,image/png,image/webp,.jpg,.jpeg,.png,.webp" data-max-size="2" aria-describedby="artikel-image-hint">
+      <span class="field-hint" id="artikel-image-hint">JPG, PNG, atau WebP · Maksimal 2 MB. Rasio lanskap sekitar 1200 × 630 px disarankan.</span>
+      <label for="artikel-image-alt">Teks alternatif gambar</label>
+      <input type="text" id="artikel-image-alt" name="artikel_image_alt" maxlength="180" value="<?= escapeHtml($editing['image_alt'] ?? '') ?>" placeholder="Contoh: Kamera di gerbang masuk area parkir">
+      <span class="field-hint">Jelaskan isi gambar secara singkat untuk pembaca dan teknologi bantu.</span>
       <?php if ($editingImage !== ''): ?>
         <label class="article-remove-image"><input type="checkbox" name="artikel_remove_image" value="1"> Hapus gambar utama saat menyimpan</label>
       <?php endif; ?>
-      <?php if ($editingImage !== ''): ?>
-      <div class="article-image-preview has-image">
-        <img src="<?= escapeHtml($editingImage) ?>" alt="Gambar utama artikel saat ini">
+      <div class="card-preview article-image-preview has-image" id="artikel-image-preview"<?= $editingImage === '' ? ' hidden' : '' ?>>
+        <img<?php if ($editingImage !== ''): ?> src="<?= escapeHtml($editingImage) ?>"<?php endif; ?> alt="Gambar utama artikel">
       </div>
-      <?php endif; ?>
     </div>
-    <label>Status publikasi
-      <select name="artikel_status">
+    <div class="field">
+      <label for="artikel-status">Status publikasi</label>
+      <select id="artikel-status" name="artikel_status">
         <option value="draft"<?= ($editing['status'] ?? 'draft') === 'draft' ? ' selected' : '' ?>>Draft — hanya terlihat di admin</option>
         <option value="published"<?= ($editing['status'] ?? '') === 'published' ? ' selected' : '' ?>>Terbitkan — tampil di situs dan sitemap</option>
       </select>
-    </label>
-    <div class="actions"><button type="submit" class="primary"><?= $editing !== null ? 'Simpan perubahan' : 'Simpan artikel' ?></button><?php if ($editing !== null): ?><a class="button secondary" href="admin.php?tab=artikel">Batal</a><?php endif; ?></div>
+    </div>
+    <div class="actions"><button type="submit" class="btn btn-primary btn-save" data-loading-text="Menyimpan..."><?= $editing !== null ? 'Simpan perubahan' : 'Simpan artikel' ?></button><?php if ($editing !== null): ?><a class="btn btn-secondary" href="<?= $adminUrlPrefix ?>admin.php?tab=artikel">Batal</a><?php endif; ?></div>
   </form>
 </section>
 
-<section class="article-list-section" aria-labelledby="article-list-title">
+<section class="article-list-section card" aria-labelledby="article-list-title">
   <div class="article-list-head"><div><h3 id="article-list-title">Artikel tersimpan</h3><p class="form-copy"><?= count($allArticles) ?> artikel</p></div></div>
   <?php if (empty($allArticles)): ?>
     <div class="article-empty"><strong>Belum ada artikel.</strong><span>Mulai dengan menulis manual atau mengambil isi dari file.</span></div>
   <?php else: ?>
     <div class="article-table-wrap"><table class="article-table"><thead><tr><th scope="col">Judul</th><th scope="col">Status</th><th scope="col">Aksi</th></tr></thead><tbody>
-      <?php foreach ($allArticles as $a): if (!is_array($a)) { continue; } $slug = (string)($a['slug'] ?? ''); $title = (string)($a['title'] ?? 'Tanpa judul'); $status = (string)($a['status'] ?? 'draft'); $publicUrl = 'artikel/' . rawurlencode($slug) . '.html'; ?>
+      <?php foreach ($allArticles as $a): if (!is_array($a)) { continue; } $slug = (string)($a['slug'] ?? ''); $title = (string)($a['title'] ?? 'Tanpa judul'); $status = (string)($a['status'] ?? 'draft'); $publicUrl = $adminUrlPrefix . 'artikel/' . rawurlencode($slug) . '.html'; ?>
         <tr>
           <td class="article-table-title"><?= escapeHtml($title) ?></td>
           <td><span class="article-status<?= $status === 'published' ? ' is-published' : '' ?>"><?= $status === 'published' ? 'Terbit' : 'Draft' ?></span></td>
           <td><div class="article-row-actions">
-            <?php if ($status === 'published'): ?><a class="button secondary article-action" href="<?= escapeHtml($publicUrl) ?>" target="_blank" rel="noopener">Lihat</a><?php else: ?><a class="button secondary article-action" href="admin.php?tab=artikel&amp;view_artikel=<?= rawurlencode($slug) ?>">Lihat</a><?php endif; ?>
-            <a class="button secondary article-action" href="admin.php?tab=artikel&amp;edit_artikel=<?= rawurlencode($slug) ?>">Edit</a>
-            <form method="post" class="article-delete-form">
+            <?php if ($status === 'published'): ?><a class="btn btn-secondary article-action" href="<?= escapeHtml($publicUrl) ?>" target="_blank" rel="noopener">Lihat</a><?php else: ?><a class="btn btn-secondary article-action" href="<?= $adminUrlPrefix ?>admin.php?tab=artikel&amp;view_artikel=<?= rawurlencode($slug) ?>">Lihat</a><?php endif; ?>
+            <a class="btn btn-secondary article-action" href="<?= $adminUrlPrefix ?>admin.php?tab=artikel&amp;edit_artikel=<?= rawurlencode($slug) ?>">Edit</a>
+            <form method="post" class="article-delete-form" data-confirm="Hapus artikel ini?">
               <input type="hidden" name="csrf" value="<?= escapeHtml($csrf) ?>"><input type="hidden" name="action" value="delete_artikel"><input type="hidden" name="artikel_slug" value="<?= escapeHtml($slug) ?>">
-              <label class="article-confirm"><input type="checkbox" name="confirm_delete" value="1" required> Yakin hapus</label>
-              <button class="secondary article-action article-delete" type="submit">Hapus</button>
+              <button type="button" class="btn btn-danger article-delete" data-confirm-target="delete-dialog-<?= htmlspecialchars($slug, ENT_QUOTES) ?>" aria-haspopup="dialog" aria-controls="delete-dialog-<?= htmlspecialchars($slug, ENT_QUOTES) ?>">Hapus</button>
+              <dialog class="confirm-dialog" id="delete-dialog-<?= htmlspecialchars($slug, ENT_QUOTES) ?>" aria-labelledby="delete-title-<?= htmlspecialchars($slug, ENT_QUOTES) ?>">
+                <div class="confirm-dialog__content">
+                  <h4 id="delete-title-<?= htmlspecialchars($slug, ENT_QUOTES) ?>">Hapus artikel?</h4>
+                  <p>Artikel “<?= escapeHtml($title) ?>” akan dihapus permanen.</p>
+                  <label class="confirm-delete" for="confirm-delete-<?= htmlspecialchars($slug, ENT_QUOTES) ?>">
+                    <input type="checkbox" name="confirm_delete" value="1" required id="confirm-delete-<?= htmlspecialchars($slug, ENT_QUOTES) ?>">
+                    Saya mengerti, hapus artikel ini
+                  </label>
+                  <div class="confirm-dialog__actions">
+                    <button type="button" class="btn btn-secondary" data-dialog-close>Batal</button>
+                    <button type="submit" class="btn btn-danger btn-save" data-loading-text="Menghapus...">Hapus permanen</button>
+                  </div>
+                </div>
+              </dialog>
             </form>
           </div></td>
         </tr>

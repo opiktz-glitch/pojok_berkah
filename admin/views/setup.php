@@ -7,6 +7,6 @@
     <input id="password" name="password" type="password" minlength="6" pattern="(?=.*[A-Za-z])(?=.*[0-9]).{6,}" title="Minimal 6 karakter, mengandung huruf dan angka." autocomplete="new-password" required>
     <label for="password_confirmation">Ulangi password</label>
     <input id="password_confirmation" name="password_confirmation" type="password" minlength="6" pattern="(?=.*[A-Za-z])(?=.*[0-9]).{6,}" title="Minimal 6 karakter, mengandung huruf dan angka." autocomplete="new-password" required>
-    <div class="actions"><button class="primary" type="submit">Buat akun</button></div>
+    <div class="actions"><button type="submit" class="btn btn-primary btn-save" data-loading-text="Membuat...">Buat akun</button></div>
 </form>
 <p class="notice">Buat akun ini sebelum situs dipublikasikan. Password disimpan dalam bentuk hash, bukan teks biasa.</p>

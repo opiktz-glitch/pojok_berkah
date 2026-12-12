@@ -5,6 +5,9 @@ define('POJOK_BERKAH_BOOTSTRAPPED', true);
 
 session_start();
 
+$requestPath = parse_url((string)($_SERVER['REQUEST_URI'] ?? ''), PHP_URL_PATH);
+$adminUrlPrefix = is_string($requestPath) && preg_match('~(?:^|/)admin(?:/index\.php|/?)$~', $requestPath) === 1 ? '../' : '';
+
 $storagePath = __DIR__ . '/../data/storage.php';
 $settings = is_file($storagePath) ? require $storagePath : require __DIR__ . '/../data/storage.example.php';
 if (!is_array($settings)) {
@@ -50,7 +53,7 @@ $settings = handleDeleteArtikel($settings, $storagePath, $csrf, $isAuthenticated
 
 $logout = handleLogout($isAuthenticated, $csrf);
 if ($logout) {
-    header('Location: admin.php');
+    header('Location: ' . $adminUrlPrefix . 'admin.php');
     exit;
 }
 
@@ -143,6 +146,9 @@ $imageSources = [];
 foreach ($imageSlots as $slot => $label) {
     $stored = $settings['images'][$slot] ?? '';
     if ($stored !== '' && is_string($stored)) {
+        if ($adminUrlPrefix !== '' && !preg_match('~^(?:[a-z][a-z0-9+.-]*:|/)~i', $stored)) {
+            $stored = $adminUrlPrefix . $stored;
+        }
         $imageSources[$slot] = $stored;
     } else {
         $imageSources[$slot] = $defaultImageUrls[$slot] ?? '';
@@ -254,7 +260,7 @@ if ((isset($_GET['public']) && $_GET['public'] === '1')
             'title' => $articleTitle,
             'excerpt' => $articleExcerpt,
             'updated_at' => (string)($article['updated_at'] ?? $article['created_at'] ?? ''),
-            'image_url' => !empty($article['image']) ? 'admin.php?article_image=' . rawurlencode($articleSlug) . '&v=' . substr(sha1((string)$article['image']), 0, 12) : '',
+            'image_url' => !empty($article['image']) ? $adminUrlPrefix . 'admin.php?article_image=' . rawurlencode($articleSlug) . '&v=' . substr(sha1((string)$article['image']), 0, 12) : '',
             'image_alt' => (string)($article['image_alt'] ?? ''),
         ];
     }
@@ -282,6 +288,22 @@ header('X-Content-Type-Options: nosniff');
 header('X-Frame-Options: DENY');
 header('Referrer-Policy: same-origin');
 
+// Deteksi otomatis tipe flash dari isi pesan (aksi CMS tetap mengirim string)
+if (is_string($flash) && $flash !== '') {
+    $msg = strtolower($flash);
+    $type = 'info';
+    if (preg_match('/peringatan|hati-hati/', $msg)) {
+        $type = 'warning';
+    } elseif (preg_match('/gagal|error|tidak|invalid|wajib|minimal|maksimal|harus|centang|salah|valid|kurang|cocok|belum|ditolak|karakter/', $msg)) {
+        $type = 'error';
+    } elseif (preg_match('/disimpan|ditambahkan|diperbarui|dihapus|berhasil|dibuat|masuk|keluar|terverifikasi/', $msg)) {
+        $type = 'success';
+    }
+    $flash = ['type' => $type, 'message' => $flash];
+} elseif (!is_array($flash)) {
+    $flash = ['type' => 'info', 'message' => ''];
+}
+
 ?><!DOCTYPE html>
 <html lang="id">
 <head>
@@ -290,11 +312,13 @@ header('Referrer-Policy: same-origin');
 <meta name="theme-color" content="#F4F8FC">
 <title>CMS | Pojok Berkah</title>
 <meta name="robots" content="noindex,nofollow,noarchive">
-<link rel="icon" type="image/png" sizes="32x32" href="assets/icons/favicon-32x32.png">
-<link rel="icon" href="assets/icons/favicon.ico" sizes="any">
-<link rel="apple-touch-icon" sizes="180x180" href="assets/icons/apple-touch-icon.png">
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Sora:wght@600;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/css/admin.css">
+<link rel="icon" type="image/png" sizes="32x32" href="<?= $adminUrlPrefix ?>assets/icons/favicon-32x32.png">
+<link rel="icon" href="<?= $adminUrlPrefix ?>assets/icons/favicon.ico" sizes="any">
+<link rel="apple-touch-icon" sizes="180x180" href="<?= $adminUrlPrefix ?>assets/icons/apple-touch-icon.png">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Sora:wght@600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="<?= $adminUrlPrefix ?>assets/css/design-tokens.css?v=20261212-5">
+<link rel="stylesheet" href="<?= $adminUrlPrefix ?>assets/css/admin.css?v=20261212-5">
+<link rel="stylesheet" href="<?= $adminUrlPrefix ?>assets/css/components.css?v=20261212-6">
 <style>
 @media(max-width:420px){.wrap{width:min(100% - 28px,1040px)}.top nav{font-size:.84rem}.panel{padding:18px}}
 </style>
@@ -302,8 +326,8 @@ header('Referrer-Policy: same-origin');
 <body>
 <header>
   <div class="wrap top">
-    <a class="brand" href="index.html"><?php if ($imageSources['logo'] !== ''): ?><img class="brand-image" src="<?= escapeHtml($imageSources['logo']) ?>" alt=""><?php else: ?><span class="mark">P</span><?php endif; ?>Pojok Berkah <span style="font-family:var(--body);font-size:.78rem;font-weight:500;color:var(--muted)">/ CMS</span></a>
-    <nav aria-label="Navigasi"><a href="index.html">Lihat situs</a><a href="tentang-kami.html">Tentang kami</a></nav>
+    <a class="brand" href="<?= $adminUrlPrefix ?>index.html"><?php if ($imageSources['logo'] !== ''): ?><img class="brand-image" src="<?= escapeHtml($imageSources['logo']) ?>" alt=""><?php else: ?><span class="mark">P</span><?php endif; ?>Pojok Berkah <span style="font-family:var(--body);font-size:.78rem;font-weight:500;color:var(--muted)">/ CMS</span></a>
+    <nav aria-label="Navigasi"><a href="<?= $adminUrlPrefix ?>index.html">Lihat situs</a><a href="<?= $adminUrlPrefix ?>tentang-kami.html">Tentang kami</a></nav>
   </div>
 </header>
 <main class="wrap">
@@ -311,8 +335,8 @@ header('Referrer-Policy: same-origin');
   <h1>Pengaturan situs</h1>
   <p class="lead">Kelola nomor WhatsApp, logo, FAQ, dan artikel situs. Pengaturan layanan serta gambar juga tersedia untuk halaman Karya, Tentang Kami, dan subdomain.</p>
 
-  <?php if ($flash !== ''): ?>
-    <p class="flash" role="status"><?= escapeHtml($flash) ?></p>
+  <?php if ($flash['message'] !== ''): ?>
+    <p class="flash flash--<?= escapeHtml($flash['type']) ?>" role="<?= $flash['type'] === 'error' ? 'alert' : 'status' ?>" aria-atomic="true"><?= escapeHtml($flash['message']) ?></p>
   <?php endif; ?>
 
   <?php if ($setupRequired && $canSetup): ?>
@@ -336,46 +360,46 @@ header('Referrer-Policy: same-origin');
     </section>
   <?php else: ?>
     <nav class="tabs" aria-label="Menu pengaturan">
-      <a href="admin.php?tab=whatsapp" data-tab="whatsapp" class="tab-link<?= $activeTab === 'whatsapp' ? ' tab-active' : '' ?>">WhatsApp</a>
-      <a href="admin.php?tab=logo" data-tab="logo" class="tab-link<?= $activeTab === 'logo' ? ' tab-active' : '' ?>">Logo</a>
-      <a href="admin.php?tab=faq" data-tab="faq" class="tab-link<?= $activeTab === 'faq' ? ' tab-active' : '' ?>">FAQ</a>
-      <a href="admin.php?tab=artikel" data-tab="artikel" class="tab-link<?= $activeTab === 'artikel' ? ' tab-active' : '' ?>">Artikel</a>
-      <a href="admin.php?tab=password" data-tab="password" class="tab-link tab-archive<?= $activeTab === 'password' ? ' tab-active' : '' ?>">Password</a>
-      <a href="admin.php?tab=layanan" data-tab="layanan" class="tab-link tab-archive<?= $activeTab === 'layanan' ? ' tab-active' : '' ?>">Layanan</a>
-      <a href="admin.php?tab=statistik" data-tab="statistik" class="tab-link tab-archive<?= $activeTab === 'statistik' ? ' tab-active' : '' ?>">Statistik</a>
-      <a href="admin.php?tab=gambar" data-tab="gambar" class="tab-link tab-archive<?= $activeTab === 'gambar' ? ' tab-active' : '' ?>">Gambar arsip</a>
+      <a id="tab-link-whatsapp" href="<?= $adminUrlPrefix ?>admin.php?tab=whatsapp" data-tab="whatsapp" aria-controls="tab-whatsapp"<?= $activeTab === 'whatsapp' ? ' aria-current="page"' : '' ?> class="tab-link<?= $activeTab === 'whatsapp' ? ' tab-active' : '' ?>">WhatsApp</a>
+      <a id="tab-link-logo" href="<?= $adminUrlPrefix ?>admin.php?tab=logo" data-tab="logo" aria-controls="tab-logo"<?= $activeTab === 'logo' ? ' aria-current="page"' : '' ?> class="tab-link<?= $activeTab === 'logo' ? ' tab-active' : '' ?>">Logo</a>
+      <a id="tab-link-faq" href="<?= $adminUrlPrefix ?>admin.php?tab=faq" data-tab="faq" aria-controls="tab-faq"<?= $activeTab === 'faq' ? ' aria-current="page"' : '' ?> class="tab-link<?= $activeTab === 'faq' ? ' tab-active' : '' ?>">FAQ</a>
+      <a id="tab-link-artikel" href="<?= $adminUrlPrefix ?>admin.php?tab=artikel" data-tab="artikel" aria-controls="tab-artikel"<?= $activeTab === 'artikel' ? ' aria-current="page"' : '' ?> class="tab-link<?= $activeTab === 'artikel' ? ' tab-active' : '' ?>">Artikel</a>
+      <a id="tab-link-password" href="<?= $adminUrlPrefix ?>admin.php?tab=password" data-tab="password" aria-controls="tab-password"<?= $activeTab === 'password' ? ' aria-current="page"' : '' ?> class="tab-link tab-archive<?= $activeTab === 'password' ? ' tab-active' : '' ?>">Password</a>
+      <a id="tab-link-layanan" href="<?= $adminUrlPrefix ?>admin.php?tab=layanan" data-tab="layanan" aria-controls="tab-layanan"<?= $activeTab === 'layanan' ? ' aria-current="page"' : '' ?> class="tab-link tab-archive<?= $activeTab === 'layanan' ? ' tab-active' : '' ?>">Layanan</a>
+      <a id="tab-link-statistik" href="<?= $adminUrlPrefix ?>admin.php?tab=statistik" data-tab="statistik" aria-controls="tab-statistik"<?= $activeTab === 'statistik' ? ' aria-current="page"' : '' ?> class="tab-link tab-archive<?= $activeTab === 'statistik' ? ' tab-active' : '' ?>">Statistik</a>
+      <a id="tab-link-gambar" href="<?= $adminUrlPrefix ?>admin.php?tab=gambar" data-tab="gambar" aria-controls="tab-gambar"<?= $activeTab === 'gambar' ? ' aria-current="page"' : '' ?> class="tab-link tab-archive<?= $activeTab === 'gambar' ? ' tab-active' : '' ?>">Gambar arsip</a>
     </nav>
 
     <div class="tab-panels">
-      <section id="tab-whatsapp" class="tab-panel<?= $activeTab === 'whatsapp' ? ' tab-active' : '' ?>">
+      <section id="tab-whatsapp" class="tab-panel<?= $activeTab === 'whatsapp' ? ' tab-active' : '' ?>" aria-labelledby="tab-link-whatsapp">
         <div><?php include __DIR__ . '/views/tab-whatsapp.php'; ?></div>
       </section>
 
-      <section id="tab-logo" class="tab-panel<?= $activeTab === 'logo' ? ' tab-active' : '' ?>">
+      <section id="tab-logo" class="tab-panel<?= $activeTab === 'logo' ? ' tab-active' : '' ?>" aria-labelledby="tab-link-logo">
         <div><?php include __DIR__ . '/views/tab-logo.php'; ?></div>
       </section>
 
-      <section id="tab-faq" class="tab-panel<?= $activeTab === 'faq' ? ' tab-active' : '' ?>">
+      <section id="tab-faq" class="tab-panel<?= $activeTab === 'faq' ? ' tab-active' : '' ?>" aria-labelledby="tab-link-faq">
         <div><?php include __DIR__ . '/views/tab-faq.php'; ?></div>
       </section>
 
-      <section id="tab-artikel" class="tab-panel<?= $activeTab === 'artikel' ? ' tab-active' : '' ?>">
+      <section id="tab-artikel" class="tab-panel<?= $activeTab === 'artikel' ? ' tab-active' : '' ?>" aria-labelledby="tab-link-artikel">
         <div><?php include __DIR__ . '/views/tab-artikel.php'; ?></div>
       </section>
 
-      <section id="tab-password" class="tab-panel tab-archive<?= $activeTab === 'password' ? ' tab-active' : '' ?>">
+      <section id="tab-password" class="tab-panel tab-archive<?= $activeTab === 'password' ? ' tab-active' : '' ?>" aria-labelledby="tab-link-password">
         <div><?php include __DIR__ . '/views/tab-password.php'; ?></div>
       </section>
 
-      <section id="tab-layanan" class="tab-panel tab-archive<?= $activeTab === 'layanan' ? ' tab-active' : '' ?>">
+      <section id="tab-layanan" class="tab-panel tab-archive<?= $activeTab === 'layanan' ? ' tab-active' : '' ?>" aria-labelledby="tab-link-layanan">
         <div><?php include __DIR__ . '/views/tab-layanan.php'; ?></div>
       </section>
 
-      <section id="tab-statistik" class="tab-panel tab-archive<?= $activeTab === 'statistik' ? ' tab-active' : '' ?>">
+      <section id="tab-statistik" class="tab-panel tab-archive<?= $activeTab === 'statistik' ? ' tab-active' : '' ?>" aria-labelledby="tab-link-statistik">
         <div><?php include __DIR__ . '/views/tab-statistik.php'; ?></div>
       </section>
 
-      <section id="tab-gambar" class="tab-panel tab-archive<?= $activeTab === 'gambar' ? ' tab-active' : '' ?>">
+      <section id="tab-gambar" class="tab-panel tab-archive<?= $activeTab === 'gambar' ? ' tab-active' : '' ?>" aria-labelledby="tab-link-gambar">
         <div><?php include __DIR__ . '/views/tab-gambar.php'; ?></div>
       </section>
     </div>
@@ -383,5 +407,178 @@ header('Referrer-Policy: same-origin');
   <?php endif; ?>
 </main>
 <footer class="wrap">CMS Pojok Berkah</footer>
+
+<script>
+(function () {
+  'use strict';
+
+  // ── Toast notifikasi dari flash server ──
+  var flashEl = document.querySelector('.flash');
+  if (flashEl && flashEl.textContent.trim() !== '') {
+    var type = 'info';
+    if (flashEl.classList.contains('flash--success')) type = 'success';
+    if (flashEl.classList.contains('flash--error')) type = 'error';
+    if (flashEl.classList.contains('flash--warning')) type = 'warning';
+    showToast(flashEl.textContent, type, false);
+  }
+
+  function showToast(message, type, announce) {
+    var toast = document.createElement('div');
+    toast.className = 'toast toast--' + type;
+    toast.textContent = message;
+    if (announce) {
+      toast.setAttribute('role', type === 'error' ? 'alert' : 'status');
+      toast.setAttribute('aria-live', type === 'error' ? 'assertive' : 'polite');
+      toast.setAttribute('aria-atomic', 'true');
+    } else {
+      toast.setAttribute('aria-hidden', 'true');
+    }
+    document.body.appendChild(toast);
+    // Reflow untuk memicu transisi
+    toast.offsetHeight;
+    toast.classList.add('toast--show');
+    setTimeout(function () {
+      toast.classList.remove('toast--show');
+      setTimeout(function () { toast.remove(); }, 250);
+    }, 4000);
+  }
+
+  // ── State loading pada tombol saat formulir disubmit ──
+  var forms = document.querySelectorAll('form');
+  forms.forEach(function (form) {
+    form.addEventListener('submit', function (event) {
+      var btn = event.submitter || form.querySelector('.btn-save, button[type="submit"].btn-primary, button[type="submit"].primary');
+      if (btn) {
+        btn.classList.add('btn-loading');
+        btn.setAttribute('aria-busy', 'true');
+        var orig = btn.textContent;
+        var loadingText = btn.getAttribute('data-loading-text') || 'Memproses...';
+        btn.setAttribute('data-orig-text', orig);
+        btn.textContent = loadingText;
+        btn.setAttribute('disabled', 'disabled');
+      }
+    });
+  });
+
+  // ── Pratinjau gambar saat file dipilih ──
+  var fileInputs = document.querySelectorAll('input[type="file"][accept*="image/"]');
+  var generatedErrorId = 0;
+
+  function getImagePreview(input) {
+    var field = input.closest('.field');
+    var preview = field ? field.querySelector('.image-preview') : null;
+    if (!preview) {
+      var card = input.closest('.image-card') || input.closest('.logo-card') || input.closest('.article-image-field');
+      if (card) preview = card.querySelector('img');
+    }
+    return preview;
+  }
+
+  fileInputs.forEach(function (input) {
+    var errorId = input.id ? input.id + '-error' : '';
+    var errorEl = errorId ? document.getElementById(errorId) : null;
+    var preview = getImagePreview(input);
+    var originalSrc = preview ? (preview.getAttribute('src') || '') : '';
+    if (!errorEl) {
+      errorEl = document.createElement('span');
+      errorEl.className = 'field-error file-error';
+      errorEl.setAttribute('role', 'alert');
+      errorEl.hidden = true;
+      input.insertAdjacentElement('afterend', errorEl);
+      if (!errorId) errorId = 'file-error-' + (++generatedErrorId);
+      errorEl.id = errorId;
+    }
+
+    function setFileError(message) {
+      errorEl.textContent = message;
+      errorEl.hidden = !message;
+      input.setAttribute('aria-invalid', message ? 'true' : 'false');
+      if (message && preview) {
+        var previewBox = preview.closest('.article-image-preview');
+        var imageCard = input.closest('.image-card') || input.closest('.logo-card');
+        var placeholder = imageCard ? imageCard.querySelector('.image-placeholder') : null;
+        if (originalSrc) preview.setAttribute('src', originalSrc);
+        else preview.removeAttribute('src');
+        preview.hidden = !originalSrc;
+        if (previewBox) previewBox.hidden = !originalSrc;
+        if (placeholder) placeholder.hidden = !!originalSrc;
+      }
+      var describedBy = (input.getAttribute('aria-describedby') || '').split(/\s+/).filter(Boolean);
+      var errorIndex = describedBy.indexOf(errorId);
+      if (message && errorIndex === -1) describedBy.push(errorId);
+      if (!message && errorIndex !== -1) describedBy.splice(errorIndex, 1);
+      if (describedBy.length) input.setAttribute('aria-describedby', describedBy.join(' '));
+      else input.removeAttribute('aria-describedby');
+    }
+
+    input.addEventListener('change', function () {
+      var file = this.files && this.files[0];
+      setFileError('');
+      if (!file) return;
+      var allowedMimeTypes = ['image/jpeg', 'image/png', 'image/webp'];
+      var extension = file.name.split('.').pop().toLowerCase();
+      var allowedExtensions = ['jpg', 'jpeg', 'png', 'webp'];
+      if ((file.type && allowedMimeTypes.indexOf(file.type.toLowerCase()) === -1)
+          || (!file.type && allowedExtensions.indexOf(extension) === -1)) {
+        setFileError('Format gambar harus JPG, PNG, atau WebP.');
+        this.value = '';
+        return;
+      }
+      var maxSizeMb = parseInt(this.getAttribute('data-max-size') || '5', 10);
+      if (file.size > maxSizeMb * 1024 * 1024) {
+        setFileError('Ukuran gambar maksimal ' + maxSizeMb + ' MB.');
+        this.value = '';
+        return;
+      }
+      if (preview) {
+        var reader = new FileReader();
+        reader.onload = function (e) {
+          preview.src = e.target.result;
+          preview.hidden = false;
+          var previewBox = preview.closest('.article-image-preview');
+          if (previewBox) previewBox.hidden = false;
+          var imageCard = input.closest('.image-card') || input.closest('.logo-card');
+          var placeholder = imageCard ? imageCard.querySelector('.image-placeholder') : null;
+          if (placeholder) placeholder.hidden = true;
+        };
+        reader.onerror = function () {
+          setFileError('Gambar tidak dapat ditampilkan. Pilih file lain.');
+          input.value = '';
+        };
+        reader.readAsDataURL(file);
+      }
+    });
+  });
+
+  // ── Dialog konfirmasi hapus artikel ──
+  var deleteBtns = document.querySelectorAll('.article-delete[data-confirm-target]');
+  deleteBtns.forEach(function (btn) {
+    btn.addEventListener('click', function () {
+      var targetId = btn.getAttribute('data-confirm-target');
+      var target = document.getElementById(targetId);
+      if (target && typeof target.showModal === 'function') {
+        target.showModal();
+      }
+    });
+  });
+
+  document.querySelectorAll('[data-dialog-close]').forEach(function (btn) {
+    btn.addEventListener('click', function () {
+      var dialog = btn.closest('dialog');
+      if (dialog) dialog.close();
+    });
+  });
+
+  document.addEventListener('keydown', function (event) {
+    if (event.key !== 'Escape') return;
+    var dialog = document.querySelector('dialog.confirm-dialog[open]');
+    if (dialog) {
+      event.preventDefault();
+      dialog.close();
+    }
+  });
+})();
+</script>
+
 </body>
 </html>

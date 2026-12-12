@@ -38,14 +38,15 @@ function handleSaveWhatsApp(array $settings, string $storagePath, string $csrf, 
         return $settings;
     }
 
-    $settings['wa_number'] = $waNumber;
-    if (saveSettings($storagePath, $settings)) {
-        $flash = 'Nomor WhatsApp berhasil disimpan.';
-    } else {
+    $updatedSettings = $settings;
+    $updatedSettings['wa_number'] = $waNumber;
+    if (!saveSettings($storagePath, $updatedSettings)) {
         $flash = 'Nomor WhatsApp tidak dapat disimpan. Pastikan folder data bisa ditulis oleh PHP.';
+        return $settings;
     }
 
-    return $settings;
+    $flash = 'Nomor WhatsApp berhasil disimpan.';
+    return $updatedSettings;
 }
 
 function handleSaveStats(array $settings, string $storagePath, string $csrf, bool $isAuthenticated, string &$flash): array
@@ -85,12 +86,13 @@ function handleSaveStats(array $settings, string $storagePath, string $csrf, boo
         ],
     ];
 
-    $settings['stats'] = $stats;
-    if (saveSettings($storagePath, $settings)) {
-        $flash = 'Statistik berhasil disimpan.';
-    } else {
+    $updatedSettings = $settings;
+    $updatedSettings['stats'] = $stats;
+    if (!saveSettings($storagePath, $updatedSettings)) {
         $flash = 'Statistik tidak dapat disimpan. Pastikan folder data bisa ditulis oleh PHP.';
+        return $settings;
     }
 
-    return $settings;
+    $flash = 'Statistik berhasil disimpan.';
+    return $updatedSettings;
 }

@@ -10,6 +10,6 @@
         <input id="new_password" name="new_password" type="password" minlength="6" maxlength="72" pattern="(?=.*[A-Za-z])(?=.*[0-9]).{6,72}" title="Minimal 6 karakter dan mengandung huruf serta angka." autocomplete="new-password" required>
         <label for="new_password_confirmation">Ulangi password baru</label>
         <input id="new_password_confirmation" name="new_password_confirmation" type="password" minlength="6" maxlength="72" pattern="(?=.*[A-Za-z])(?=.*[0-9]).{6,72}" title="Minimal 6 karakter dan mengandung huruf serta angka." autocomplete="new-password" required>
-        <div class="actions"><button class="primary" type="submit">Ganti password</button></div>
+        <div class="actions"><button type="submit" class="btn btn-primary btn-save" data-loading-text="Mengganti...">Ganti password</button></div>
     </form>
 </div>

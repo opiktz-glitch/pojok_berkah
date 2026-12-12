@@ -6,7 +6,7 @@
 
 /* Menu mobile: checkbox tersembunyi + label (state lewat :checked) */
 .nav-check{position:absolute;width:1px;height:1px;margin:0;opacity:0;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
-.nav-check:focus-visible~.nav-toggle{outline:2px solid #4f46e5;outline-offset:2px}
+.nav-check:focus-visible~.nav-toggle{outline:2px solid var(--blue);outline-offset:2px}
 
 :root{--bar-shadow:rgba(16,32,58,.25)}
 @media (prefers-color-scheme:dark){:root{--bar-shadow:rgba(0,0,0,.55)}}

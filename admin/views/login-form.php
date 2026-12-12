@@ -5,5 +5,5 @@
     <input type="hidden" name="action" value="login">
     <label for="password">Password admin</label>
     <input id="password" name="password" type="password" autocomplete="current-password" required autofocus>
-    <div class="actions"><button class="primary" type="submit">Masuk</button></div>
+    <div class="actions"><button type="submit" class="btn btn-primary btn-save" data-loading-text="Memproses...">Masuk</button></div>
 </form>

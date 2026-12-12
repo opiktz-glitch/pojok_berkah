@@ -44,14 +44,15 @@ function handleSetup(array $settings, string $storagePath, string $csrf, bool $s
         return $settings;
     }
 
-    $settings['password_hash'] = password_hash($password, PASSWORD_DEFAULT);
-    if (saveSettings($storagePath, $settings)) {
-        $flash = 'Akun admin berhasil dibuat. Silakan masuk.';
-    } else {
+    $updatedSettings = $settings;
+    $updatedSettings['password_hash'] = password_hash($password, PASSWORD_DEFAULT);
+    if (!saveSettings($storagePath, $updatedSettings)) {
         $flash = 'Gagal membuat akun. Pastikan folder data bisa ditulis oleh PHP.';
+        return $settings;
     }
 
-    return $settings;
+    $flash = 'Akun admin berhasil dibuat. Silakan masuk.';
+    return $updatedSettings;
 }
 
 function handleLogin(array $settings, string $csrf, bool $isAuthenticated, string &$flash): array
@@ -145,14 +146,15 @@ function handleChangePassword(array $settings, string $storagePath, string $csrf
         return $settings;
     }
 
-    $settings['password_hash'] = password_hash($newPassword, PASSWORD_DEFAULT);
-    if (saveSettings($storagePath, $settings)) {
-        $flash = 'Password berhasil diganti.';
-    } else {
+    $updatedSettings = $settings;
+    $updatedSettings['password_hash'] = password_hash($newPassword, PASSWORD_DEFAULT);
+    if (!saveSettings($storagePath, $updatedSettings)) {
         $flash = 'Gagal menyimpan password. Pastikan folder data bisa ditulis oleh PHP.';
+        return $settings;
     }
 
-    return $settings;
+    $flash = 'Password berhasil diganti.';
+    return $updatedSettings;
 }
 
 function handleLogout(bool $isAuthenticated, string $csrf = ''): bool

@@ -152,21 +152,22 @@ function handleSaveArtikel(array $settings, string $storagePath, string $csrf, b
         // Pertahankan created_at lama
         $newArticle['created_at'] = $articles[$foundIndex]['created_at'] ?? $now;
         $articles[$foundIndex] = $newArticle;
-        $flash = 'Artikel "' . $title . '" diperbarui. Slug: ' . $slug . '.html';
+        $successMessage = 'Artikel "' . $title . '" diperbarui. Slug: ' . $slug . '.html';
     } else {
         // Cek duplikat slug sudah ditangani uniqueArticleSlug, tapi double-check
         $articles[] = $newArticle;
-        $flash = 'Artikel "' . $title . '" ditambahkan. Slug: ' . $slug . '.html';
+        $successMessage = 'Artikel "' . $title . '" ditambahkan. Slug: ' . $slug . '.html';
     }
 
-    $settings['articles'] = array_values($articles);
-    if (saveSettings($storagePath, $settings)) {
-        // flash sudah diset
-    } else {
+    $updatedSettings = $settings;
+    $updatedSettings['articles'] = array_values($articles);
+    if (!saveSettings($storagePath, $updatedSettings)) {
         $flash = 'Gagal menyimpan artikel. Pastikan folder data bisa ditulis.';
+        return $settings;
     }
 
-    return $settings;
+    $flash = $successMessage;
+    return $updatedSettings;
 }
 
 function handleDeleteArtikel(array $settings, string $storagePath, string $csrf, bool $isAuthenticated, string &$flash): array
@@ -204,11 +205,13 @@ function handleDeleteArtikel(array $settings, string $storagePath, string $csrf,
         $flash = 'Artikel tidak ditemukan.';
         return $settings;
     }
-    $settings['articles'] = $articles;
-    if (saveSettings($storagePath, $settings)) {
-        $flash = 'Artikel dihapus.';
-    } else {
+    $updatedSettings = $settings;
+    $updatedSettings['articles'] = $articles;
+    if (!saveSettings($storagePath, $updatedSettings)) {
         $flash = 'Gagal menghapus artikel.';
+        return $settings;
     }
-    return $settings;
+
+    $flash = 'Artikel dihapus.';
+    return $updatedSettings;
 }

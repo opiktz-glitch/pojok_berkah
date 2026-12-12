@@ -1,12 +1,11 @@
-:root{--bg:#F4F8FC;--ink:#10203A;--muted:#51607A;--line:rgba(16,32,58,.12);--teal:#0B8277;--blue:#2F5BEA;--amber:#C97400;--wa:#25D366;--display:"Sora","Trebuchet MS",system-ui,sans-serif;--body:"Inter",system-ui,-apple-system,"Segoe UI",sans-serif}
 *{box-sizing:border-box;margin:0}
 html{scroll-behavior:smooth}
 body{min-height:100vh;display:flex;flex-direction:column;font-family:var(--body);background:var(--bg);color:var(--ink);line-height:1.65;font-size:1rem}
-body:before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;background:radial-gradient(660px 400px at 6% 5%,rgba(62,201,187,.2),transparent 70%),radial-gradient(700px 450px at 96% 13%,rgba(106,147,255,.2),transparent 70%),radial-gradient(560px 420px at 50% 100%,rgba(255,180,84,.15),transparent 70%),var(--bg)}
+body:before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;background:radial-gradient(660px 400px at 6% 5%,rgba(var(--color-teal-rgb),.2),transparent 70%),radial-gradient(700px 450px at 96% 13%,rgba(var(--color-blue-rgb),.2),transparent 70%),radial-gradient(560px 420px at 50% 100%,rgba(var(--color-amber-rgb),.15),transparent 70%),var(--bg)}
 a{color:inherit}
 a:focus-visible{outline:3px solid var(--blue);outline-offset:3px;border-radius:4px}
 .wrap{width:min(100% - 40px,1040px);margin:0 auto}
-header{position:sticky;top:0;z-index:5;border-bottom:1px solid var(--line);background:rgba(244,248,252,.86);backdrop-filter:blur(12px)}
+header{position:sticky;top:0;z-index:5;border-bottom:1px solid var(--line);background:var(--color-header);backdrop-filter:blur(12px)}
 .top{min-height:68px;display:flex;align-items:center;justify-content:space-between;gap:20px}
 .brand{display:inline-flex;align-items:center;gap:10px;text-decoration:none;font-family:var(--display);font-weight:700;white-space:nowrap}
 .mark{width:34px;height:34px;display:grid;place-items:center;border-radius:9px;color:#fff;background:linear-gradient(135deg,var(--teal),var(--blue))}

@@ -310,6 +310,7 @@ function pbApplyFaq(string $html, array $data): string
 /** Titik masuk: terima HTML template + settings, kembalikan HTML final. */
 function pbRenderPublicPage(string $html, array $settings): string
 {
+    $originalHtml = $html;
     try {
         $data = pbPublicData($settings);
         $html = pbApplyYear($html);
@@ -319,7 +320,12 @@ function pbRenderPublicPage(string $html, array $settings): string
         $html = pbApplyArticles($html, $data);
         $html = pbApplyFaq($html, $data);
     } catch (Throwable $error) {
-        // Jangan pernah merusak halaman publik: tampilkan HTML apa adanya.
+        error_log(sprintf(
+            '[Pojok Berkah] Public page rendering failed (%s): %s',
+            get_class($error),
+            $error->getMessage()
+        ));
+        return $originalHtml;
     }
     return $html;
 }
