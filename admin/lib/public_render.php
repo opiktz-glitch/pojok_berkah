@@ -6,6 +6,8 @@ if (!defined('POJOK_BERKAH_BOOTSTRAPPED')) {
     exit;
 }
 
+require_once __DIR__ . '/services.php';
+
 /**
  * Menerapkan data CMS (WhatsApp, gambar, logo, layanan, FAQ, artikel terbaru)
  * ke HTML halaman publik di SERVER, sehingga halaman tidak butuh JavaScript.
@@ -71,59 +73,26 @@ function pbIsSafeImage(string $src): bool
 /** Gabungkan default dengan isi CMS (sama seperti endpoint ?public=1). */
 function pbPublicData(array $settings): array
 {
-    $merge = static function (array $defaults, $custom): array {
-        if (!is_array($custom)) {
-            return $defaults;
-        }
-        foreach ($custom as $key => $value) {
-            if (is_string($key) && is_string($value) && $value !== '') {
-                $defaults[$key] = $value;
-            }
-        }
-        return $defaults;
-    };
+    $services = pbLoadServices($settings);
+    $names = [];
+    $urls = [];
+    $descriptions = [];
+    $images = ['logo' => ''];
+    foreach ($services as $svc) {
+        $id = $svc['id'];
+        $names[$id] = $svc['name'];
+        $urls[$id] = $svc['url'];
+        $descriptions[$id] = $svc['description'];
+        $images[$id] = $svc['image'] ?? '';
+    }
 
-    $names = $merge([
-        'tryout' => 'Tryout TKA',
-        'gadai' => 'Gadai BPKB',
-        'kitchen' => 'Alfi Kitchen',
-        'momabread' => 'Moma Bread',
-        'tigafarm' => 'Tiga Farm',
-        'parkir' => 'Aplikasi Parkir',
-    ], $settings['service_names'] ?? null);
-
-    $urls = $merge([
-        'tryout' => 'https://tryout.pojokberkah.online',
-        'gadai' => 'https://gadai.pojokberkah.online',
-        'kitchen' => 'https://kitchen.pojokberkah.online',
-        'momabread' => 'https://momabread.web.id',
-        'tigafarm' => 'https://www.tigafarm.web.id',
-        'parkir' => 'https://parkir.pojokberkah.online',
-    ], $settings['service_urls'] ?? null);
-
-    $descriptions = $merge([
-        'tryout' => 'Latihan soal dan simulasi ujian TKA untuk persiapan seleksi cpns.',
-        'gadai' => 'Informasi simulasi gadai BPKB dengan estimasi nilai jaminan.',
-        'kitchen' => 'Puding berlapis buah, dessert dalam kemasan praktis, dan salad buah bersaus creamy.',
-        'momabread' => 'Roti lembut rasa rumahan, dipanggang setiap hari untuk sarapan hingga hantaran.',
-        'tigafarm' => 'Telur segar berkualitas langsung dari kandang, mudah dipesan lewat WhatsApp.',
-        'parkir' => 'Sistem manajemen parkir digital untuk lingkungan perkantoran dan perumahan.',
-    ], $settings['service_descriptions'] ?? null);
-
-    $images = [
-        'logo' => '',
-        'tryout' => 'https://images.unsplash.com/photo-1434030216411-0b793f4b4173?auto=format&fit=crop&w=960&q=80',
-        'gadai' => 'https://images.unsplash.com/photo-1492144534655-ae79c964c9d7?auto=format&fit=crop&w=960&q=80',
-        'kitchen' => 'https://images.unsplash.com/photo-1488477181946-6428a0291777?auto=format&fit=crop&w=960&q=80',
-        'momabread' => '',
-        'tigafarm' => '',
-        'parkir' => 'https://images.unsplash.com/photo-1449824903919-6a436d8f2099?auto=format&fit=crop&w=960&q=80',
-    ];
     $storedImages = isset($settings['images']) && is_array($settings['images']) ? $settings['images'] : [];
     foreach ($images as $slot => $default) {
         $stored = $storedImages[$slot] ?? '';
         if (is_string($stored) && $stored !== '' && pbIsSafeImage($stored)) {
             $images[$slot] = $stored;
+        } elseif ($default !== '' && !pbIsSafeImage($default)) {
+            $images[$slot] = '';
         }
     }
 
@@ -172,6 +141,7 @@ function pbPublicData(array $settings): array
 
     return [
         'wa_number' => preg_match('/^\d{8,15}$/', $waNumber) === 1 ? $waNumber : '',
+        'services' => $services,
         'names' => $names,
         'urls' => $urls,
         'descriptions' => $descriptions,
@@ -225,16 +195,89 @@ function pbApplyImages(string $html, array $data): string
 
 function pbApplyServices(string $html, array $data): string
 {
-    // Tautan layanan
-    $html = pbReplace('~<a\b[^>]*\bdata-service-link="([a-z]+)"[^>]*>~i', static function (array $m) use ($data): string {
+    $services = isset($data['services']) && is_array($data['services']) ? $data['services'] : [];
+    $activeServices = array_values(array_filter($services, static fn(array $s): bool => !empty($s['active'])));
+
+    // 1. Render daftar Akses Langsung (hero-ledger-list) secara dinamis
+    if ($activeServices !== [] && strpos($html, '<ul class="hero-ledger-list">') !== false) {
+        $heroServices = array_values(array_filter($activeServices, static fn(array $s): bool => !empty($s['show_in_hero'])));
+        if ($heroServices === []) {
+            $heroServices = array_slice($activeServices, 0, 3);
+        }
+        $heroItemsHtml = '';
+        foreach ($heroServices as $svc) {
+            $targetAttr = !empty($svc['new_tab']) ? ' target="_blank" rel="noopener noreferrer"' : '';
+            $heroItemsHtml .= '<li><a href="' . pbEsc($svc['url']) . '"' . $targetAttr . '>'
+                . '<span><strong>' . pbEsc($svc['name']) . '</strong><small>' . pbEsc($svc['description']) . '</small></span>'
+                . '<span class="hero-ledger-go">Buka</span></a></li>';
+        }
+        if (count($activeServices) > count($heroServices)) {
+            $heroItemsHtml .= '<li><a href="#karya"><span><strong>Lihat semua karya (' . count($activeServices) . ')</strong>'
+                . '<small>Jelajahi seluruh unit dan layanan</small></span><span class="hero-ledger-go">Lihat</span></a></li>';
+        }
+        $html = pbReplace('~(<ul class="hero-ledger-list">).*?(</ul>)~s', static function (array $m) use ($heroItemsHtml): string {
+            return $m[1] . $heroItemsHtml . $m[2];
+        }, $html, 1);
+    }
+
+    // 2. Render grid #karya (.works) secara dinamis
+    if ($activeServices !== [] && strpos($html, '<div class="works">') !== false) {
+        $worksHtml = '';
+        foreach ($activeServices as $svc) {
+            $id = $svc['id'];
+            $initial = strtoupper(substr($svc['name'], 0, 1)) ?: 'P';
+            $img = (string)($data['images'][$id] ?? $svc['image'] ?? '');
+            $imgTag = $img !== '' && pbIsSafeImage($img)
+                ? '<img src="' . pbEsc($img) . '" alt="' . pbEsc($svc['name']) . '" width="640" height="400" decoding="async" loading="lazy">'
+                : '<img data-image-slot="' . pbEsc($id) . '" alt="' . pbEsc($svc['name']) . '" width="640" height="400" decoding="async" hidden loading="lazy">';
+            $targetAttr = !empty($svc['new_tab']) ? ' target="_blank" rel="noopener noreferrer"' : '';
+            $worksHtml .= '<article class="work reveal">'
+                . '<div class="work-img"><span aria-hidden="true">' . pbEsc($initial) . '</span>' . $imgTag . '</div>'
+                . '<div class="work-body">'
+                . '<h3>' . pbEsc($svc['name']) . '</h3>'
+                . '<p>' . pbEsc($svc['description']) . '</p>'
+                . '<a class="card-link" href="' . pbEsc($svc['url']) . '"' . $targetAttr . '>' . pbEsc($svc['link_label']) . '</a>'
+                . '</div></article>';
+        }
+        $html = pbReplace('~(<div class="works">).*?(</div>\s*</section>)~s', static function (array $m) use ($worksHtml): string {
+            return $m[1] . $worksHtml . $m[2];
+        }, $html, 1);
+    }
+
+    // 3. Render daftar layanan di tentang-kami.html (.service-list) secara dinamis
+    if ($activeServices !== [] && strpos($html, '<div class="service-list">') !== false) {
+        $listHtml = '';
+        foreach ($activeServices as $svc) {
+            $id = $svc['id'];
+            $img = (string)($data['images'][$id] ?? $svc['image'] ?? '');
+            $initial = strtoupper(substr($svc['name'], 0, 1)) ?: 'P';
+            $mediaHtml = ($img !== '' && pbIsSafeImage($img))
+                ? '<img src="' . pbEsc($img) . '" width="600" height="400" alt="' . pbEsc($svc['name']) . '" loading="lazy" decoding="async">'
+                : '<div style="width:220px;height:140px;border-radius:5px;display:grid;place-items:center;background:var(--teal);color:#fff;font-family:var(--display);font-weight:800;font-size:2rem;" aria-hidden="true">' . pbEsc($initial) . '</div>';
+            $targetAttr = !empty($svc['new_tab']) ? ' target="_blank" rel="noopener noreferrer"' : '';
+            $listHtml .= '<article class="service">'
+                . $mediaHtml
+                . '<div><h3>' . pbEsc($svc['name']) . '</h3><p>' . pbEsc($svc['description']) . '</p></div>'
+                . '<a href="' . pbEsc($svc['url']) . '"' . $targetAttr . '>' . pbEsc($svc['link_label']) . '</a>'
+                . '</article>';
+        }
+        if ($listHtml !== '') {
+            $html = pbReplace('~(<div class="service-list">).*?(</div>\s*</section>)~s', static function (array $m) use ($listHtml): string {
+                return $m[1] . $listHtml . $m[2];
+            }, $html, 1);
+        }
+    }
+
+    // Tautan layanan yang tersisa (mis. di photo-grid tentang-kami.html)
+    $html = pbReplace('~<a\b[^>]*\bdata-service-link="([a-z0-9]+)"[^>]*>~i', static function (array $m) use ($data): string {
         $url = $data['urls'][$m[1]] ?? '';
         return pbIsSafeUrl($url) ? pbSetAttr($m[0], 'href', $url) : $m[0];
     }, $html);
 
-    // Nama dan deskripsi layanan (hanya elemen yang isinya teks murni)
+    // Nama dan deskripsi layanan yang tersisa
     $textFields = ['data-service-name' => 'names', 'data-service-description' => 'descriptions'];
     foreach ($textFields as $attribute => $key) {
-        $pattern = '~(<([a-z0-9]+)\b[^>]*\b' . preg_quote($attribute, '~') . '="([a-z]+)"[^>]*>)([^<]*)(</\2>)~i';
+        $pattern = '~(<([a-z0-9]+)\b[^>]*\b' . preg_quote($attribute, '~') . '="([a-z0-9]+)"[^>]*>)([^<]*)(</\2>)~i';
         $html = pbReplace($pattern, static function (array $m) use ($data, $key): string {
             $value = $data[$key][$m[3]] ?? '';
             return $value === '' ? $m[0] : $m[1] . pbEsc($value) . $m[5];

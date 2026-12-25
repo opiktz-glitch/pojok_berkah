@@ -17,6 +17,7 @@ if (!is_array($settings)) {
 require_once __DIR__ . '/lib/security.php';
 require_once __DIR__ . '/lib/normalize.php';
 require_once __DIR__ . '/lib/storage.php';
+require_once __DIR__ . '/lib/services.php';
 require_once __DIR__ . '/actions/login.php';
 require_once __DIR__ . '/actions/save.php';
 require_once __DIR__ . '/actions/save_service.php';
@@ -40,10 +41,7 @@ $settings = handleLogin($settings, $csrf, $isAuthenticated, $flash);
 $settings = handleChangePassword($settings, $storagePath, $csrf, $isAuthenticated, $flash);
 $settings = handleSaveWhatsApp($settings, $storagePath, $csrf, $isAuthenticated, $flash);
 $settings = handleSaveStats($settings, $storagePath, $csrf, $isAuthenticated, $flash);
-$settings = handleSaveServiceNames($settings, $storagePath, $csrf, $isAuthenticated, $flash);
-$settings = handleSaveServiceUrls($settings, $storagePath, $csrf, $isAuthenticated, $flash);
-$settings = handleSaveServiceDescriptions($settings, $storagePath, $csrf, $isAuthenticated, $flash);
-$settings = handleSaveServiceTags($settings, $storagePath, $csrf, $isAuthenticated, $flash);
+$settings = handleSaveServices($settings, $storagePath, $csrf, $isAuthenticated, $flash);
 $settings = handleUploadImage($settings, $storagePath, $csrf, $isAuthenticated, $flash);
 $settings = handleRemoveImage($settings, $storagePath, $csrf, $isAuthenticated, $flash);
 $settings = handleSaveFaq($settings, $storagePath, $csrf, $isAuthenticated, $flash);
@@ -136,24 +134,13 @@ if (!is_array($faqItems)) {
     }
     $faqItems = $cleanFaq;
 }
-$imageSlots = [
-    'logo' => 'Logo situs',
-    'tryout' => 'Tryout TKA',
-    'gadai' => 'Gadai BPKB',
-    'kitchen' => 'Alfi Kitchen',
-    'momabread' => 'Moma Bread',
-    'tigafarm' => 'Tiga Farm',
-    'parkir' => 'Aplikasi Parkir',
-];
-$defaultImageUrls = [
-    'logo' => '',
-    'tryout' => 'https://images.unsplash.com/photo-1434030216411-0b793f4b4173?auto=format&fit=crop&w=960&q=80',
-    'gadai' => 'https://images.unsplash.com/photo-1492144534655-ae79c964c9d7?auto=format&fit=crop&w=960&q=80',
-    'kitchen' => 'https://images.unsplash.com/photo-1488477181946-6428a0291777?auto=format&fit=crop&w=960&q=80',
-    'momabread' => '',
-    'tigafarm' => '',
-    'parkir' => 'https://images.unsplash.com/photo-1449824903919-6a436d8f2099?auto=format&fit=crop&w=960&q=80',
-];
+$servicesList = pbLoadServices($settings);
+$imageSlots = ['logo' => 'Logo situs'];
+$defaultImageUrls = ['logo' => ''];
+foreach ($servicesList as $svc) {
+    $imageSlots[$svc['id']] = $svc['name'];
+    $defaultImageUrls[$svc['id']] = $svc['image'] ?? '';
+}
 $imageSources = [];
 foreach ($imageSlots as $slot => $label) {
     $stored = $settings['images'][$slot] ?? '';
@@ -186,7 +173,7 @@ if (($_SERVER['REQUEST_METHOD'] ?? '') === 'POST') {
         $activeTab = 'password';
     } elseif ($postAction === 'save_stats') {
         $activeTab = 'statistik';
-    } elseif (strpos((string)$postAction, 'save_service_') === 0) {
+    } elseif (in_array($postAction, ['add_service', 'save_services_list', 'move_service_up', 'move_service_down', 'delete_service'], true)) {
         $activeTab = 'layanan';
     } elseif ($postAction === 'upload_image' || $postAction === 'remove_image') {
         $slot = $_POST['image_slot'] ?? '';

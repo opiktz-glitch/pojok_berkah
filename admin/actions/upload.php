@@ -8,20 +8,20 @@ if (!defined('POJOK_BERKAH_BOOTSTRAPPED')) {
 
 require_once __DIR__ . '/../lib/security.php';
 require_once __DIR__ . '/../lib/storage.php';
+require_once __DIR__ . '/../lib/services.php';
 
-$imageSlots = [
-    'logo' => 'Logo situs',
-    'tryout' => 'Tryout TKA',
-    'gadai' => 'Gadai BPKB',
-    'kitchen' => 'Alfi Kitchen',
-    'momabread' => 'Moma Bread',
-    'tigafarm' => 'Tiga Farm',
-    'parkir' => 'Aplikasi Parkir',
-];
+function pbAllowedImageSlots(array $settings): array
+{
+    $slots = ['logo' => 'Logo situs'];
+    foreach (pbLoadServices($settings) as $svc) {
+        $slots[$svc['id']] = $svc['name'];
+    }
+    return $slots;
+}
 
 function handleUploadImage(array $settings, string $storagePath, string $csrf, bool $isAuthenticated, string &$flash): array
 {
-    global $imageSlots;
+    $imageSlots = pbAllowedImageSlots($settings);
     if (!$isAuthenticated) {
         return $settings;
     }
@@ -110,7 +110,16 @@ function handleUploadImage(array $settings, string $storagePath, string $csrf, b
     if (!isset($updatedSettings['images'])) {
         $updatedSettings['images'] = [];
     }
-    $updatedSettings['images'][$imageSlot] = 'data/uploads/service_' . $imageSlot . '.' . $ext . '?v=' . substr(sha1($imageData), 0, 8);
+    $newImagePath = 'data/uploads/service_' . $imageSlot . '.' . $ext . '?v=' . substr(sha1($imageData), 0, 8);
+    $updatedSettings['images'][$imageSlot] = $newImagePath;
+    if ($imageSlot !== 'logo' && isset($updatedSettings['services']) && is_array($updatedSettings['services'])) {
+        foreach ($updatedSettings['services'] as &$svc) {
+            if (is_array($svc) && ($svc['id'] ?? '') === $imageSlot) {
+                $svc['image'] = $newImagePath;
+            }
+        }
+        unset($svc);
+    }
 
     if (!saveSettings($storagePath, $updatedSettings)) {
         $flash = 'Gambar tidak dapat disimpan. Pastikan folder data bisa ditulis oleh PHP.';
@@ -135,7 +144,7 @@ function handleUploadImage(array $settings, string $storagePath, string $csrf, b
 
 function handleRemoveImage(array $settings, string $storagePath, string $csrf, bool $isAuthenticated, string &$flash): array
 {
-    global $imageSlots;
+    $imageSlots = pbAllowedImageSlots($settings);
     if (!$isAuthenticated) {
         return $settings;
     }
@@ -167,6 +176,14 @@ function handleRemoveImage(array $settings, string $storagePath, string $csrf, b
         $updatedSettings['images'] = [];
     }
     unset($updatedSettings['images'][$imageSlot]);
+    if ($imageSlot !== 'logo' && isset($updatedSettings['services']) && is_array($updatedSettings['services'])) {
+        foreach ($updatedSettings['services'] as &$svc) {
+            if (is_array($svc) && ($svc['id'] ?? '') === $imageSlot) {
+                $svc['image'] = '';
+            }
+        }
+        unset($svc);
+    }
 
     if (!saveSettings($storagePath, $updatedSettings)) {
         $flash = 'Gagal mengembalikan gambar bawaan. Pastikan folder data bisa ditulis oleh PHP.';

@@ -8,51 +8,11 @@ if (!defined('POJOK_BERKAH_BOOTSTRAPPED')) {
 
 require_once __DIR__ . '/../lib/security.php';
 require_once __DIR__ . '/../lib/storage.php';
+require_once __DIR__ . '/../lib/services.php';
 
-$defaultServiceNames = [
-    'tryout' => 'Tryout TKA',
-    'gadai' => 'Gadai BPKB',
-    'kitchen' => 'Alfi Kitchen',
-    'momabread' => 'Moma Bread',
-    'tigafarm' => 'Tiga Farm',
-    'parkir' => 'Aplikasi Parkir',
-];
-
-$defaultServiceUrls = [
-    'tryout' => 'https://tryout.pojokberkah.online',
-    'gadai' => 'https://gadai.pojokberkah.online',
-    'kitchen' => 'https://kitchen.pojokberkah.online',
-    'momabread' => 'https://momabread.web.id',
-    'tigafarm' => 'https://www.tigafarm.web.id',
-    'parkir' => 'https://parkir.pojokberkah.online',
-];
-
-$defaultServiceDescriptions = [
-    'tryout' => 'Latihan soal dan simulasi ujian TKA untuk persiapan seleksi cpns.',
-    'gadai' => 'Informasi simulasi gadai BPKB dengan estimasi nilai jaminan.',
-    'kitchen' => 'Puding berlapis buah, dessert dalam kemasan praktis, dan salad buah bersaus creamy.',
-    'momabread' => 'Roti lembut rasa rumahan, dipanggang setiap hari untuk sarapan hingga hantaran.',
-    'tigafarm' => 'Telur segar berkualitas langsung dari kandang, mudah dipesan lewat WhatsApp.',
-    'parkir' => 'Sistem manajemen parkir digital untuk lingkungan perkantoran dan perumahan.',
-];
-
-$defaultServiceTags = [
-    'tryout' => ['TKA', 'CPNS', 'Seleksi'],
-    'gadai' => ['BPKB', 'Gadai', 'Simulasi'],
-    'kitchen' => ['Dessert', 'Buatan Rumahan', 'Alfi Kitchen'],
-    'momabread' => ['Roti', 'Bakery', 'Moma Bread'],
-    'tigafarm' => ['Telur Segar', 'Peternakan', 'Tiga Farm'],
-    'parkir' => ['Parkir', 'Digital', 'Sistem'],
-];
-
-function handleSaveServiceNames(array $settings, string $storagePath, string $csrf, bool $isAuthenticated, string &$flash): array
+function handleSaveServices(array $settings, string $storagePath, string $csrf, bool $isAuthenticated, string &$flash): array
 {
-    global $defaultServiceNames;
-    if (!$isAuthenticated) {
-        return $settings;
-    }
-
-    if ($_SERVER['REQUEST_METHOD'] !== 'POST') {
+    if (!$isAuthenticated || ($_SERVER['REQUEST_METHOD'] ?? '') !== 'POST') {
         return $settings;
     }
 
@@ -62,171 +22,146 @@ function handleSaveServiceNames(array $settings, string $storagePath, string $cs
         exit;
     }
 
-    $action = $_POST['action'] ?? '';
-
-    if ($action !== 'save_service_names') {
+    $action = (string)($_POST['action'] ?? '');
+    if (!in_array($action, ['add_service', 'save_services_list', 'move_service_up', 'move_service_down', 'delete_service'], true)) {
         return $settings;
     }
 
-    $names = [];
-    foreach ($defaultServiceNames as $slot => $defaultName) {
-        $name = trim($_POST['service_names'][$slot] ?? '');
-        if ($name === '' || strlen($name) > 400) {
-            $flash = 'Nama layanan wajib diisi dan maksimal 400 karakter.';
+    $services = pbLoadServices($settings);
+
+    if ($action === 'add_service') {
+        $name = trim((string)($_POST['new_service_name'] ?? ''));
+        $urlRaw = trim((string)($_POST['new_service_url'] ?? ''));
+        $desc = trim((string)($_POST['new_service_description'] ?? ''));
+        $label = trim((string)($_POST['new_service_link_label'] ?? '')) ?: 'Kunjungi situs';
+        $newTab = !empty($_POST['new_service_new_tab']);
+        $showHero = !empty($_POST['new_service_show_in_hero']);
+
+        if ($name === '' || mb_strlen($name) > 100) {
+            $flash = 'Nama layanan wajib diisi (maksimal 100 karakter).';
             return $settings;
         }
-        $names[$slot] = $name;
-    }
-
-    $updatedSettings = $settings;
-    $updatedSettings['service_names'] = $names;
-    if (!saveSettings($storagePath, $updatedSettings)) {
-        $flash = 'Nama layanan tidak dapat disimpan. Pastikan folder data bisa ditulis oleh PHP.';
-        return $settings;
-    }
-
-    $flash = 'Nama layanan berhasil diperbarui.';
-    return $updatedSettings;
-}
-
-function handleSaveServiceDescriptions(array $settings, string $storagePath, string $csrf, bool $isAuthenticated, string &$flash): array
-{
-    global $defaultServiceDescriptions;
-    if (!$isAuthenticated) {
-        return $settings;
-    }
-
-    if ($_SERVER['REQUEST_METHOD'] !== 'POST') {
-        return $settings;
-    }
-
-    $submittedCsrf = $_POST['csrf'] ?? '';
-    if (!verifyCsrf($submittedCsrf, $csrf)) {
-        http_response_code(403);
-        exit;
-    }
-
-    $action = $_POST['action'] ?? '';
-
-    if ($action !== 'save_service_descriptions') {
-        return $settings;
-    }
-
-    $descriptions = [];
-    foreach ($defaultServiceDescriptions as $slot => $defaultDescription) {
-        $description = trim($_POST['service_descriptions'][$slot] ?? '');
-        if ($description === '' || strlen($description) > 500) {
-            $flash = 'Deskripsi wajib diisi dan maksimal 500 karakter.';
+        $url = pbNormalizeServiceLink($urlRaw);
+        if ($url === null) {
+            $flash = 'Masukkan URL valid (https://...) atau path internal (mis. tryout/).';
             return $settings;
         }
-        $descriptions[$slot] = $description;
-    }
-
-    $updatedSettings = $settings;
-    $updatedSettings['service_descriptions'] = $descriptions;
-    if (!saveSettings($storagePath, $updatedSettings)) {
-        $flash = 'Deskripsi layanan tidak dapat disimpan. Pastikan folder data bisa ditulis oleh PHP.';
-        return $settings;
-    }
-
-    $flash = 'Deskripsi layanan berhasil diperbarui.';
-    return $updatedSettings;
-}
-function handleSaveServiceUrls(array $settings, string $storagePath, string $csrf, bool $isAuthenticated, string &$flash): array
-{
-    global $defaultServiceUrls;
-    if (!$isAuthenticated) {
-        return $settings;
-    }
-
-    if ($_SERVER['REQUEST_METHOD'] !== 'POST') {
-        return $settings;
-    }
-
-    $submittedCsrf = $_POST['csrf'] ?? '';
-    if (!verifyCsrf($submittedCsrf, $csrf)) {
-        http_response_code(403);
-        exit;
-    }
-
-    $action = $_POST['action'] ?? '';
-
-    if ($action !== 'save_service_urls') {
-        return $settings;
-    }
-
-    $urls = [];
-    foreach ($defaultServiceUrls as $slot => $defaultUrl) {
-        $url = trim($_POST['service_urls'][$slot] ?? '');
-        if ($url === '') {
-            $flash = 'Masukkan URL penuh yang valid dengan awalan http:// atau https:// untuk setiap layanan.';
+        if ($desc === '' || mb_strlen($desc) > 500) {
+            $flash = 'Deskripsi layanan wajib diisi (maksimal 500 karakter).';
             return $settings;
         }
-        $normalized = normalizeServiceUrl($url);
-        if ($normalized === null) {
-            $flash = 'Masukkan URL penuh yang valid dengan awalan http:// atau https:// untuk setiap layanan.';
+
+        $usedIds = array_column($services, 'id');
+        $newId = pbSlugServiceId($name, $usedIds);
+        $services[] = [
+            'id' => $newId,
+            'name' => $name,
+            'url' => $url,
+            'description' => $desc,
+            'link_label' => mb_substr($label, 0, 60),
+            'new_tab' => $newTab,
+            'show_in_hero' => $showHero,
+            'active' => true,
+            'image' => '',
+        ];
+
+        $updatedSettings = $settings;
+        $updatedSettings['services'] = $services;
+        if (!saveSettings($storagePath, $updatedSettings)) {
+            $flash = 'Layanan baru tidak dapat disimpan. Pastikan folder data bisa ditulis oleh PHP.';
             return $settings;
         }
-        $urls[$slot] = $normalized;
+        $flash = 'Layanan "' . $name . '" berhasil ditambahkan.';
+        return $updatedSettings;
     }
 
-    $updatedSettings = $settings;
-    $updatedSettings['service_urls'] = $urls;
-    if (!saveSettings($storagePath, $updatedSettings)) {
-        $flash = 'Alamat layanan tidak dapat disimpan. Pastikan folder data bisa ditulis oleh PHP.';
-        return $settings;
-    }
-
-    $flash = 'Alamat layanan berhasil diperbarui.';
-    return $updatedSettings;
-}
-
-function handleSaveServiceTags(array $settings, string $storagePath, string $csrf, bool $isAuthenticated, string &$flash): array
-{
-    global $defaultServiceTags;
-    if (!$isAuthenticated) {
-        return $settings;
-    }
-
-    if ($_SERVER['REQUEST_METHOD'] !== 'POST') {
-        return $settings;
-    }
-
-    $submittedCsrf = $_POST['csrf'] ?? '';
-    if (!verifyCsrf($submittedCsrf, $csrf)) {
-        http_response_code(403);
-        exit;
-    }
-
-    $action = $_POST['action'] ?? '';
-
-    if ($action !== 'save_service_tags') {
-        return $settings;
-    }
-
-    $tags = [];
-    foreach ($defaultServiceTags as $slot => $defaultTags) {
-        $raw = trim($_POST['service_tags'][$slot] ?? '');
-        $tagList = [];
-        if ($raw !== '') {
-            $lines = explode("\n", $raw);
-            foreach ($lines as $line) {
-                $tag = trim($line);
-                if ($tag !== '' && count($tagList) < 8 && strlen($tag) <= 60) {
-                    $tagList[] = $tag;
+    if ($action === 'move_service_up' || $action === 'move_service_down') {
+        $targetId = (string)($_POST['service_id'] ?? '');
+        $idx = null;
+        foreach ($services as $i => $svc) {
+            if ($svc['id'] === $targetId) {
+                $idx = $i;
+                break;
+            }
+        }
+        if ($idx !== null) {
+            $swap = $action === 'move_service_up' ? $idx - 1 : $idx + 1;
+            if (isset($services[$swap])) {
+                $tmp = $services[$idx];
+                $services[$idx] = $services[$swap];
+                $services[$swap] = $tmp;
+                $updatedSettings = $settings;
+                $updatedSettings['services'] = array_values($services);
+                if (saveSettings($storagePath, $updatedSettings)) {
+                    $flash = 'Urutan layanan diperbarui.';
+                    return $updatedSettings;
                 }
             }
         }
-        $tags[$slot] = $tagList;
-    }
-
-    $updatedSettings = $settings;
-    $updatedSettings['service_tags'] = $tags;
-    if (!saveSettings($storagePath, $updatedSettings)) {
-        $flash = 'Tag layanan tidak dapat disimpan. Pastikan folder data bisa ditulis oleh PHP.';
         return $settings;
     }
 
-    $flash = 'Tag layanan berhasil diperbarui.';
+    if ($action === 'delete_service') {
+        $targetId = (string)($_POST['service_id'] ?? '');
+        if (count($services) <= 1) {
+            $flash = 'Minimal satu layanan harus tetap ada.';
+            return $settings;
+        }
+        $filtered = array_values(array_filter($services, static fn(array $s): bool => $s['id'] !== $targetId));
+        if (count($filtered) === count($services)) {
+            return $settings;
+        }
+        $updatedSettings = $settings;
+        $updatedSettings['services'] = $filtered;
+        if (!saveSettings($storagePath, $updatedSettings)) {
+            $flash = 'Layanan gagal dihapus.';
+            return $settings;
+        }
+        $flash = 'Layanan berhasil dihapus.';
+        return $updatedSettings;
+    }
+
+    // save_services_list
+    $posted = $_POST['services'] ?? [];
+    if (!is_array($posted)) {
+        return $settings;
+    }
+
+    $updatedList = [];
+    foreach ($services as $svc) {
+        $id = $svc['id'];
+        if (!isset($posted[$id]) || !is_array($posted[$id])) {
+            $updatedList[] = $svc;
+            continue;
+        }
+        $row = $posted[$id];
+        $name = trim((string)($row['name'] ?? ''));
+        $url = pbNormalizeServiceLink((string)($row['url'] ?? ''));
+        $desc = trim((string)($row['description'] ?? ''));
+        $label = trim((string)($row['link_label'] ?? '')) ?: 'Kunjungi situs';
+
+        if ($name === '' || mb_strlen($name) > 100 || $url === null || $desc === '' || mb_strlen($desc) > 500) {
+            $flash = 'Periksa kembali nama, URL, dan deskripsi pada "' . ($name !== '' ? $name : $svc['name']) . '".';
+            return $settings;
+        }
+
+        $svc['name'] = $name;
+        $svc['url'] = $url;
+        $svc['description'] = $desc;
+        $svc['link_label'] = mb_substr($label, 0, 60);
+        $svc['new_tab'] = !empty($row['new_tab']);
+        $svc['show_in_hero'] = !empty($row['show_in_hero']);
+        $svc['active'] = !empty($row['active']);
+        $updatedList[] = $svc;
+    }
+
+    $updatedSettings = $settings;
+    $updatedSettings['services'] = $updatedList;
+    if (!saveSettings($storagePath, $updatedSettings)) {
+        $flash = 'Daftar layanan tidak dapat disimpan. Pastikan folder data bisa ditulis oleh PHP.';
+        return $settings;
+    }
+
+    $flash = 'Daftar layanan & akses langsung berhasil disimpan.';
     return $updatedSettings;
 }
