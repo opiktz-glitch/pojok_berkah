@@ -64,6 +64,8 @@ $defaultServiceNames = [
     'tryout' => 'Tryout TKA',
     'gadai' => 'Gadai BPKB',
     'kitchen' => 'Alfi Kitchen',
+    'momabread' => 'Moma Bread',
+    'tigafarm' => 'Tiga Farm',
     'parkir' => 'Aplikasi Parkir',
 ];
 $serviceNames = array_merge($defaultServiceNames, isset($settings['service_names']) && is_array($settings['service_names']) ? $settings['service_names'] : []);
@@ -71,6 +73,8 @@ $defaultServiceUrls = [
     'tryout' => 'https://tryout.pojokberkah.online',
     'gadai' => 'https://gadai.pojokberkah.online',
     'kitchen' => 'https://kitchen.pojokberkah.online',
+    'momabread' => 'https://momabread.web.id',
+    'tigafarm' => 'https://www.tigafarm.web.id',
     'parkir' => 'https://parkir.pojokberkah.online',
 ];
 $serviceUrls = array_merge($defaultServiceUrls, isset($settings['service_urls']) && is_array($settings['service_urls']) ? $settings['service_urls'] : []);
@@ -78,6 +82,8 @@ $defaultServiceDescriptions = [
     'tryout' => 'Latihan soal dan simulasi ujian TKA untuk persiapan seleksi cpns.',
     'gadai' => 'Informasi simulasi gadai BPKB dengan estimasi nilai jaminan.',
     'kitchen' => 'Puding berlapis buah, dessert dalam kemasan praktis, dan salad buah bersaus creamy.',
+    'momabread' => 'Roti lembut rasa rumahan, dipanggang setiap hari untuk sarapan hingga hantaran.',
+    'tigafarm' => 'Telur segar berkualitas langsung dari kandang, mudah dipesan lewat WhatsApp.',
     'parkir' => 'Sistem manajemen parkir digital untuk lingkungan perkantoran dan perumahan.',
 ];
 $serviceDescriptions = array_merge($defaultServiceDescriptions, isset($settings['service_descriptions']) && is_array($settings['service_descriptions']) ? $settings['service_descriptions'] : []);
@@ -85,6 +91,8 @@ $defaultServiceTags = [
     'tryout' => ['TKA', 'CPNS', 'Seleksi'],
     'gadai' => ['BPKB', 'Gadai', 'Simulasi'],
     'kitchen' => ['Dessert', 'Buatan Rumahan', 'Alfi Kitchen'],
+    'momabread' => ['Roti', 'Bakery', 'Moma Bread'],
+    'tigafarm' => ['Telur Segar', 'Peternakan', 'Tiga Farm'],
     'parkir' => ['Parkir', 'Digital', 'Sistem'],
 ];
 $rawServiceTags = isset($settings['service_tags']) && is_array($settings['service_tags']) ? $settings['service_tags'] : [];
@@ -133,6 +141,8 @@ $imageSlots = [
     'tryout' => 'Tryout TKA',
     'gadai' => 'Gadai BPKB',
     'kitchen' => 'Alfi Kitchen',
+    'momabread' => 'Moma Bread',
+    'tigafarm' => 'Tiga Farm',
     'parkir' => 'Aplikasi Parkir',
 ];
 $defaultImageUrls = [
@@ -140,6 +150,8 @@ $defaultImageUrls = [
     'tryout' => 'https://images.unsplash.com/photo-1434030216411-0b793f4b4173?auto=format&fit=crop&w=960&q=80',
     'gadai' => 'https://images.unsplash.com/photo-1492144534655-ae79c964c9d7?auto=format&fit=crop&w=960&q=80',
     'kitchen' => 'https://images.unsplash.com/photo-1488477181946-6428a0291777?auto=format&fit=crop&w=960&q=80',
+    'momabread' => '',
+    'tigafarm' => '',
     'parkir' => 'https://images.unsplash.com/photo-1449824903919-6a436d8f2099?auto=format&fit=crop&w=960&q=80',
 ];
 $imageSources = [];

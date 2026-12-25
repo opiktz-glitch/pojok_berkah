@@ -14,6 +14,8 @@ $imageSlots = [
     'tryout' => 'Tryout TKA',
     'gadai' => 'Gadai BPKB',
     'kitchen' => 'Alfi Kitchen',
+    'momabread' => 'Moma Bread',
+    'tigafarm' => 'Tiga Farm',
     'parkir' => 'Aplikasi Parkir',
 ];
 

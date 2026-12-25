@@ -13,6 +13,8 @@ $defaultServiceNames = [
     'tryout' => 'Tryout TKA',
     'gadai' => 'Gadai BPKB',
     'kitchen' => 'Alfi Kitchen',
+    'momabread' => 'Moma Bread',
+    'tigafarm' => 'Tiga Farm',
     'parkir' => 'Aplikasi Parkir',
 ];
 
@@ -20,6 +22,8 @@ $defaultServiceUrls = [
     'tryout' => 'https://tryout.pojokberkah.online',
     'gadai' => 'https://gadai.pojokberkah.online',
     'kitchen' => 'https://kitchen.pojokberkah.online',
+    'momabread' => 'https://momabread.web.id',
+    'tigafarm' => 'https://www.tigafarm.web.id',
     'parkir' => 'https://parkir.pojokberkah.online',
 ];
 
@@ -27,6 +31,8 @@ $defaultServiceDescriptions = [
     'tryout' => 'Latihan soal dan simulasi ujian TKA untuk persiapan seleksi cpns.',
     'gadai' => 'Informasi simulasi gadai BPKB dengan estimasi nilai jaminan.',
     'kitchen' => 'Puding berlapis buah, dessert dalam kemasan praktis, dan salad buah bersaus creamy.',
+    'momabread' => 'Roti lembut rasa rumahan, dipanggang setiap hari untuk sarapan hingga hantaran.',
+    'tigafarm' => 'Telur segar berkualitas langsung dari kandang, mudah dipesan lewat WhatsApp.',
     'parkir' => 'Sistem manajemen parkir digital untuk lingkungan perkantoran dan perumahan.',
 ];
 
@@ -34,6 +40,8 @@ $defaultServiceTags = [
     'tryout' => ['TKA', 'CPNS', 'Seleksi'],
     'gadai' => ['BPKB', 'Gadai', 'Simulasi'],
     'kitchen' => ['Dessert', 'Buatan Rumahan', 'Alfi Kitchen'],
+    'momabread' => ['Roti', 'Bakery', 'Moma Bread'],
+    'tigafarm' => ['Telur Segar', 'Peternakan', 'Tiga Farm'],
     'parkir' => ['Parkir', 'Digital', 'Sistem'],
 ];
 

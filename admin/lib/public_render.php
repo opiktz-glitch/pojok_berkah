@@ -87,6 +87,8 @@ function pbPublicData(array $settings): array
         'tryout' => 'Tryout TKA',
         'gadai' => 'Gadai BPKB',
         'kitchen' => 'Alfi Kitchen',
+        'momabread' => 'Moma Bread',
+        'tigafarm' => 'Tiga Farm',
         'parkir' => 'Aplikasi Parkir',
     ], $settings['service_names'] ?? null);
 
@@ -94,6 +96,8 @@ function pbPublicData(array $settings): array
         'tryout' => 'https://tryout.pojokberkah.online',
         'gadai' => 'https://gadai.pojokberkah.online',
         'kitchen' => 'https://kitchen.pojokberkah.online',
+        'momabread' => 'https://momabread.web.id',
+        'tigafarm' => 'https://www.tigafarm.web.id',
         'parkir' => 'https://parkir.pojokberkah.online',
     ], $settings['service_urls'] ?? null);
 
@@ -101,6 +105,8 @@ function pbPublicData(array $settings): array
         'tryout' => 'Latihan soal dan simulasi ujian TKA untuk persiapan seleksi cpns.',
         'gadai' => 'Informasi simulasi gadai BPKB dengan estimasi nilai jaminan.',
         'kitchen' => 'Puding berlapis buah, dessert dalam kemasan praktis, dan salad buah bersaus creamy.',
+        'momabread' => 'Roti lembut rasa rumahan, dipanggang setiap hari untuk sarapan hingga hantaran.',
+        'tigafarm' => 'Telur segar berkualitas langsung dari kandang, mudah dipesan lewat WhatsApp.',
         'parkir' => 'Sistem manajemen parkir digital untuk lingkungan perkantoran dan perumahan.',
     ], $settings['service_descriptions'] ?? null);
 
@@ -109,6 +115,8 @@ function pbPublicData(array $settings): array
         'tryout' => 'https://images.unsplash.com/photo-1434030216411-0b793f4b4173?auto=format&fit=crop&w=960&q=80',
         'gadai' => 'https://images.unsplash.com/photo-1492144534655-ae79c964c9d7?auto=format&fit=crop&w=960&q=80',
         'kitchen' => 'https://images.unsplash.com/photo-1488477181946-6428a0291777?auto=format&fit=crop&w=960&q=80',
+        'momabread' => '',
+        'tigafarm' => '',
         'parkir' => 'https://images.unsplash.com/photo-1449824903919-6a436d8f2099?auto=format&fit=crop&w=960&q=80',
     ];
     $storedImages = isset($settings['images']) && is_array($settings['images']) ? $settings['images'] : [];
