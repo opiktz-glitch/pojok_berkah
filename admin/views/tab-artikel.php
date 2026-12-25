@@ -78,12 +78,12 @@ if (!preg_match('~^data:image/(?:jpeg|png|webp);base64,[A-Za-z0-9+/=]+$~', $view
     <div class="field">
       <label for="artikel-content">Isi artikel</label>
       <textarea id="artikel-content" name="artikel_content" minlength="100" maxlength="30000" required rows="14" placeholder="Tulis artikel di sini. Pisahkan paragraf dengan baris kosong."><?= escapeHtml($editing['content'] ?? ($draft['content'] ?? '')) ?></textarea>
-      <span class="field-hint">Teks biasa · 100–30.000 karakter. Baris baru akan dipertahankan di halaman artikel.</span>
+      <span class="field-hint">Teks biasa, 100–30.000 karakter. Baris baru akan dipertahankan di halaman artikel.</span>
     </div>
     <div class="article-image-field field">
       <label for="artikel-image">Gambar utama <span class="hint-inline">(opsional)</span></label>
       <input type="file" id="artikel-image" name="artikel_image" accept="image/jpeg,image/png,image/webp,.jpg,.jpeg,.png,.webp" data-max-size="2" aria-describedby="artikel-image-hint">
-      <span class="field-hint" id="artikel-image-hint">JPG, PNG, atau WebP · Maksimal 2 MB. Rasio lanskap sekitar 1200 × 630 px disarankan.</span>
+      <span class="field-hint" id="artikel-image-hint">JPG, PNG, atau WebP, maksimal 2 MB. Rasio lanskap sekitar 1200 × 630 px disarankan.</span>
       <label for="artikel-image-alt">Teks alternatif gambar</label>
       <input type="text" id="artikel-image-alt" name="artikel_image_alt" maxlength="180" value="<?= escapeHtml($editing['image_alt'] ?? '') ?>" placeholder="Contoh: Kamera di gerbang masuk area parkir">
       <span class="field-hint">Jelaskan isi gambar secara singkat untuk pembaca dan teknologi bantu.</span>

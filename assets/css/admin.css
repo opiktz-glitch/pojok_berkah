@@ -36,7 +36,7 @@ h1{font-family:var(--display);font-size:clamp(1.6rem,2.6vw,2rem);line-height:1.1
 .image-placeholder .mark{width:54px;height:54px;font-size:1.3rem}
 .image-card label{margin-top:14px}
 .image-status{margin-top:8px;color:var(--muted);font-size:.82rem}
-.image-card input[type=file]{height:auto;min-height:44px;padding:8px;font-size:.84rem}
+.image-card input[type=file]{margin-top:8px}
 .image-actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
 .image-actions button{padding:0 12px;font-size:.82rem}
 .image-reset{color:#8f2929;background:#fceeee}
