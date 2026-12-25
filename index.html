@@ -40,7 +40,7 @@
 *{box-sizing:border-box;margin:0}html{scroll-behavior:smooth}
 body{font-family:var(--body);background:var(--bg);color:var(--ink);line-height:1.65;font-size:1.0625rem;overflow-x:hidden}
 a{color:inherit}.wrap{max-width:1120px;margin:0 auto;padding:0 20px}
-.bg{position:fixed;inset:0;z-index:-1;pointer-events:none;background:radial-gradient(620px 420px at 10% 6%,rgba(var(--color-teal-rgb),.30),transparent 70%),radial-gradient(660px 480px at 90% 14%,rgba(var(--color-blue-rgb),.28),transparent 70%),radial-gradient(580px 440px at 55% 95%,rgba(var(--color-amber-rgb),.22),transparent 70%),var(--bg)}
+.bg{position:fixed;inset:0;z-index:-1;pointer-events:none;background:radial-gradient(760px 420px at 14% 0%,rgba(var(--color-teal-rgb),.10),transparent 70%),var(--bg)}
 header.bar{position:sticky;top:0;z-index:10;backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);background:var(--color-header);border-bottom:1px solid var(--line)}
 .top{display:flex;align-items:center;justify-content:space-between;height:68px}
 .logo{display:flex;align-items:center;gap:10px;text-decoration:none;font-family:var(--display);font-weight:700;font-size:1.15rem}
@@ -52,11 +52,10 @@ header.bar{position:sticky;top:0;z-index:10;backdrop-filter:blur(14px);-webkit-b
 .nav-toggle{display:none;align-items:center;justify-content:center;width:44px;height:44px;border-radius:12px;border:1px solid var(--line);background:#fff;cursor:pointer}
 .hero{padding:72px 20px 70px;text-align:left}.hero-grid{display:grid;grid-template-columns:1.05fr .95fr;gap:56px;align-items:center}
 .hero h1{font-family:var(--display);font-weight:800;font-size:clamp(2.2rem,4.6vw,3.6rem);line-height:1.05;letter-spacing:-.03em;max-width:16ch}
-.grad{background:linear-gradient(100deg,var(--teal),var(--blue) 52%,var(--amber));-webkit-background-clip:text;background-clip:text;color:transparent}
 .hero p{margin:20px 0 0;max-width:52ch;color:var(--muted);font-size:1.15rem}
 .hero .cta{margin-top:30px;display:flex;gap:12px;justify-content:flex-start;flex-wrap:wrap}
-.btn{display:inline-flex;align-items:center;min-height:48px;padding:0 26px;border-radius:999px;font-weight:600;text-decoration:none}
-.btn-main{color:#fff;background:linear-gradient(120deg,var(--teal),var(--blue) 55%,var(--amber))}
+.btn{display:inline-flex;align-items:center;min-height:48px;padding:0 24px;border-radius:12px;font-weight:600;text-decoration:none}
+.btn-main{color:#fff;background:var(--teal)}
 .wa-button{gap:10px;color:#06351B!important;background:var(--wa)!important;border:1px solid rgba(4,54,26,.12)}
 .wa-icon{width:20px;height:20px;flex:0 0 20px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
 .trustbar{margin:28px 0 0;display:flex;gap:10px 22px;justify-content:flex-start;flex-wrap:wrap;max-width:640px;list-style:none;padding:0}
@@ -64,7 +63,7 @@ header.bar{position:sticky;top:0;z-index:10;backdrop-filter:blur(14px);-webkit-b
 @media (max-width:860px){.nav a:not(.btn-wa):not(.nav-toggle){display:none}.nav-toggle{display:inline-flex}.hero{padding:56px 20px 60px}.hero-grid{grid-template-columns:1fr;gap:36px}.hero h1{font-size:2.5rem;max-width:none}}
 @media (max-width:480px){.hero h1{font-size:2.2rem}}
 </style>
-<link rel="stylesheet" href="assets/css/landing.css?v=20261212-2">
+<link rel="stylesheet" href="assets/css/landing.css?v=20261225-1">
 <link rel="stylesheet" href="assets/css/effects.css?v=20261212-2"></head>
 <body>
 <div class="bg" aria-hidden="true"></div>
@@ -90,7 +89,7 @@ header.bar{position:sticky;top:0;z-index:10;backdrop-filter:blur(14px);-webkit-b
   <section class="wrap hero" id="beranda">
     <div class="hero-grid">
       <div class="hero-copy">
-        <h1><span class="grad">Pojok Berkah</span> — ruang tumbuh untuk belajar dan usaha.</h1>
+        <h1>Pojok Berkah, ruang tumbuh untuk belajar dan usaha.</h1>
         <p>Kami mengelola beberapa inisiatif melalui unit-unit khusus dengan standar yang sama: mudah dihubungi, jelas, dan bertanggung jawab.</p>
         <div class="cta">
           <a class="btn btn-main" href="#keunggulan">Kenali kami</a>
@@ -102,26 +101,38 @@ header.bar{position:sticky;top:0;z-index:10;backdrop-filter:blur(14px);-webkit-b
           <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12.5l5 5L20 6.5"/></svg>Kebijakan transparan</li>
         </ul>
       </div>
-      <div class="hero-visual" aria-hidden="true">
-        <div class="hero-panel">
-          <div class="hp-bar"><span></span><span></span><span></span></div>
-          <div class="hp-body">
-            <div class="hp-card">
-              <div class="hp-avatar">P</div>
-              <div class="hp-lines"><i style="width:70%"></i><i style="width:45%"></i></div>
-            </div>
-            <div class="hp-chip hp-chip-1">Mudah dihubungi</div>
-            <div class="hp-chip hp-chip-2">Jelas &amp; terbuka</div>
-            <div class="hp-chip hp-chip-3">Transparan</div>
-            <div class="hp-graph">
-              <b style="height:32%"></b><b style="height:52%"></b><b style="height:44%"></b><b style="height:70%"></b><b style="height:88%"></b>
-            </div>
-            <div class="hp-status"><i></i>Admin online — siap membantu</div>
-          </div>
+      <aside class="hero-ledger" aria-label="Unit aktif Pojok Berkah">
+        <div class="hero-ledger-head">
+          <strong>Unit &amp; layanan aktif</strong>
+          <span>Akses langsung</span>
         </div>
-        <span class="hero-blob hero-blob-1"></span>
-        <span class="hero-blob hero-blob-2"></span>
-      </div>
+        <ul class="hero-ledger-list">
+          <li>
+            <a href="tryout/">
+              <span><strong>Tryout TKA</strong><small>Latihan soal online dan pembahasan terarah</small></span>
+              <span class="hero-ledger-go">Buka</span>
+            </a>
+          </li>
+          <li>
+            <a href="https://gadai.pojokberkah.online">
+              <span><strong>Gadai BPKB</strong><small>Simulasi pencairan dana dengan jaminan BPKB</small></span>
+              <span class="hero-ledger-go">Buka</span>
+            </a>
+          </li>
+          <li>
+            <a href="https://kitchen.pojokberkah.online">
+              <span><strong>Alfi Kitchen</strong><small>Dessert dan salad buah segar buatan rumahan</small></span>
+              <span class="hero-ledger-go">Buka</span>
+            </a>
+          </li>
+          <li>
+            <a href="#layanan">
+              <span><strong>Pengembangan Aplikasi</strong><small>Pembuatan aplikasi web, desktop, dan otomasi</small></span>
+              <span class="hero-ledger-go">Lihat</span>
+            </a>
+          </li>
+        </ul>
+      </aside>
     </div>
 
     <div class="about-short reveal">
