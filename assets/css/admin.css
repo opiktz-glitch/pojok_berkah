@@ -72,8 +72,8 @@ input[type="checkbox"],input[type="radio"]{width:18px;height:18px;min-height:18p
 .sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
 .file-picker{position:relative;display:inline-flex;align-items:center;gap:12px;width:fit-content;max-width:100%;min-height:46px;margin-top:8px;padding:6px 8px;border:1px solid rgba(16,32,58,.2);border-radius:5px;background:#fff}
 .file-picker:focus-within{outline:3px solid rgba(47,91,234,.2);border-color:var(--blue)}
-.file-picker-btn{display:inline-flex;align-items:center;flex:0 0 auto;min-height:34px;margin:0;padding:0 14px;border:1px solid var(--line);border-radius:5px;background:#edf2f7;color:var(--ink);font:600 .86rem var(--body);cursor:pointer;transition:background .15s ease,border-color .15s ease}
-.file-picker-btn:hover{background:#e2e8f0;border-color:rgba(16,32,58,.25)}
+.file-picker label.file-picker-btn,.image-card .file-picker-btn{display:inline-flex;align-items:center;flex:0 0 auto;min-height:34px;margin:0;padding:0 14px;border:1px solid var(--line);border-radius:5px;background:#edf2f7;color:var(--ink);font:600 .86rem var(--body);cursor:pointer;transition:background .15s ease,border-color .15s ease}
+.file-picker label.file-picker-btn:hover,.image-card .file-picker-btn:hover{background:#e2e8f0;border-color:rgba(16,32,58,.25)}
 .file-picker-name{min-width:0;padding-right:4px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:.88rem;color:var(--ink)}
 .file-picker-name:empty{display:none}
 input:focus{outline:3px solid rgba(47,91,234,.2);border-color:var(--blue)}
