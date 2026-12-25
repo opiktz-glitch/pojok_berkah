@@ -40,6 +40,11 @@ require_once __DIR__ . '/admin/lib/public_render.php';
 if ($page === '404') {
     http_response_code(404);
 }
+$renderStatus = null;
+$rendered = pbRenderPublicPage($html, $settings, $renderStatus);
 header('Content-Type: text/html; charset=utf-8');
 header('Cache-Control: no-cache');
-echo pbRenderPublicPage($html, $settings);
+if (is_string($renderStatus)) {
+    header('X-PB-Render: ' . $renderStatus);
+}
+echo $rendered;

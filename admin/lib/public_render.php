@@ -438,7 +438,7 @@ function pbApplyFaq(string $html, array $data): string
 }
 
 /** Titik masuk: terima HTML template + settings, kembalikan HTML final. */
-function pbRenderPublicPage(string $html, array $settings): string
+function pbRenderPublicPage(string $html, array $settings, ?string &$renderStatus = null): string
 {
     $originalHtml = $html;
     try {
@@ -449,10 +449,13 @@ function pbRenderPublicPage(string $html, array $settings): string
         $html = pbApplyServices($html, $data);
         $html = pbApplyArticles($html, $data);
         $html = pbApplyFaq($html, $data);
+        $renderStatus = 'ok';
     } catch (Throwable $error) {
+        $renderStatus = 'err:' . get_class($error) . '@' . $error->getLine();
         error_log(sprintf(
-            '[Pojok Berkah] Public page rendering failed (%s): %s',
+            '[Pojok Berkah] Public page rendering failed (%s at line %d): %s',
             get_class($error),
+            $error->getLine(),
             $error->getMessage()
         ));
         return $originalHtml;
