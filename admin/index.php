@@ -444,13 +444,20 @@ if (is_string($flash) && $flash !== '') {
     form.addEventListener('submit', function (event) {
       var btn = event.submitter || form.querySelector('.btn-save, button[type="submit"].btn-primary, button[type="submit"].primary');
       if (btn) {
+        if (btn.name) {
+          var hiddenSubmit = document.createElement('input');
+          hiddenSubmit.type = 'hidden';
+          hiddenSubmit.name = btn.name;
+          hiddenSubmit.value = btn.value;
+          form.appendChild(hiddenSubmit);
+        }
         btn.classList.add('btn-loading');
         btn.setAttribute('aria-busy', 'true');
         var orig = btn.textContent;
         var loadingText = btn.getAttribute('data-loading-text') || 'Memproses...';
         btn.setAttribute('data-orig-text', orig);
         btn.textContent = loadingText;
-        btn.setAttribute('disabled', 'disabled');
+        setTimeout(function () { btn.setAttribute('disabled', 'disabled'); }, 0);
       }
     });
   });
