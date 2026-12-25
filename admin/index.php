@@ -271,6 +271,7 @@ if ((isset($_GET['public']) && $_GET['public'] === '1')
         'wa_number' => $waNumber,
         'faq' => $publicFaq,
         'articles' => $publicArticles,
+        'services' => $servicesList,
         'service_names' => $serviceNames,
         'service_urls' => $serviceUrls,
         'service_descriptions' => $serviceDescriptions,

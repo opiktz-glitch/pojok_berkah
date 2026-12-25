@@ -1,13 +1,17 @@
 <div style="margin-top:30px;">
-    <h2>Gambar layanan <span class="badge badge-archive">Arsip — tidak tampil di landing</span></h2>
-    <p class="form-copy">Gambar-gambar ini tampil di halaman Karya, Tentang Kami, dan sebagai gambar hias 404 — termasuk Aplikasi Parkir. Format JPEG, PNG, atau WebP, maksimal 5 MB.</p>
+    <h2>Gambar layanan</h2>
+    <p class="form-copy">Gambar-gambar ini tampil di bagian Karya pada beranda serta halaman Tentang Kami. Format JPEG, PNG, atau WebP, maksimal 5 MB.</p>
     <div class="image-grid">
         <?php foreach ($imageSlots as $slot => $label): ?>
             <?php if ($slot === 'logo') continue; ?>
             <article class="image-card">
                 <img class="upload-preview"<?php if ($imageSources[$slot] !== ''): ?> src="<?= escapeHtml($imageSources[$slot]) ?>"<?php endif; ?> alt="Pratinjau <?= escapeHtml($label) ?>"<?= $imageSources[$slot] === '' ? ' hidden' : '' ?>>
                 <div class="image-placeholder" role="img" aria-label="Gambar bawaan"<?= $imageSources[$slot] !== '' ? ' hidden' : '' ?>><span class="mark">P</span></div>
-                <p class="image-status"><?= strpos($imageSources[$slot], 'admin.php?image=') === 0 ? 'Gambar kustom aktif' : 'Gambar bawaan aktif' ?></p>
+                <?php
+                    $isCustomImg = strpos($imageSources[$slot], 'data/uploads/') !== false || strpos($imageSources[$slot], 'admin.php?image=') === 0;
+                    $statusLabel = $isCustomImg ? 'Gambar kustom aktif' : ($imageSources[$slot] !== '' ? 'Gambar bawaan aktif' : 'Belum ada gambar (pakai inisial)');
+                ?>
+                <p class="image-status"><?= escapeHtml($statusLabel) ?></p>
                 <form method="post" enctype="multipart/form-data">
                     <input type="hidden" name="csrf" value="<?= escapeHtml($csrf) ?>">
                     <input type="hidden" name="image_slot" value="<?= escapeHtml($slot) ?>">
