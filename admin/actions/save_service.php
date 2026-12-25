@@ -31,6 +31,7 @@ function handleSaveServices(array $settings, string $storagePath, string $csrf, 
 
     if ($action === 'add_service') {
         $name = trim((string)($_POST['new_service_name'] ?? ''));
+        $role = pbNormalizeServiceRole((string)($_POST['new_service_role'] ?? 'unit'));
         $urlRaw = trim((string)($_POST['new_service_url'] ?? ''));
         $desc = trim((string)($_POST['new_service_description'] ?? ''));
         $label = trim((string)($_POST['new_service_link_label'] ?? '')) ?: 'Kunjungi situs';
@@ -56,6 +57,7 @@ function handleSaveServices(array $settings, string $storagePath, string $csrf, 
         $services[] = [
             'id' => $newId,
             'name' => $name,
+            'role' => $role,
             'url' => $url,
             'description' => $desc,
             'link_label' => mb_substr($label, 0, 60),
@@ -146,6 +148,7 @@ function handleSaveServices(array $settings, string $storagePath, string $csrf, 
         }
 
         $svc['name'] = $name;
+        $svc['role'] = pbNormalizeServiceRole((string)($row['role'] ?? ($svc['role'] ?? 'unit')), $id);
         $svc['url'] = $url;
         $svc['description'] = $desc;
         $svc['link_label'] = mb_substr($label, 0, 60);

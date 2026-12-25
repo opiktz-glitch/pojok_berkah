@@ -212,33 +212,55 @@ function pbApplyServices(string $html, array $data): string
                 . '<span class="hero-ledger-go">Buka</span></a></li>';
         }
         if (count($activeServices) > count($heroServices)) {
-            $heroItemsHtml .= '<li><a href="#karya"><span><strong>Lihat semua karya (' . count($activeServices) . ')</strong>'
-                . '<small>Jelajahi seluruh unit dan layanan</small></span><span class="hero-ledger-go">Lihat</span></a></li>';
+            $heroItemsHtml .= '<li><a href="#karya"><span><strong>Lihat unit &amp; portofolio (' . count($activeServices) . ')</strong>'
+                . '<small>Jelajahi unit usaha dan website mitra</small></span><span class="hero-ledger-go">Lihat</span></a></li>';
         }
         $html = pbReplace('~(<ul class="hero-ledger-list">).*?(</ul>)~s', static function (array $m) use ($heroItemsHtml): string {
             return $m[1] . $heroItemsHtml . $m[2];
         }, $html, 1);
     }
 
-    // 2. Render grid #karya (.works) secara dinamis
-    if ($activeServices !== [] && strpos($html, '<div class="works">') !== false) {
-        $worksHtml = '';
-        foreach ($activeServices as $svc) {
-            $id = $svc['id'];
-            $initial = strtoupper(substr($svc['name'], 0, 1)) ?: 'P';
-            $img = (string)($data['images'][$id] ?? $svc['image'] ?? '');
-            $imgTag = $img !== '' && pbIsSafeImage($img)
-                ? '<img src="' . pbEsc($img) . '" alt="' . pbEsc($svc['name']) . '" width="640" height="400" decoding="async" loading="lazy">'
-                : '<img data-image-slot="' . pbEsc($id) . '" alt="' . pbEsc($svc['name']) . '" width="640" height="400" decoding="async" hidden loading="lazy">';
-            $targetAttr = !empty($svc['new_tab']) ? ' target="_blank" rel="noopener noreferrer"' : '';
-            $worksHtml .= '<article class="work reveal">'
-                . '<div class="work-img"><span aria-hidden="true">' . pbEsc($initial) . '</span>' . $imgTag . '</div>'
-                . '<div class="work-body">'
-                . '<h3>' . pbEsc($svc['name']) . '</h3>'
-                . '<p>' . pbEsc($svc['description']) . '</p>'
-                . '<a class="card-link" href="' . pbEsc($svc['url']) . '"' . $targetAttr . '>' . pbEsc($svc['link_label']) . '</a>'
-                . '</div></article>';
+    // 2. Render grid #karya (.works) secara dinamis (dipisah antara unit/aplikasi sendiri vs website mitra)
+    $renderWorkCard = static function (array $svc) use ($data): string {
+        $id = $svc['id'];
+        $role = pbNormalizeServiceRole((string)($svc['role'] ?? 'unit'), $id);
+        $roleLabel = pbServiceRoleLabel($role);
+        $initial = strtoupper(substr($svc['name'], 0, 1)) ?: 'P';
+        $img = (string)($data['images'][$id] ?? $svc['image'] ?? '');
+        $imgTag = $img !== '' && pbIsSafeImage($img)
+            ? '<img src="' . pbEsc($img) . '" alt="' . pbEsc($svc['name']) . '" width="640" height="400" decoding="async" loading="lazy">'
+            : '<img data-image-slot="' . pbEsc($id) . '" alt="' . pbEsc($svc['name']) . '" width="640" height="400" decoding="async" hidden loading="lazy">';
+        $targetAttr = !empty($svc['new_tab']) ? ' target="_blank" rel="noopener noreferrer"' : '';
+        return '<article class="work reveal">'
+            . '<div class="work-img"><span aria-hidden="true">' . pbEsc($initial) . '</span>' . $imgTag . '</div>'
+            . '<div class="work-body">'
+            . '<span class="work-role work-role--' . pbEsc($role) . '">' . pbEsc($roleLabel) . '</span>'
+            . '<h3>' . pbEsc($svc['name']) . '</h3>'
+            . '<p>' . pbEsc($svc['description']) . '</p>'
+            . '<a class="card-link" href="' . pbEsc($svc['url']) . '"' . $targetAttr . '>' . pbEsc($svc['link_label']) . '</a>'
+            . '</div></article>';
+    };
+
+    if ($activeServices !== [] && strpos($html, 'data-works-own') !== false) {
+        $ownServices = array_values(array_filter($activeServices, static fn(array $s): bool => pbNormalizeServiceRole((string)($s['role'] ?? 'unit'), (string)$s['id']) !== 'mitra'));
+        $mitraServices = array_values(array_filter($activeServices, static fn(array $s): bool => pbNormalizeServiceRole((string)($s['role'] ?? 'unit'), (string)$s['id']) === 'mitra'));
+
+        $ownHtml = implode('', array_map($renderWorkCard, $ownServices));
+        $mitraHtml = implode('', array_map($renderWorkCard, $mitraServices));
+
+        $html = pbReplace('~(<div class="works" data-works-own>).*?(</div><!-- /works-own -->)~s', static function (array $m) use ($ownHtml): string {
+            return $m[1] . $ownHtml . $m[2];
+        }, $html, 1);
+
+        $html = pbReplace('~(<div class="works" data-works-mitra>).*?(</div><!-- /works-mitra -->)~s', static function (array $m) use ($mitraHtml): string {
+            return $m[1] . $mitraHtml . $m[2];
+        }, $html, 1);
+
+        if ($mitraServices === []) {
+            $html = pbReplace('~<div class="works-mitra-wrap" id="karya-mitra">~', '<div class="works-mitra-wrap" id="karya-mitra" hidden>', $html, 1);
         }
+    } elseif ($activeServices !== [] && strpos($html, '<div class="works">') !== false) {
+        $worksHtml = implode('', array_map($renderWorkCard, $activeServices));
         $html = pbReplace('~(<div class="works">).*?(</div>\s*</section>)~s', static function (array $m) use ($worksHtml): string {
             return $m[1] . $worksHtml . $m[2];
         }, $html, 1);
@@ -249,6 +271,8 @@ function pbApplyServices(string $html, array $data): string
         $listHtml = '';
         foreach ($activeServices as $svc) {
             $id = $svc['id'];
+            $role = pbNormalizeServiceRole((string)($svc['role'] ?? 'unit'), $id);
+            $roleLabel = pbServiceRoleLabel($role);
             $img = (string)($data['images'][$id] ?? $svc['image'] ?? '');
             $initial = strtoupper(substr($svc['name'], 0, 1)) ?: 'P';
             $mediaHtml = ($img !== '' && pbIsSafeImage($img))
@@ -257,7 +281,7 @@ function pbApplyServices(string $html, array $data): string
             $targetAttr = !empty($svc['new_tab']) ? ' target="_blank" rel="noopener noreferrer"' : '';
             $listHtml .= '<article class="service">'
                 . $mediaHtml
-                . '<div><h3>' . pbEsc($svc['name']) . '</h3><p>' . pbEsc($svc['description']) . '</p></div>'
+                . '<div><span class="service-role">' . pbEsc($roleLabel) . '</span><h3>' . pbEsc($svc['name']) . '</h3><p>' . pbEsc($svc['description']) . '</p></div>'
                 . '<a href="' . pbEsc($svc['url']) . '"' . $targetAttr . '>' . pbEsc($svc['link_label']) . '</a>'
                 . '</article>';
         }
@@ -291,9 +315,12 @@ function pbApplyServices(string $html, array $data): string
         $pos = 1;
         foreach ($activeServices as $svc) {
             $rawUrl = (string)($svc['url'] ?? '');
+            $role = pbNormalizeServiceRole((string)($svc['role'] ?? 'unit'), (string)($svc['id'] ?? ''));
             if (preg_match('~^https?://~i', $rawUrl) === 1) {
                 $absUrl = $rawUrl;
-                $sameAs[] = $rawUrl;
+                if ($role !== 'mitra') {
+                    $sameAs[] = $rawUrl;
+                }
             } elseif (strpos($rawUrl, '#') === 0) {
                 $absUrl = 'https://pojokberkah.online/#karya';
             } else {

@@ -14,6 +14,7 @@ function pbDefaultServices(): array
         [
             'id' => 'tryout',
             'name' => 'Tryout TKA',
+            'role' => 'unit',
             'url' => 'tryout/',
             'description' => 'Latihan soal TKA online lengkap dengan pembahasan untuk siswa dan guru.',
             'link_label' => 'Lihat Tryout TKA',
@@ -23,19 +24,9 @@ function pbDefaultServices(): array
             'image' => 'https://images.unsplash.com/photo-1434030216411-0b793f4b4173?auto=format&fit=crop&w=960&q=80',
         ],
         [
-            'id' => 'gadai',
-            'name' => 'Gadai BPKB',
-            'url' => 'https://gadai.pojokberkah.online',
-            'description' => 'Simulasi pencairan dana dengan jaminan BPKB di tiga kota.',
-            'link_label' => 'Kunjungi situs',
-            'new_tab' => true,
-            'show_in_hero' => true,
-            'active' => true,
-            'image' => 'https://images.unsplash.com/photo-1492144534655-ae79c964c9d7?auto=format&fit=crop&w=960&q=80',
-        ],
-        [
             'id' => 'kitchen',
             'name' => 'Alfi Kitchen',
+            'role' => 'unit',
             'url' => 'https://kitchen.pojokberkah.online',
             'description' => 'Dessert dan salad buah buatan rumahan, selalu segar.',
             'link_label' => 'Kunjungi situs',
@@ -45,8 +36,33 @@ function pbDefaultServices(): array
             'image' => 'https://images.unsplash.com/photo-1488477181946-6428a0291777?auto=format&fit=crop&w=960&q=80',
         ],
         [
+            'id' => 'parkir',
+            'name' => 'Aplikasi Parkir',
+            'role' => 'aplikasi',
+            'url' => '#kontak',
+            'description' => 'Pencatatan kendaraan, pengelolaan slot, dan laporan harian.',
+            'link_label' => 'Tanya via WhatsApp',
+            'new_tab' => false,
+            'show_in_hero' => true,
+            'active' => true,
+            'image' => 'https://images.unsplash.com/photo-1449824903919-6a436d8f2099?auto=format&fit=crop&w=960&q=80',
+        ],
+        [
+            'id' => 'gadai',
+            'name' => 'Gadai BPKB',
+            'role' => 'mitra',
+            'url' => 'https://gadai.pojokberkah.online',
+            'description' => 'Simulasi pencairan dana dengan jaminan BPKB di tiga kota.',
+            'link_label' => 'Kunjungi situs',
+            'new_tab' => true,
+            'show_in_hero' => false,
+            'active' => true,
+            'image' => 'https://images.unsplash.com/photo-1492144534655-ae79c964c9d7?auto=format&fit=crop&w=960&q=80',
+        ],
+        [
             'id' => 'momabread',
             'name' => 'Moma Bread',
+            'role' => 'mitra',
             'url' => 'https://momabread.web.id',
             'description' => 'Roti lembut rasa rumahan, dipanggang setiap hari untuk sarapan hingga hantaran.',
             'link_label' => 'Kunjungi situs',
@@ -58,6 +74,7 @@ function pbDefaultServices(): array
         [
             'id' => 'tigafarm',
             'name' => 'Tiga Farm',
+            'role' => 'mitra',
             'url' => 'https://www.tigafarm.web.id',
             'description' => 'Telur segar berkualitas langsung dari kandang, mudah dipesan lewat WhatsApp.',
             'link_label' => 'Kunjungi situs',
@@ -66,18 +83,31 @@ function pbDefaultServices(): array
             'active' => true,
             'image' => '',
         ],
-        [
-            'id' => 'parkir',
-            'name' => 'Aplikasi Parkir',
-            'url' => '#kontak',
-            'description' => 'Pencatatan kendaraan, pengelolaan slot, dan laporan harian.',
-            'link_label' => 'Tanya via WhatsApp',
-            'new_tab' => false,
-            'show_in_hero' => false,
-            'active' => true,
-            'image' => 'https://images.unsplash.com/photo-1449824903919-6a436d8f2099?auto=format&fit=crop&w=960&q=80',
-        ],
     ];
+}
+
+function pbNormalizeServiceRole(string $role, string $fallbackId = ''): string
+{
+    $role = strtolower(trim($role));
+    if (in_array($role, ['unit', 'aplikasi', 'mitra'], true)) {
+        return $role;
+    }
+    if (in_array($fallbackId, ['gadai', 'momabread', 'tigafarm'], true)) {
+        return 'mitra';
+    }
+    if ($fallbackId === 'parkir') {
+        return 'aplikasi';
+    }
+    return 'unit';
+}
+
+function pbServiceRoleLabel(string $role): string
+{
+    return match (pbNormalizeServiceRole($role)) {
+        'aplikasi' => 'Aplikasi Kami',
+        'mitra' => 'Website Mitra',
+        default => 'Unit Usaha',
+    };
 }
 
 function pbNormalizeServiceLink(string $value): ?string
@@ -136,6 +166,7 @@ function pbLoadServices(array $settings): array
             $clean[] = [
                 'id' => $id,
                 'name' => $name,
+                'role' => pbNormalizeServiceRole((string)($row['role'] ?? ''), $id),
                 'url' => $url,
                 'description' => trim((string)($row['description'] ?? '')),
                 'link_label' => trim((string)($row['link_label'] ?? '')) ?: 'Kunjungi situs',

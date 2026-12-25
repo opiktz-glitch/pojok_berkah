@@ -18,6 +18,7 @@ require_once __DIR__ . '/lib/security.php';
 require_once __DIR__ . '/lib/normalize.php';
 require_once __DIR__ . '/lib/storage.php';
 require_once __DIR__ . '/lib/services.php';
+require_once __DIR__ . '/lib/migrations.php';
 require_once __DIR__ . '/actions/login.php';
 require_once __DIR__ . '/actions/save.php';
 require_once __DIR__ . '/actions/save_service.php';
@@ -25,6 +26,7 @@ require_once __DIR__ . '/actions/upload.php';
 require_once __DIR__ . '/actions/save_faq.php';
 require_once __DIR__ . '/actions/save_artikel.php';
 require_once __DIR__ . '/actions/import_artikel.php';
+require_once __DIR__ . '/actions/backup_migrasi.php';
 
 if (empty($_SESSION['csrf_token'])) {
     $_SESSION['csrf_token'] = bin2hex(random_bytes(16));
@@ -48,6 +50,7 @@ $settings = handleSaveFaq($settings, $storagePath, $csrf, $isAuthenticated, $fla
 $settings = handleImportArtikel($settings, $csrf, $isAuthenticated, $flash);
 $settings = handleSaveArtikel($settings, $storagePath, $csrf, $isAuthenticated, $flash);
 $settings = handleDeleteArtikel($settings, $storagePath, $csrf, $isAuthenticated, $flash);
+$settings = handleBackupMigrasi($settings, $storagePath, $csrf, $isAuthenticated, $flash);
 
 $logout = handleLogout($isAuthenticated, $csrf);
 if ($logout) {
@@ -155,7 +158,7 @@ foreach ($imageSlots as $slot => $label) {
 }
 
 // Tab aktif ditentukan server lewat ?tab= (tanpa JavaScript).
-$validTabs = ['whatsapp', 'logo', 'faq', 'artikel', 'password', 'layanan', 'gambar'];
+$validTabs = ['whatsapp', 'logo', 'faq', 'artikel', 'password', 'layanan', 'gambar', 'backup'];
 $activeTab = 'whatsapp';
 if (isset($_GET['tab']) && is_string($_GET['tab']) && in_array($_GET['tab'], $validTabs, true)) {
     $activeTab = $_GET['tab'];
@@ -175,6 +178,8 @@ if (($_SERVER['REQUEST_METHOD'] ?? '') === 'POST') {
         $activeTab = 'statistik';
     } elseif (in_array($postAction, ['add_service', 'save_services_list', 'move_service_up', 'move_service_down', 'delete_service'], true)) {
         $activeTab = 'layanan';
+    } elseif (in_array($postAction, ['download_backup', 'restore_backup', 'run_migrations'], true)) {
+        $activeTab = 'backup';
     } elseif ($postAction === 'upload_image' || $postAction === 'remove_image') {
         $slot = $_POST['image_slot'] ?? '';
         $activeTab = ($slot === 'logo') ? 'logo' : 'gambar';
@@ -318,7 +323,7 @@ if (is_string($flash) && $flash !== '') {
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Sora:wght@600;700;800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="<?= $adminUrlPrefix ?>assets/css/design-tokens.css?v=20261212-5">
 <link rel="stylesheet" href="<?= $adminUrlPrefix ?>assets/css/components.css?v=20261225-2">
-<link rel="stylesheet" href="<?= $adminUrlPrefix ?>assets/css/admin.css?v=20261225-16">
+<link rel="stylesheet" href="<?= $adminUrlPrefix ?>assets/css/admin.css?v=20261225-18">
 <style>
 @media(max-width:420px){.wrap{width:min(100% - 28px,1040px)}.top nav{font-size:.84rem}.panel{padding:18px}}
 </style>
@@ -376,6 +381,7 @@ if (is_string($flash) && $flash !== '') {
       <a id="tab-link-password" href="<?= $adminUrlPrefix ?>admin.php?tab=password" data-tab="password" aria-controls="tab-password"<?= $activeTab === 'password' ? ' aria-current="page"' : '' ?> class="tab-link<?= $activeTab === 'password' ? ' tab-active' : '' ?>">Password</a>
       <a id="tab-link-layanan" href="<?= $adminUrlPrefix ?>admin.php?tab=layanan" data-tab="layanan" aria-controls="tab-layanan"<?= $activeTab === 'layanan' ? ' aria-current="page"' : '' ?> class="tab-link<?= $activeTab === 'layanan' ? ' tab-active' : '' ?>">Layanan</a>
       <a id="tab-link-gambar" href="<?= $adminUrlPrefix ?>admin.php?tab=gambar" data-tab="gambar" aria-controls="tab-gambar"<?= $activeTab === 'gambar' ? ' aria-current="page"' : '' ?> class="tab-link<?= $activeTab === 'gambar' ? ' tab-active' : '' ?>">Gambar</a>
+      <a id="tab-link-backup" href="<?= $adminUrlPrefix ?>admin.php?tab=backup" data-tab="backup" aria-controls="tab-backup"<?= $activeTab === 'backup' ? ' aria-current="page"' : '' ?> class="tab-link<?= $activeTab === 'backup' ? ' tab-active' : '' ?>">Backup &amp; Migrasi</a>
     </nav>
 
     <div class="tab-panels">
@@ -405,6 +411,10 @@ if (is_string($flash) && $flash !== '') {
 
       <section id="tab-gambar" class="tab-panel<?= $activeTab === 'gambar' ? ' tab-active' : '' ?>" aria-labelledby="tab-link-gambar">
         <div><?php include __DIR__ . '/views/tab-gambar.php'; ?></div>
+      </section>
+
+      <section id="tab-backup" class="tab-panel<?= $activeTab === 'backup' ? ' tab-active' : '' ?>" aria-labelledby="tab-link-backup">
+        <div><?php include __DIR__ . '/views/tab-backup.php'; ?></div>
       </section>
     </div>
 

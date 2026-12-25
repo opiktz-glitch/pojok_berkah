@@ -1,4 +1,5 @@
 /data/storage.php
+/data/backups/*
 /data/uploads/*
 !/data/uploads/index.php
 # Local asset generator, not part of the deployed site

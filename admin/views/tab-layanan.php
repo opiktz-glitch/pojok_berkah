@@ -25,6 +25,14 @@
                     <label for="new-service-link-label">Teks tombol tautan</label>
                     <input id="new-service-link-label" name="new_service_link_label" type="text" maxlength="60" value="Kunjungi situs">
                 </div>
+                <div>
+                    <label for="new-service-role">Kategori peran</label>
+                    <select id="new-service-role" name="new_service_role">
+                        <option value="unit">Unit Usaha (milik Pojok Berkah)</option>
+                        <option value="aplikasi">Aplikasi Kami (buatan Pojok Berkah)</option>
+                        <option value="mitra">Website Mitra (usaha teman/klien)</option>
+                    </select>
+                </div>
             </div>
             <div class="service-checks">
                 <label class="service-check"><input type="checkbox" name="new_service_new_tab" value="1" checked> Buka di tab baru</label>
@@ -50,12 +58,11 @@
                                 <span class="service-item-url"><?= escapeHtml($svc['url']) ?></span>
                             </span>
                             <span class="service-item-badges">
+                                <span class="service-pill"><?= escapeHtml(pbServiceRoleLabel($svc['role'] ?? 'unit')) ?></span>
                                 <?php if (!$svc['active']): ?>
                                     <span class="service-pill service-pill--off">Nonaktif</span>
                                 <?php elseif ($svc['show_in_hero']): ?>
                                     <span class="service-pill service-pill--hero">Akses langsung</span>
-                                <?php else: ?>
-                                    <span class="service-pill">Karya</span>
                                 <?php endif; ?>
                             </span>
                         </summary>
@@ -76,6 +83,15 @@
                                 <div>
                                     <label for="svc-label-<?= escapeHtml($sid) ?>">Teks tombol</label>
                                     <input id="svc-label-<?= escapeHtml($sid) ?>" name="services[<?= escapeHtml($sid) ?>][link_label]" type="text" maxlength="60" value="<?= escapeHtml($svc['link_label']) ?>">
+                                </div>
+                                <div>
+                                    <label for="svc-role-<?= escapeHtml($sid) ?>">Kategori peran</label>
+                                    <?php $svcRole = $svc['role'] ?? 'unit'; ?>
+                                    <select id="svc-role-<?= escapeHtml($sid) ?>" name="services[<?= escapeHtml($sid) ?>][role]">
+                                        <option value="unit"<?= $svcRole === 'unit' ? ' selected' : '' ?>>Unit Usaha (milik Pojok Berkah)</option>
+                                        <option value="aplikasi"<?= $svcRole === 'aplikasi' ? ' selected' : '' ?>>Aplikasi Kami (buatan Pojok Berkah)</option>
+                                        <option value="mitra"<?= $svcRole === 'mitra' ? ' selected' : '' ?>>Website Mitra (usaha teman/klien)</option>
+                                    </select>
                                 </div>
                             </div>
                             <div class="service-checks">

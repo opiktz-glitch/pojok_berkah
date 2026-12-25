@@ -132,6 +132,9 @@ footer small{display:block;margin-top:22px;max-width:72ch}
     .nav-toggle,.btn-ghost{background:rgba(255,255,255,.06)}
   .about-short,.val,.step,.work,.contact,.hero-ledger{background:var(--card)}
   .trustbar svg{stroke:#67E8F9}
+  .work-role{color:#67E8F9;background:rgba(103,232,249,.12)}
+  .work-role--aplikasi{color:#93C5FD;background:rgba(147,197,253,.14)}
+  .work-role--mitra{color:#CBD5E1;background:rgba(203,213,225,.12)}
   .step::before{color:#67E8F9;background:rgba(103,232,249,.12);border-color:rgba(103,232,249,.30)}
   .faq summary::after{color:#67E8F9}
   .faq details[open]{border-color:rgba(103,232,249,.50)}
@@ -206,6 +209,11 @@ footer small{display:block;margin-top:22px;max-width:72ch}
 .work-img img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
 .work-img img[hidden]{display:none}
 .work-body{display:flex;flex-direction:column;flex:1;padding:20px}
+.work-role{align-self:flex-start;display:inline-flex;padding:3px 10px;border-radius:999px;font-size:.78rem;font-weight:600;color:var(--teal);background:rgba(var(--color-teal-rgb),.10);margin-bottom:10px}
+.work-role--aplikasi{color:var(--blue);background:rgba(var(--color-blue-rgb),.10)}
+.work-role--mitra{color:var(--muted);background:rgba(16,32,58,.06)}
+.works-mitra-wrap{margin-top:46px}
+.works-group-title{font-family:var(--display);font-weight:700;font-size:clamp(1.25rem,2.4vw,1.6rem);line-height:1.2;letter-spacing:-.01em}
 .work-body h3{font-family:var(--display);font-weight:700;font-size:1.08rem}
 .work-body p{flex:1;margin-top:8px;color:var(--muted);font-size:.92rem}
 .work-body .card-link{margin-top:14px}
