@@ -318,7 +318,7 @@ if (is_string($flash) && $flash !== '') {
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Sora:wght@600;700;800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="<?= $adminUrlPrefix ?>assets/css/design-tokens.css?v=20261212-5">
 <link rel="stylesheet" href="<?= $adminUrlPrefix ?>assets/css/components.css?v=20261225-2">
-<link rel="stylesheet" href="<?= $adminUrlPrefix ?>assets/css/admin.css?v=20261225-9">
+<link rel="stylesheet" href="<?= $adminUrlPrefix ?>assets/css/admin.css?v=20261225-10">
 <style>
 @media(max-width:420px){.wrap{width:min(100% - 28px,1040px)}.top nav{font-size:.84rem}.panel{padding:18px}}
 </style>
@@ -472,6 +472,19 @@ if (is_string($flash) && $flash !== '') {
   });
 
   // ── Pratinjau gambar saat file dipilih ──
+  // ── Pemilih file Bahasa Indonesia & pratinjau gambar ──
+  var allFileInputs = document.querySelectorAll('input[type="file"]');
+  allFileInputs.forEach(function (input) {
+    var picker = input.closest('.file-picker');
+    var nameEl = picker ? picker.querySelector('.file-picker-name') : null;
+    if (!nameEl) return;
+    var emptyText = nameEl.getAttribute('data-empty') || 'Belum ada file dipilih';
+    input.addEventListener('change', function () {
+      var f = this.files && this.files[0];
+      nameEl.textContent = f ? f.name : emptyText;
+    });
+  });
+
   var fileInputs = document.querySelectorAll('input[type="file"][accept*="image/"]');
   var generatedErrorId = 0;
 
@@ -495,7 +508,8 @@ if (is_string($flash) && $flash !== '') {
       errorEl.className = 'field-error file-error';
       errorEl.setAttribute('role', 'alert');
       errorEl.hidden = true;
-      input.insertAdjacentElement('afterend', errorEl);
+      var anchorEl = input.closest('.file-picker') || input;
+      anchorEl.insertAdjacentElement('afterend', errorEl);
       if (!errorId) errorId = 'file-error-' + (++generatedErrorId);
       errorEl.id = errorId;
     }
@@ -504,6 +518,11 @@ if (is_string($flash) && $flash !== '') {
       errorEl.textContent = message;
       errorEl.hidden = !message;
       input.setAttribute('aria-invalid', message ? 'true' : 'false');
+      if (message) {
+        var picker = input.closest('.file-picker');
+        var nameEl = picker ? picker.querySelector('.file-picker-name') : null;
+        if (nameEl) nameEl.textContent = nameEl.getAttribute('data-empty') || 'Belum ada file dipilih';
+      }
       if (message && preview) {
         var previewBox = preview.closest('.article-image-preview');
         var imageCard = input.closest('.image-card') || input.closest('.logo-card');

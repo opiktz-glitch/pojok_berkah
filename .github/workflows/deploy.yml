@@ -67,6 +67,7 @@ jobs:
             **/.vscode/**
             .clineignore
             .gitignore
+            AGENTS.md
             README.md
             docs/**
             graphify-out/**
