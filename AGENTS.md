@@ -74,3 +74,4 @@ Guidance for AI coding agents and contributors working on **Pojok Berkah** (`poj
   '@ | C:\xampp\php\php.exe
   ```
 - **Deployment check:** Verify `.github/workflows/deploy.yml` `exclude` list still excludes dev/local-only files if adding new tooling directories.
+- **Graphify updates:** Whenever the user asks to update Graphify ("update graphify" / "perbarui graphify"), execute the `/graphify --update` incremental update workflow (following `.agents/skills/graphify/references/update.md` and preserving `graphify-out/.graphify_build.json` excludes) instead of a full rebuild.
