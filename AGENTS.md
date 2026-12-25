@@ -41,6 +41,7 @@ Guidance for AI coding agents and contributors working on **Pojok Berkah** (`poj
    - Websites/units and the hero `Akses langsung` list (`hero-ledger-list`) are data-driven via `pbLoadServices($settings)` in `admin/lib/services.php`.
    - Do NOT hardcode service slots (`service_names`, `service_urls`, etc.) in views or renderers. Keep `pbLoadServices()` backward-compatible with legacy keys in `data/storage.php`.
    - `admin/actions/upload.php` (`pbAllowedImageSlots`) and `admin/views/tab-gambar.php` derive upload slots dynamically from `pbLoadServices()`.
+   - In `admin/lib/public_render.php` (`declare(strict_types=1)`), every call to `pbReplace()` MUST pass a `callable` as its second argument (never a plain `string`), so `TypeError` cannot trigger a silent fallback to raw HTML.
 
 3. **Admin Form & Submit-Button Behavior:**
    - Forms using `<button type="submit" name="action" value="...">` rely on `admin/index.php`'s submit listener copying `btn.name`/`btn.value` to a hidden input and deferring `disabled` via `setTimeout(..., 0)`. Never disable a submitter button synchronously inside a `submit` handler, or `$_POST['action']` will be dropped.
@@ -69,9 +70,11 @@ Guidance for AI coding agents and contributors working on **Pojok Berkah** (`poj
   <?php
   define('POJOK_BERKAH_BOOTSTRAPPED', true);
   require 'admin/lib/public_render.php';
-  $out = pbRenderPublicPage(file_get_contents('index.html'), []);
-  echo 'bytes=' . strlen($out) . ' works=' . substr_count($out, '<article class="work reveal">') . PHP_EOL;
+  $status = null;
+  $out = pbRenderPublicPage(file_get_contents('index.html'), [], $status);
+  echo 'status=' . $status . ' bytes=' . strlen($out) . ' works=' . substr_count($out, '<article class="work reveal">') . PHP_EOL;
   '@ | C:\xampp\php\php.exe
   ```
+  Always verify `$status === 'ok'` (no silent fallback) and test edge cases (e.g., empty optional groups and legacy `data/storage.php` items with custom IDs lacking new fields).
 - **Deployment check:** Verify `.github/workflows/deploy.yml` `exclude` list still excludes dev/local-only files if adding new tooling directories.
 - **Graphify updates:** Whenever the user asks to update Graphify ("update graphify" / "perbarui graphify"), execute the `/graphify --update` incremental update workflow (following `.agents/skills/graphify/references/update.md` and preserving `graphify-out/.graphify_build.json` excludes) instead of a full rebuild.
