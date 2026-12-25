@@ -283,6 +283,58 @@ function pbApplyServices(string $html, array $data): string
             return $value === '' ? $m[0] : $m[1] . pbEsc($value) . $m[5];
         }, $html);
     }
+
+    // Sinkronkan JSON-LD Organization.sameAs & ItemList karya di index.html
+    if ($activeServices !== []) {
+        $sameAs = [];
+        $itemList = [];
+        $pos = 1;
+        foreach ($activeServices as $svc) {
+            $rawUrl = (string)($svc['url'] ?? '');
+            if (preg_match('~^https?://~i', $rawUrl) === 1) {
+                $absUrl = $rawUrl;
+                $sameAs[] = $rawUrl;
+            } elseif (strpos($rawUrl, '#') === 0) {
+                $absUrl = 'https://pojokberkah.online/#karya';
+            } else {
+                $absUrl = 'https://pojokberkah.online/' . ltrim($rawUrl, '/');
+            }
+            $itemList[] = [
+                '@type' => 'ListItem',
+                'position' => $pos++,
+                'item' => [
+                    '@type' => 'CreativeWork',
+                    'name' => $svc['name'],
+                    'description' => $svc['description'],
+                    'url' => $absUrl,
+                    'creator' => [
+                        '@type' => 'Organization',
+                        'name' => 'Pojok Berkah',
+                        'url' => 'https://pojokberkah.online/',
+                    ],
+                ],
+            ];
+        }
+        $sameAsJson = json_encode(array_values(array_unique($sameAs)), JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE | JSON_HEX_TAG | JSON_HEX_AMP | JSON_HEX_APOS | JSON_HEX_QUOT);
+        if (is_string($sameAsJson)) {
+            $html = pbReplace('~(<script type="application/ld\+json">\{"@context":"https://schema\.org","@type":"Organization",.*?"sameAs":)\[[^\]]*\](.*?</script>)~s', static function (array $m) use ($sameAsJson): string {
+                return $m[1] . $sameAsJson . $m[2];
+            }, $html, 1);
+        }
+        $worksSchema = [
+            '@context' => 'https://schema.org',
+            '@type' => 'ItemList',
+            'name' => 'Karya dan produk Pojok Berkah',
+            'itemListElement' => $itemList,
+        ];
+        $worksJson = json_encode($worksSchema, JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE | JSON_HEX_TAG | JSON_HEX_AMP | JSON_HEX_APOS | JSON_HEX_QUOT);
+        if (is_string($worksJson)) {
+            $html = pbReplace('~<script type="application/ld\+json">\{"@context":"https://schema\.org","@type":"ItemList","name":"Karya dan produk Pojok Berkah",.*?</script>~s', static function () use ($worksJson): string {
+                return '<script type="application/ld+json">' . $worksJson . '</script>';
+            }, $html, 1);
+        }
+    }
+
     return $html;
 }
 
