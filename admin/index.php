@@ -155,7 +155,7 @@ foreach ($imageSlots as $slot => $label) {
 }
 
 // Tab aktif ditentukan server lewat ?tab= (tanpa JavaScript).
-$validTabs = ['whatsapp', 'logo', 'faq', 'artikel', 'password', 'layanan', 'statistik', 'gambar'];
+$validTabs = ['whatsapp', 'logo', 'faq', 'artikel', 'password', 'layanan', 'gambar'];
 $activeTab = 'whatsapp';
 if (isset($_GET['tab']) && is_string($_GET['tab']) && in_array($_GET['tab'], $validTabs, true)) {
     $activeTab = $_GET['tab'];
@@ -365,9 +365,8 @@ if (is_string($flash) && $flash !== '') {
       <a id="tab-link-faq" href="<?= $adminUrlPrefix ?>admin.php?tab=faq" data-tab="faq" aria-controls="tab-faq"<?= $activeTab === 'faq' ? ' aria-current="page"' : '' ?> class="tab-link<?= $activeTab === 'faq' ? ' tab-active' : '' ?>">FAQ</a>
       <a id="tab-link-artikel" href="<?= $adminUrlPrefix ?>admin.php?tab=artikel" data-tab="artikel" aria-controls="tab-artikel"<?= $activeTab === 'artikel' ? ' aria-current="page"' : '' ?> class="tab-link<?= $activeTab === 'artikel' ? ' tab-active' : '' ?>">Artikel</a>
       <a id="tab-link-password" href="<?= $adminUrlPrefix ?>admin.php?tab=password" data-tab="password" aria-controls="tab-password"<?= $activeTab === 'password' ? ' aria-current="page"' : '' ?> class="tab-link tab-archive<?= $activeTab === 'password' ? ' tab-active' : '' ?>">Password</a>
-      <a id="tab-link-layanan" href="<?= $adminUrlPrefix ?>admin.php?tab=layanan" data-tab="layanan" aria-controls="tab-layanan"<?= $activeTab === 'layanan' ? ' aria-current="page"' : '' ?> class="tab-link tab-archive<?= $activeTab === 'layanan' ? ' tab-active' : '' ?>">Layanan</a>
-      <a id="tab-link-statistik" href="<?= $adminUrlPrefix ?>admin.php?tab=statistik" data-tab="statistik" aria-controls="tab-statistik"<?= $activeTab === 'statistik' ? ' aria-current="page"' : '' ?> class="tab-link tab-archive<?= $activeTab === 'statistik' ? ' tab-active' : '' ?>">Statistik</a>
-      <a id="tab-link-gambar" href="<?= $adminUrlPrefix ?>admin.php?tab=gambar" data-tab="gambar" aria-controls="tab-gambar"<?= $activeTab === 'gambar' ? ' aria-current="page"' : '' ?> class="tab-link tab-archive<?= $activeTab === 'gambar' ? ' tab-active' : '' ?>">Gambar arsip</a>
+      <a id="tab-link-layanan" href="<?= $adminUrlPrefix ?>admin.php?tab=layanan" data-tab="layanan" aria-controls="tab-layanan"<?= $activeTab === 'layanan' ? ' aria-current="page"' : '' ?> class="tab-link<?= $activeTab === 'layanan' ? ' tab-active' : '' ?>">Layanan</a>
+      <a id="tab-link-gambar" href="<?= $adminUrlPrefix ?>admin.php?tab=gambar" data-tab="gambar" aria-controls="tab-gambar"<?= $activeTab === 'gambar' ? ' aria-current="page"' : '' ?> class="tab-link<?= $activeTab === 'gambar' ? ' tab-active' : '' ?>">Gambar</a>
     </nav>
 
     <div class="tab-panels">
@@ -391,15 +390,11 @@ if (is_string($flash) && $flash !== '') {
         <div><?php include __DIR__ . '/views/tab-password.php'; ?></div>
       </section>
 
-      <section id="tab-layanan" class="tab-panel tab-archive<?= $activeTab === 'layanan' ? ' tab-active' : '' ?>" aria-labelledby="tab-link-layanan">
+      <section id="tab-layanan" class="tab-panel<?= $activeTab === 'layanan' ? ' tab-active' : '' ?>" aria-labelledby="tab-link-layanan">
         <div><?php include __DIR__ . '/views/tab-layanan.php'; ?></div>
       </section>
 
-      <section id="tab-statistik" class="tab-panel tab-archive<?= $activeTab === 'statistik' ? ' tab-active' : '' ?>" aria-labelledby="tab-link-statistik">
-        <div><?php include __DIR__ . '/views/tab-statistik.php'; ?></div>
-      </section>
-
-      <section id="tab-gambar" class="tab-panel tab-archive<?= $activeTab === 'gambar' ? ' tab-active' : '' ?>" aria-labelledby="tab-link-gambar">
+      <section id="tab-gambar" class="tab-panel<?= $activeTab === 'gambar' ? ' tab-active' : '' ?>" aria-labelledby="tab-link-gambar">
         <div><?php include __DIR__ . '/views/tab-gambar.php'; ?></div>
       </section>
     </div>
