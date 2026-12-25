@@ -117,10 +117,11 @@ foreach ($rawStats as $slot => $row) {
     }
 }
 $faqItems = $settings['faq'] ?? [
-    ['question' => 'Apa itu Pojok Berkah?', 'answer' => 'Pojok Berkah adalah ruang tumbuh untuk belajar dan usaha. Kami mengelola beberapa inisiatif melalui unit-unit khusus dengan standar yang sama.'],
-    ['question' => 'Bagaimana cara menghubungi admin?', 'answer' => 'Hubungi kami melalui tombol WhatsApp di halaman ini atau email admin@pojokberkah.online.'],
-    ['question' => 'Apakah saya perlu membuat akun untuk melihat informasi?', 'answer' => 'Tidak. Informasi di halaman ini dapat dibaca langsung tanpa membuat akun.'],
-    ['question' => 'Di mana saya bisa membaca informasi resmi?', 'answer' => 'Lihat halaman Tentang Kami, Kebijakan Privasi, serta Syarat dan Ketentuan yang tertaut di footer.'],
+    ['question' => 'Apa itu Pojok Berkah dan unit usaha apa saja yang dikelola?', 'answer' => 'Pojok Berkah adalah ruang tumbuh untuk belajar dan usaha. Kami mengelola langsung Tryout TKA dan Alfi Kitchen, mengembangkan Aplikasi Parkir, serta membantu membangun website dan sistem digital untuk mitra usaha.'],
+    ['question' => 'Apakah website mitra seperti Gadai BPKB, Moma Bread, dan Tiga Farm dikelola Pojok Berkah?', 'answer' => 'Tidak. Operasional usaha tersebut dikelola sepenuhnya oleh masing-masing pemiliknya; Pojok Berkah berperan membangun website dan sistem onlinenya.'],
+    ['question' => 'Bisakah saya memesan pembuatan website atau aplikasi untuk usaha saya?', 'answer' => 'Bisa. Kami mengerjakan website profil usaha atau katalog, sistem web, aplikasi desktop atau kasir offline, hingga integrasi order WhatsApp dan pembayaran online. Konsultasi awal gratis lewat WhatsApp admin.'],
+    ['question' => 'Bagaimana alur pengerjaan dan estimasi waktunya?', 'answer' => 'Dimulai dari diskusi kebutuhan dan estimasi biaya, rancangan tampilan, pengerjaan bertahap dengan tautan uji coba, hingga rilis dan pendampingan. Waktu pengerjaan menyesuaikan skala sistem, dari hitungan hari untuk web profil hingga beberapa minggu untuk aplikasi khusus.'],
+    ['question' => 'Bagaimana cara menghubungi admin Pojok Berkah?', 'answer' => 'Anda bisa langsung menghubungi admin lewat tombol WhatsApp di halaman ini atau email ke admin@pojokberkah.online.'],
 ];
 if (!is_array($faqItems)) {
     $faqItems = [];
