@@ -257,7 +257,9 @@ function pbApplyServices(string $html, array $data): string
         }, $html, 1);
 
         if ($mitraServices === []) {
-            $html = pbReplace('~<div class="works-mitra-wrap" id="karya-mitra">~', '<div class="works-mitra-wrap" id="karya-mitra" hidden>', $html, 1);
+            $html = pbReplace('~<div class="works-mitra-wrap" id="karya-mitra">~', static function (): string {
+                return '<div class="works-mitra-wrap" id="karya-mitra" hidden>';
+            }, $html, 1);
         }
     } elseif ($activeServices !== [] && strpos($html, '<div class="works">') !== false) {
         $worksHtml = implode('', array_map($renderWorkCard, $activeServices));

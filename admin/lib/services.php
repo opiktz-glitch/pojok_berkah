@@ -86,16 +86,23 @@ function pbDefaultServices(): array
     ];
 }
 
-function pbNormalizeServiceRole(string $role, string $fallbackId = ''): string
+function pbNormalizeServiceRole(string $role, string $fallbackId = '', string $fallbackUrl = ''): string
 {
     $role = strtolower(trim($role));
     if (in_array($role, ['unit', 'aplikasi', 'mitra'], true)) {
         return $role;
     }
-    if (in_array($fallbackId, ['gadai', 'momabread', 'tigafarm'], true)) {
+    $idLower = strtolower($fallbackId);
+    $urlLower = strtolower($fallbackUrl);
+    if (
+        in_array($idLower, ['gadai', 'gadaibpkb', 'momabread', 'tigafarm'], true)
+        || strpos($urlLower, 'gadai.') !== false
+        || strpos($urlLower, 'momabread.web.id') !== false
+        || strpos($urlLower, 'tigafarm.web.id') !== false
+    ) {
         return 'mitra';
     }
-    if ($fallbackId === 'parkir') {
+    if ($idLower === 'parkir' || strpos($idLower, 'parkir') !== false) {
         return 'aplikasi';
     }
     return 'unit';
@@ -166,7 +173,7 @@ function pbLoadServices(array $settings): array
             $clean[] = [
                 'id' => $id,
                 'name' => $name,
-                'role' => pbNormalizeServiceRole((string)($row['role'] ?? ''), $id),
+                'role' => pbNormalizeServiceRole((string)($row['role'] ?? ''), $id, $url),
                 'url' => $url,
                 'description' => trim((string)($row['description'] ?? '')),
                 'link_label' => trim((string)($row['link_label'] ?? '')) ?: 'Kunjungi situs',
