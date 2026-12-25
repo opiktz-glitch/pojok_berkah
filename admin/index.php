@@ -317,8 +317,8 @@ if (is_string($flash) && $flash !== '') {
 <link rel="apple-touch-icon" sizes="180x180" href="<?= $adminUrlPrefix ?>assets/icons/apple-touch-icon.png">
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Sora:wght@600;700;800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="<?= $adminUrlPrefix ?>assets/css/design-tokens.css?v=20261212-5">
-<link rel="stylesheet" href="<?= $adminUrlPrefix ?>assets/css/admin.css?v=20261225-2">
 <link rel="stylesheet" href="<?= $adminUrlPrefix ?>assets/css/components.css?v=20261225-1">
+<link rel="stylesheet" href="<?= $adminUrlPrefix ?>assets/css/admin.css?v=20261225-3">
 <style>
 @media(max-width:420px){.wrap{width:min(100% - 28px,1040px)}.top nav{font-size:.84rem}.panel{padding:18px}}
 </style>
@@ -327,11 +327,20 @@ if (is_string($flash) && $flash !== '') {
 <header>
   <div class="wrap top">
     <a class="brand" href="<?= $adminUrlPrefix ?>index.html"><?php if ($imageSources['logo'] !== ''): ?><img class="brand-image" src="<?= escapeHtml($imageSources['logo']) ?>" alt=""><?php else: ?><span class="mark">P</span><?php endif; ?>Pojok Berkah <span style="font-family:var(--body);font-size:.78rem;font-weight:500;color:var(--muted)">/ CMS</span></a>
-    <nav aria-label="Navigasi"><a href="<?= $adminUrlPrefix ?>index.html">Lihat situs</a><a href="<?= $adminUrlPrefix ?>tentang-kami.html">Tentang kami</a></nav>
+    <nav aria-label="Navigasi">
+      <a href="<?= $adminUrlPrefix ?>index.html">Lihat situs</a>
+      <a href="<?= $adminUrlPrefix ?>tentang-kami.html">Tentang kami</a>
+      <?php if ($isAuthenticated): ?>
+        <form method="post" class="header-logout-form">
+          <input type="hidden" name="csrf" value="<?= escapeHtml($csrf) ?>">
+          <input type="hidden" name="action" value="logout">
+          <button type="submit" class="btn btn-secondary header-logout-btn">Keluar</button>
+        </form>
+      <?php endif; ?>
+    </nav>
   </div>
 </header>
 <main class="wrap">
-  <span class="kicker">Pengaturan situs</span>
   <h1>Pengaturan situs</h1>
   <p class="lead">Kelola nomor WhatsApp, logo, FAQ, dan artikel situs. Pengaturan layanan serta gambar juga tersedia untuk halaman Karya, Tentang Kami, dan subdomain.</p>
 
@@ -364,7 +373,7 @@ if (is_string($flash) && $flash !== '') {
       <a id="tab-link-logo" href="<?= $adminUrlPrefix ?>admin.php?tab=logo" data-tab="logo" aria-controls="tab-logo"<?= $activeTab === 'logo' ? ' aria-current="page"' : '' ?> class="tab-link<?= $activeTab === 'logo' ? ' tab-active' : '' ?>">Logo</a>
       <a id="tab-link-faq" href="<?= $adminUrlPrefix ?>admin.php?tab=faq" data-tab="faq" aria-controls="tab-faq"<?= $activeTab === 'faq' ? ' aria-current="page"' : '' ?> class="tab-link<?= $activeTab === 'faq' ? ' tab-active' : '' ?>">FAQ</a>
       <a id="tab-link-artikel" href="<?= $adminUrlPrefix ?>admin.php?tab=artikel" data-tab="artikel" aria-controls="tab-artikel"<?= $activeTab === 'artikel' ? ' aria-current="page"' : '' ?> class="tab-link<?= $activeTab === 'artikel' ? ' tab-active' : '' ?>">Artikel</a>
-      <a id="tab-link-password" href="<?= $adminUrlPrefix ?>admin.php?tab=password" data-tab="password" aria-controls="tab-password"<?= $activeTab === 'password' ? ' aria-current="page"' : '' ?> class="tab-link tab-archive<?= $activeTab === 'password' ? ' tab-active' : '' ?>">Password</a>
+      <a id="tab-link-password" href="<?= $adminUrlPrefix ?>admin.php?tab=password" data-tab="password" aria-controls="tab-password"<?= $activeTab === 'password' ? ' aria-current="page"' : '' ?> class="tab-link<?= $activeTab === 'password' ? ' tab-active' : '' ?>">Password</a>
       <a id="tab-link-layanan" href="<?= $adminUrlPrefix ?>admin.php?tab=layanan" data-tab="layanan" aria-controls="tab-layanan"<?= $activeTab === 'layanan' ? ' aria-current="page"' : '' ?> class="tab-link<?= $activeTab === 'layanan' ? ' tab-active' : '' ?>">Layanan</a>
       <a id="tab-link-gambar" href="<?= $adminUrlPrefix ?>admin.php?tab=gambar" data-tab="gambar" aria-controls="tab-gambar"<?= $activeTab === 'gambar' ? ' aria-current="page"' : '' ?> class="tab-link<?= $activeTab === 'gambar' ? ' tab-active' : '' ?>">Gambar</a>
     </nav>
@@ -386,7 +395,7 @@ if (is_string($flash) && $flash !== '') {
         <div><?php include __DIR__ . '/views/tab-artikel.php'; ?></div>
       </section>
 
-      <section id="tab-password" class="tab-panel tab-archive<?= $activeTab === 'password' ? ' tab-active' : '' ?>" aria-labelledby="tab-link-password">
+      <section id="tab-password" class="tab-panel<?= $activeTab === 'password' ? ' tab-active' : '' ?>" aria-labelledby="tab-link-password">
         <div><?php include __DIR__ . '/views/tab-password.php'; ?></div>
       </section>
 

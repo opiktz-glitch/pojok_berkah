@@ -1,5 +1,5 @@
 <div>
-    <h2>Pertanyaan umum <span class="badge badge-live">Dipakai landing</span></h2>
+    <h2>Pertanyaan umum</h2>
     <p class="form-copy">Edit isi, hapus item, atau tambahkan pertanyaan baru. Perubahan tampil di bagian Tanya jawab beranda. Gunakan bahasa umum korporat, bukan nama produk.</p>
     <form method="post" id="faq-form">
         <input type="hidden" name="csrf" value="<?= escapeHtml($csrf) ?>">

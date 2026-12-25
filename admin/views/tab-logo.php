@@ -1,11 +1,12 @@
 <div>
-    <h2>Logo situs <span class="badge badge-live">Dipakai landing</span></h2>
+    <h2>Logo situs</h2>
     <p class="form-copy">Logo tampil di header dan favicon beranda. Format JPEG, PNG, atau WebP, maksimal 5 MB. PNG transparan disarankan.</p>
     <div class="logo-card">
         <div>
             <img class="image-logo-preview"<?php if ($imageSources['logo'] !== ''): ?> src="<?= escapeHtml($imageSources['logo']) ?>"<?php endif; ?> alt="Pratinjau logo situs"<?= $imageSources['logo'] === '' ? ' hidden' : '' ?>>
             <div class="image-placeholder" role="img" aria-label="Monogram logo bawaan"<?= $imageSources['logo'] !== '' ? ' hidden' : '' ?>><span class="mark">P</span></div>
-            <p class="image-status"><?= strpos($imageSources['logo'], 'admin.php?image=') === 0 ? 'Gambar kustom aktif' : 'Monogram bawaan aktif' ?></p>
+            <?php $isCustomLogo = strpos($imageSources['logo'], 'data/uploads/') !== false || strpos($imageSources['logo'], 'admin.php?image=') === 0; ?>
+            <p class="image-status"><?= $isCustomLogo ? 'Gambar kustom aktif' : 'Monogram bawaan aktif' ?></p>
         </div>
         <form method="post" enctype="multipart/form-data">
             <input type="hidden" name="csrf" value="<?= escapeHtml($csrf) ?>">
