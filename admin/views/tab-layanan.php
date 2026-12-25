@@ -31,6 +31,8 @@
                 <input id="service-url-gadai" name="service_urls[gadai]" type="url" maxlength="2048" value="<?= escapeHtml($serviceUrls['gadai']) ?>" required>
                 <label for="service-url-kitchen"><?= escapeHtml($serviceNames['kitchen']) ?></label>
                 <input id="service-url-kitchen" name="service_urls[kitchen]" type="url" maxlength="2048" value="<?= escapeHtml($serviceUrls['kitchen']) ?>" required>
+                <label for="service-url-parkir"><?= escapeHtml($serviceNames['parkir']) ?></label>
+                <input id="service-url-parkir" name="service_urls[parkir]" type="url" maxlength="2048" value="<?= escapeHtml($serviceUrls['parkir']) ?>" required>
                 <div class="actions"><button type="submit" class="btn btn-primary btn-save" data-loading-text="Menyimpan...">Simpan URL</button></div>
             </form>
         </div>
