@@ -45,14 +45,15 @@ if (!preg_match('~^data:image/(?:jpeg|png|webp);base64,[A-Za-z0-9+/=]+$~', $view
   </div>
 
   <?php if ($editing === null): ?>
-    <form method="post" enctype="multipart/form-data" class="article-file-box field">
+    <form method="post" enctype="multipart/form-data" class="article-file-box">
       <input type="hidden" name="csrf" value="<?= escapeHtml($csrf) ?>">
       <input type="hidden" name="action" value="import_artikel">
-      <label for="article-file">Ambil isi dari file <span class="hint-inline">(opsional)</span>
+      <label for="article-file">Ambil isi dari file <span class="hint-inline">(opsional)</span></label>
+      <div class="article-file-row">
         <input id="article-file" name="artikel_file" type="file" accept=".html,.htm,.md,.markdown,.txt,text/html,text/plain,text/markdown" required>
-      </label>
-      <p class="field-hint">Format HTML, MD, atau TXT · Maksimal 2 MB. Isi file dibaca di server lalu dimasukkan ke formulir di bawah; belum tersimpan sebelum kamu menekan "Simpan artikel".</p>
-      <div class="actions"><button type="submit" class="btn btn-secondary">Isi formulir dari file</button></div>
+        <button type="submit" class="btn btn-secondary">Isi formulir dari file</button>
+      </div>
+      <p class="field-hint">Format HTML, MD, atau TXT, maksimal 2 MB. Isi file dibaca di server lalu dimasukkan ke formulir di bawah sebelum disimpan.</p>
     </form>
   <?php endif; ?>
 
