@@ -317,7 +317,7 @@ if (is_string($flash) && $flash !== '') {
 <link rel="apple-touch-icon" sizes="180x180" href="<?= $adminUrlPrefix ?>assets/icons/apple-touch-icon.png">
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Sora:wght@600;700;800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="<?= $adminUrlPrefix ?>assets/css/design-tokens.css?v=20261212-5">
-<link rel="stylesheet" href="<?= $adminUrlPrefix ?>assets/css/admin.css?v=20261225-1">
+<link rel="stylesheet" href="<?= $adminUrlPrefix ?>assets/css/admin.css?v=20261225-2">
 <link rel="stylesheet" href="<?= $adminUrlPrefix ?>assets/css/components.css?v=20261212-6">
 <style>
 @media(max-width:420px){.wrap{width:min(100% - 28px,1040px)}.top nav{font-size:.84rem}.panel{padding:18px}}
