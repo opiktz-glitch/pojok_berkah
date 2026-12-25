@@ -67,21 +67,21 @@ if (!preg_match('~^data:image/(?:jpeg|png|webp);base64,[A-Za-z0-9+/=]+$~', $view
     <input type="hidden" name="artikel_editing_slug" value="<?= escapeHtml($editingSlugVal) ?>">
     <div class="field">
       <label for="artikel-title">Judul artikel</label>
-      <input type="text" id="artikel-title" name="artikel_title" value="<?= escapeHtml($editing['title'] ?? ($draft['title'] ?? '')) ?>" minlength="5" maxlength="120" required placeholder="Contoh: Mengenal Sistem Parkir Kamera Otomatis">
+      <input type="text" id="artikel-title" name="artikel_title" value="<?= escapeHtml($editing['title'] ?? ($draft['title'] ?? '')) ?>" minlength="5" maxlength="120" required>
     </div>
     <div class="field">
       <label for="artikel-slug">Slug URL <span class="hint-inline">(boleh dikosongkan, dibuat otomatis dari judul)</span></label>
-      <input type="text" id="artikel-slug" name="artikel_slug" value="<?= escapeHtml($editingSlugVal) ?>" maxlength="60" pattern="[a-z0-9]+(?:-[a-z0-9]+)*" placeholder="parkir-kamera-otomatis">
+      <input type="text" id="artikel-slug" name="artikel_slug" value="<?= escapeHtml($editingSlugVal) ?>" maxlength="60" pattern="[a-z0-9]+(?:-[a-z0-9]+)*">
       <span class="field-hint">Huruf kecil, angka, dan tanda hubung.</span>
     </div>
     <div class="field">
       <label for="artikel-excerpt">Ringkasan</label>
-      <textarea id="artikel-excerpt" name="artikel_excerpt" minlength="20" maxlength="320" required rows="3" placeholder="Ringkasan singkat untuk daftar artikel dan hasil pencarian."><?= escapeHtml($editing['excerpt'] ?? ($draft['excerpt'] ?? '')) ?></textarea>
+      <textarea id="artikel-excerpt" name="artikel_excerpt" minlength="20" maxlength="320" required rows="3"><?= escapeHtml($editing['excerpt'] ?? ($draft['excerpt'] ?? '')) ?></textarea>
       <span class="field-hint">20–320 karakter.</span>
     </div>
     <div class="field">
       <label for="artikel-content">Isi artikel</label>
-      <textarea id="artikel-content" name="artikel_content" minlength="100" maxlength="30000" required rows="14" placeholder="Tulis artikel di sini. Pisahkan paragraf dengan baris kosong."><?= escapeHtml($editing['content'] ?? ($draft['content'] ?? '')) ?></textarea>
+      <textarea id="artikel-content" name="artikel_content" minlength="100" maxlength="30000" required rows="14"><?= escapeHtml($editing['content'] ?? ($draft['content'] ?? '')) ?></textarea>
       <span class="field-hint">Teks biasa, 100–30.000 karakter. Baris baru akan dipertahankan di halaman artikel.</span>
     </div>
     <div class="article-image-field field">
@@ -93,7 +93,7 @@ if (!preg_match('~^data:image/(?:jpeg|png|webp);base64,[A-Za-z0-9+/=]+$~', $view
       </div>
       <span class="field-hint" id="artikel-image-hint">JPG, PNG, atau WebP, maksimal 2 MB. Rasio lanskap sekitar 1200 × 630 px disarankan.</span>
       <label for="artikel-image-alt">Teks alternatif gambar</label>
-      <input type="text" id="artikel-image-alt" name="artikel_image_alt" maxlength="180" value="<?= escapeHtml($editing['image_alt'] ?? '') ?>" placeholder="Contoh: Kamera di gerbang masuk area parkir">
+      <input type="text" id="artikel-image-alt" name="artikel_image_alt" maxlength="180" value="<?= escapeHtml($editing['image_alt'] ?? '') ?>">
       <span class="field-hint">Jelaskan isi gambar secara singkat untuk pembaca dan teknologi bantu.</span>
       <?php if ($editingImage !== ''): ?>
         <label class="article-remove-image"><input type="checkbox" name="artikel_remove_image" value="1"> Hapus gambar utama saat menyimpan</label>

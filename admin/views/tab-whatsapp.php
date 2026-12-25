@@ -6,7 +6,7 @@
             <input type="hidden" name="csrf" value="<?= escapeHtml($csrf) ?>">
             <input type="hidden" name="action" value="save">
             <label for="wa_number">Nomor WhatsApp</label>
-            <input id="wa_number" name="wa_number" type="tel" inputmode="tel" value="<?= escapeHtml($waNumber) ?>" placeholder="6281234567890" required>
+            <input id="wa_number" name="wa_number" type="tel" inputmode="tel" value="<?= escapeHtml($waNumber) ?>" required>
             <p class="hint">Contoh: 6281234567890 atau 081234567890</p>
             <div class="actions"><button type="submit" class="btn btn-primary btn-save" data-loading-text="Menyimpan...">Simpan nomor</button></div>
         </form>

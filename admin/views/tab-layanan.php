@@ -10,15 +10,16 @@
             <div class="service-grid-2">
                 <div>
                     <label for="new-service-name">Nama unit / website</label>
-                    <input id="new-service-name" name="new_service_name" type="text" maxlength="100" placeholder="Contoh: Moma Bread" required>
+                    <input id="new-service-name" name="new_service_name" type="text" maxlength="100" required>
                 </div>
                 <div>
                     <label for="new-service-url">URL atau path internal</label>
-                    <input id="new-service-url" name="new_service_url" type="text" maxlength="2048" placeholder="https://contoh.web.id atau tryout/" required>
+                    <input id="new-service-url" name="new_service_url" type="text" maxlength="2048" required>
+                    <span class="field-hint">Awali dengan https:// atau path internal seperti tryout/.</span>
                 </div>
                 <div>
                     <label for="new-service-description">Deskripsi singkat</label>
-                    <textarea id="new-service-description" name="new_service_description" maxlength="500" rows="2" placeholder="Ringkasan singkat layanan atau produk" required></textarea>
+                    <textarea id="new-service-description" name="new_service_description" maxlength="500" rows="2" required></textarea>
                 </div>
                 <div>
                     <label for="new-service-link-label">Teks tombol tautan</label>
