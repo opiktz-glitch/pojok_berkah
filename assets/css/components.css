@@ -333,7 +333,7 @@
 .field__input,
 .field__textarea,
 .field__select,
-.field input:not([type="checkbox"]):not([type="radio"]),
+.field input:not([type="file"]):not([type="checkbox"]):not([type="radio"]),
 .field textarea,
 .field select {
   display: block;
@@ -362,7 +362,7 @@
 .field__input:focus,
 .field__textarea:focus,
 .field__select:focus,
-.field input:not([type="checkbox"]):not([type="radio"]):focus,
+.field input:not([type="file"]):not([type="checkbox"]):not([type="radio"]):focus,
 .field textarea:focus,
 .field select:focus {
   outline: none;
