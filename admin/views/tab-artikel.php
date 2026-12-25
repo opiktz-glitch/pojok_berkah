@@ -25,13 +25,13 @@ $viewingImage = (string)($viewing['image'] ?? '');
 if (!preg_match('~^data:image/(?:jpeg|png|webp);base64,[A-Za-z0-9+/=]+$~', $viewingImage)) { $viewingImage = ''; }
 ?>
 <div class="panel-head">
-  <h2>Artikel <span class="badge-live">Pengelolaan artikel</span></h2>
-  <p class="muted">Tulis artikel langsung atau ambil isi dari file HTML, Markdown, atau teks. File dibaca di server lalu dimasukkan ke formulir agar bisa ditinjau sebelum disimpan.</p>
+  <h2>Artikel</h2>
+  <p class="form-copy">Tulis artikel langsung atau ambil isi dari file HTML, Markdown, atau teks. File dibaca di server lalu dimasukkan ke formulir agar bisa ditinjau sebelum disimpan.</p>
 </div>
 
 <?php if ($viewing !== null): ?>
   <section class="article-preview-card card" aria-labelledby="article-preview-title">
-    <div class="article-preview-head"><div><span class="hint">Pratinjau artikel · <?= escapeHtml(($viewing['status'] ?? 'draft') === 'published' ? 'Published' : 'Draft') ?></span><h3 id="article-preview-title"><?= escapeHtml($viewing['title'] ?? '') ?></h3></div><a class="btn btn-secondary" href="<?= $adminUrlPrefix ?>admin.php?tab=artikel">Tutup pratinjau</a></div>
+    <div class="article-preview-head"><div><span class="hint">Pratinjau artikel (<?= escapeHtml(($viewing['status'] ?? 'draft') === 'published' ? 'Published' : 'Draft') ?>)</span><h3 id="article-preview-title"><?= escapeHtml($viewing['title'] ?? '') ?></h3></div><a class="btn btn-secondary" href="<?= $adminUrlPrefix ?>admin.php?tab=artikel">Tutup pratinjau</a></div>
     <p class="article-preview-excerpt"><?= escapeHtml($viewing['excerpt'] ?? '') ?></p>
     <?php if ($viewingImage !== ''): ?><img class="article-preview-cover" src="<?= escapeHtml($viewingImage) ?>" alt="<?= escapeHtml($viewing['image_alt'] ?? '') ?>"><?php endif; ?>
     <div class="article-preview-content"><?= escapeHtml($viewing['content'] ?? '') ?></div>
