@@ -227,9 +227,23 @@ function pbApplyServices(string $html, array $data): string
         $roleLabel = pbServiceRoleLabel($role);
         $initial = strtoupper(substr($svc['name'], 0, 1)) ?: 'P';
         $img = (string)($data['images'][$id] ?? $svc['image'] ?? '');
-        $imgTag = $img !== '' && pbIsSafeImage($img)
-            ? '<img src="' . pbEsc($img) . '" alt="' . pbEsc($svc['name']) . '" width="640" height="400" decoding="async" loading="lazy">'
-            : '<img data-image-slot="' . pbEsc($id) . '" alt="' . pbEsc($svc['name']) . '" width="640" height="400" decoding="async" hidden loading="lazy">';
+        $hasImg = $img !== '' && pbIsSafeImage($img);
+        $previewId = 'preview-' . $id;
+        if ($hasImg) {
+            $imgTag = '<button type="button" class="work-zoom" popovertarget="' . pbEsc($previewId) . '" aria-label="Perbesar gambar ' . pbEsc($svc['name']) . '">'
+                . '<img src="' . pbEsc($img) . '" alt="' . pbEsc($svc['name']) . '" width="640" height="400" decoding="async" loading="lazy">'
+                . '<span class="work-zoom-hint" aria-hidden="true">Perbesar</span>'
+                . '</button>'
+                . '<div id="' . pbEsc($previewId) . '" class="img-lightbox" popover="auto">'
+                . '<div class="img-lightbox-head">'
+                . '<strong>' . pbEsc($svc['name']) . '</strong>'
+                . '<button type="button" class="img-lightbox-close" popovertarget="' . pbEsc($previewId) . '" popovertargetaction="hide" aria-label="Tutup preview">&times;</button>'
+                . '</div>'
+                . '<img src="' . pbEsc($img) . '" alt="' . pbEsc($svc['name']) . '" loading="lazy" decoding="async">'
+                . '</div>';
+        } else {
+            $imgTag = '<img data-image-slot="' . pbEsc($id) . '" alt="' . pbEsc($svc['name']) . '" width="640" height="400" decoding="async" hidden loading="lazy">';
+        }
         $targetAttr = !empty($svc['new_tab']) ? ' target="_blank" rel="noopener noreferrer"' : '';
         return '<article class="work reveal">'
             . '<div class="work-img"><span aria-hidden="true">' . pbEsc($initial) . '</span>' . $imgTag . '</div>'
