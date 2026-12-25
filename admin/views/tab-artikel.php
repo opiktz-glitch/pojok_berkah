@@ -53,7 +53,7 @@ if (!preg_match('~^data:image/(?:jpeg|png|webp);base64,[A-Za-z0-9+/=]+$~', $view
         <div class="file-picker">
           <input id="article-file" class="sr-only" name="artikel_file" type="file" accept=".html,.htm,.md,.markdown,.txt,text/html,text/plain,text/markdown" required>
           <label for="article-file" class="file-picker-btn">Pilih file</label>
-          <span class="file-picker-name" data-empty="Belum ada file dipilih">Belum ada file dipilih</span>
+          <span class="file-picker-name"></span>
         </div>
         <button type="submit" class="btn btn-secondary">Isi formulir dari file</button>
       </div>
@@ -89,7 +89,7 @@ if (!preg_match('~^data:image/(?:jpeg|png|webp);base64,[A-Za-z0-9+/=]+$~', $view
       <div class="file-picker">
         <input type="file" class="sr-only" id="artikel-image" name="artikel_image" accept="image/jpeg,image/png,image/webp,.jpg,.jpeg,.png,.webp" data-max-size="2" aria-describedby="artikel-image-hint">
         <label for="artikel-image" class="file-picker-btn">Pilih gambar</label>
-        <span class="file-picker-name" data-empty="Belum ada gambar dipilih">Belum ada gambar dipilih</span>
+        <span class="file-picker-name"></span>
       </div>
       <span class="field-hint" id="artikel-image-hint">JPG, PNG, atau WebP, maksimal 2 MB. Rasio lanskap sekitar 1200 × 630 px disarankan.</span>
       <label for="artikel-image-alt">Teks alternatif gambar</label>

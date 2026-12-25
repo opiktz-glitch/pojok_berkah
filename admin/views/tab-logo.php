@@ -15,7 +15,7 @@
             <div class="file-picker">
                 <input id="image-logo" class="sr-only" type="file" name="service_image" accept="image/jpeg,image/png,image/webp" data-max-size="5">
                 <label for="image-logo" class="file-picker-btn">Pilih gambar</label>
-                <span class="file-picker-name" data-empty="Belum ada gambar dipilih">Belum ada gambar dipilih</span>
+                <span class="file-picker-name"></span>
             </div>
             <div class="image-actions">
                 <button type="submit" name="action" value="upload_image" class="btn btn-primary btn-save" data-loading-text="Mengunggah...">Unggah gambar</button>

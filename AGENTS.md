@@ -48,7 +48,7 @@ Guidance for AI coding agents and contributors working on **Pojok Berkah** (`poj
 4. **CSS Cascade & 30-Day Cache:**
    - In `admin/index.php`, `components.css` is loaded **before** `admin.css` so `admin.css` has final precedence for admin styles — still check both files when styling shared classes (`.tabs`, `.tab-panel`, `.btn`, `.flash`).
    - `components.css` styles `.field input:not([type="file"]):not([type="checkbox"]):not([type="radio"])` (high specificity `0,4,1`). When styling admin file/checkbox/radio inputs in `admin.css`, always include `.field input[type="file"]` and preserve the bordered white box style around file inputs across all tabs.
-   - All admin UI buttons and controls MUST be in Indonesian (never expose browser-native `"Choose File"` / `"No file chosen"` text). Wrap every `<input type="file" class="sr-only">` inside `.file-picker` with `<label class="file-picker-btn">` (`Pilih file` / `Pilih gambar`) and `<span class="file-picker-name" data-empty="...">`.
+   - All admin UI buttons and controls MUST be in Indonesian (never expose browser-native `"Choose File"` / `"No file chosen"` text). Wrap every `<input type="file" class="sr-only">` inside `.file-picker` with `<label class="file-picker-btn">` (`Pilih file` / `Pilih gambar`) and `<span class="file-picker-name"></span>` (empty until a file is selected).
    - `.htaccess` sets `Cache-Control: public, max-age=2592000` on static assets, and Cloudflare caches CSS/images (`cf-cache-status: HIT`). **Always bump `?v=YYYYMMDD-N`** in HTML/PHP `<link>` tags whenever modifying any `.css` file.
 
 5. **Frontend Design Standards:**
