@@ -60,14 +60,15 @@ tryout/                       Landing, bantuan, dan draf legal produk Tryout TKA
 admin.php                     Wrapper CMS
 admin/
   index.php                   Router, handler, dan render CMS
-  actions/                    Handler login, upload, FAQ, artikel, dan layanan
-  lib/                        Keamanan, normalisasi, storage, dan public rendering
-  views/                      Tampilan tab CMS
+  actions/                    Handler login, upload, FAQ, artikel, layanan, dan backup/migrasi
+  lib/                        Keamanan, normalisasi, storage, services, migrations, dan public rendering
+  views/                      Tampilan tab CMS (termasuk tab-layanan dan tab-backup)
 assets/
   css/                        CSS publik dan admin
-  icons/                      Favicon dan touch icon
-  img/                        Gambar publik
+  icons/                      Favicon SVG dan touch icon
+  img/                        Gambar publik dan aset logo SVG
 data/
+  backups/                    Cadangan otomatis lokal (privat, diabaikan Git)
   storage.example.php         Template konfigurasi
   storage.php                 Konfigurasi aktif, privat, dan tidak boleh di-commit
 docs/
@@ -108,14 +109,12 @@ defined('POJOK_BERKAH_BOOTSTRAPPED') || exit;
 return [
     'wa_number' => '6287724039666',
     'password_hash' => '$2y$10$...',
+    'schema_version' => 'v2',
+    'migration_log' => [],
+    'services' => [], // daftar unit usaha, aplikasi, dan website mitra (dengan field role)
     'faq' => [],
     'articles' => [],
     'images' => [],
-    'service_urls' => [],
-    'service_names' => [],
-    'service_descriptions' => [],
-    'service_tags' => [],
-    'stats' => [],
 ];
 ```
 
@@ -134,14 +133,13 @@ CMS dapat diakses melalui `admin.php`. Tab dipilih dengan query string `?tab=...
 ### Konten Aktif
 
 - **WhatsApp:** nomor tujuan WhatsApp; angka awalan `0` dinormalisasi menjadi `62`.
-- **Logo:** upload JPG, PNG, atau WEBP maksimal 5 MB.
+- **Logo:** upload JPG, PNG, atau WEBP maksimal 5 MB (menimpa logo SVG bawaan bila diisi).
 - **FAQ:** maksimal 20 pertanyaan dengan batas panjang pertanyaan dan jawaban.
 - **Artikel:** judul, slug, ringkasan, konten, cover, alt text, dan status `draft` atau `published`.
+- **Layanan:** kelola unit usaha (`unit`), aplikasi (`aplikasi`), website mitra (`mitra`), urutan, dan tampilan kotak *Akses langsung* di hero.
+- **Gambar:** unggah gambar kustom per layanan yang aktif.
+- **Backup & Migrasi:** ekspor backup `.zip`/`.json`, restore dengan auto-backup ke `data/backups/`, dan jalankan migrasi skema berversi (`v1`–`v2`).
 - **Password:** mengganti password administrator.
-
-### Konten Arsip
-
-Tab `layanan`, `statistik`, dan `gambar` dipertahankan sebagai fitur arsip. Konten tersebut tidak boleh diasumsikan aktif di landing tanpa integrasi rendering yang jelas.
 
 ### Impor dan Artikel
 

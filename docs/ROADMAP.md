@@ -34,8 +34,8 @@ Daftar pertimbangan fitur untuk iterasi berikutnya:
 ### 3.2 Analitik Sederhana & Privacy-Friendly
 - **Zero-Cookie Analytics:** Menghitung jumlah tayangan halaman publik tanpa menggunakan cookie pelacak pihak ketiga atau JavaScript klien (misal: pencatatan hit sederhana di server dengan hashing IP).
 
-### 3.3 Pencadangan & Pemulihan Otomatis
-- **Tombol Backup Data CMS:** Menambahkan aksi di panel admin untuk mengunduh arsip zip atau salinan `data/storage.php` langsung dari dashboard.
+### 3.3 Pencadangan & Pemulihan Otomatis — ✅ SELESAI
+- **Tab Backup & Migrasi (`admin.php?tab=backup`):** Ekspor arsip `.zip` (`storage.json` + `data/uploads/`, dengan fallback `.json`), restore aman dengan auto-backup lokal ke `data/backups/`, serta migrasi skema berversi (`v1`–`v2`) langsung dari Admin.
 
 ---
 
