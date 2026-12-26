@@ -22,6 +22,7 @@
 <meta name="twitter:title" content="Tentang Kami | Pojok Berkah">
 <meta name="twitter:description" content="Kenali Pojok Berkah — pengelola Tryout TKA dan Alfi Kitchen, pengembang Aplikasi Parkir, serta pembuat website untuk mitra usaha.">
 <meta name="twitter:image" content="https://pojokberkah.online/assets/img/og-image.jpg">
+<link rel="icon" type="image/svg+xml" href="assets/icons/favicon.svg">
 <link rel="icon" type="image/png" sizes="32x32" href="assets/icons/favicon-32x32.png">
 <link rel="icon" href="assets/icons/favicon.ico" sizes="any">
 <link rel="apple-touch-icon" sizes="180x180" href="assets/icons/apple-touch-icon.png">
@@ -46,6 +47,10 @@ header.bar{position:sticky;top:0;z-index:10;backdrop-filter:blur(14px);-webkit-b
 .logo-tagline{font-family:var(--body);font-size:.72rem;font-weight:500;color:var(--muted);letter-spacing:.01em}
 .brand-image{width:34px;height:34px;flex:0 0 34px;object-fit:contain}
 .brand-image[hidden]{display:none}
+.brand-lockup{display:inline-flex;align-items:center}
+.brand-lockup[hidden]{display:none}
+.brand-lockup img{display:block;height:40px;width:auto}
+footer .brand-lockup img{height:34px;width:auto}
 .mark{width:34px;height:34px;border-radius:10px;display:grid;place-items:center;color:#fff;font-weight:800;background:var(--teal)}
 .nav{display:flex;align-items:center;gap:24px}
 .nav a{text-decoration:none;color:var(--muted);font-weight:500}
@@ -84,6 +89,12 @@ h1{font-size:clamp(2.2rem,4.4vw,3.35rem);line-height:1.08;letter-spacing:-.03em;
 .value:nth-child(3){border-color:var(--amber)}
 .value h3{font-size:1.15rem;margin-bottom:8px}
 .value p{color:var(--muted);font-size:.98rem}
+.brand-story{margin-top:42px;padding:28px 30px;border:1px solid var(--line);border-radius:14px;background:#FAF6EC;display:grid;grid-template-columns:auto 1fr;align-items:center;gap:28px}
+.brand-story-mark{padding:18px 24px;border-radius:10px;background:#fff;border:1px solid var(--line);display:grid;place-items:center}
+.brand-story-mark img{display:block;height:46px;width:auto}
+.brand-story h3{font-size:1.25rem;color:#14664A}
+.brand-story p{margin-top:8px;color:#27374d;max-width:60ch}
+.brand-story blockquote{margin-top:12px;padding-left:14px;border-left:3px solid #E5A823;font-family:var(--display);font-weight:600;color:#14664A}
 .services{padding:70px 0 0}
 .services>p{color:var(--muted);margin-top:12px;max-width:60ch}
 .service-list{margin-top:30px;border-top:1px solid var(--line)}
@@ -108,7 +119,7 @@ footer nav a{text-decoration:none}
 footer nav a:hover{color:var(--ink);text-decoration:underline}
 footer small{display:block;margin-top:18px;max-width:72ch}
 @media(max-width:800px){.hero{grid-template-columns:1fr;gap:32px;padding-top:48px}.photo-grid{grid-template-rows:180px 140px}.nav{gap:14px}.values{gap:18px}.service{grid-template-columns:170px 1fr;gap:18px}.service img{width:170px;height:124px}.service>a{grid-column:2}}
-@media(max-width:560px){.top{align-items:center;padding-top:14px;padding-bottom:12px;flex-direction:row;gap:10px;flex-wrap:wrap}.nav{gap:10px;font-size:.88rem}.nav a:not(.btn-wa):not(.nav-toggle):not([aria-current]){display:none}.nav-toggle{display:inline-flex}.nav{flex-wrap:wrap}.nav .nav-check:checked~a:not(.btn-wa):not(.nav-toggle){display:inline-flex;flex:1 1 100%;padding:10px 4px;border-top:1px solid var(--line)}.nav .btn-wa{min-height:40px;padding:7px 11px}.hero{padding-top:38px}.hero h1{font-size:2.2rem}.photo-grid{grid-template-rows:142px 112px;gap:7px}.intro h2,.section-title{font-size:1.65rem}.values{grid-template-columns:1fr;gap:20px}.services{padding-top:52px}.service{grid-template-columns:1fr;gap:13px}.service img{width:100%;height:190px}.service>a{grid-column:auto}.contact{margin-top:58px;padding:28px 22px;align-items:flex-start;flex-direction:column}.contact h2{font-size:1.4rem}footer nav{gap:8px 16px}}
+@media(max-width:560px){.top{align-items:center;padding-top:14px;padding-bottom:12px;flex-direction:row;gap:10px;flex-wrap:wrap}.nav{gap:10px;font-size:.88rem}.nav a:not(.btn-wa):not(.nav-toggle):not([aria-current]){display:none}.nav-toggle{display:inline-flex}.nav{flex-wrap:wrap}.nav .nav-check:checked~a:not(.btn-wa):not(.nav-toggle){display:inline-flex;flex:1 1 100%;padding:10px 4px;border-top:1px solid var(--line)}.nav .btn-wa{min-height:40px;padding:7px 11px}.hero{padding-top:38px}.hero h1{font-size:2.2rem}.photo-grid{grid-template-rows:142px 112px;gap:7px}.intro h2,.section-title{font-size:1.65rem}.values{grid-template-columns:1fr;gap:20px}.brand-story{grid-template-columns:1fr;gap:18px;padding:22px}.services{padding-top:52px}.service{grid-template-columns:1fr;gap:13px}.service img{width:100%;height:190px}.service>a{grid-column:auto}.contact{margin-top:58px;padding:28px 22px;align-items:flex-start;flex-direction:column}.contact h2{font-size:1.4rem}footer nav{gap:8px 16px}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*:before,*:after{transition:none!important}}
 
 /* sticky WA mobile (konsisten dengan index.html) */
@@ -130,7 +141,7 @@ footer small{display:block;margin-top:18px;max-width:72ch}
 <div class="bg" aria-hidden="true"></div>
 <header class="bar">
   <div class="wrap top">
-    <a class="logo" href="index.html"><span class="mark" data-logo-fallback>P</span><img class="brand-image" data-image-slot="logo" alt="Logo Pojok Berkah" width="34" height="34" decoding="async" hidden><span class="logo-text">Pojok Berkah<span class="logo-tagline">Ruang tumbuh untuk belajar dan usaha</span></span></a>
+    <a class="logo" href="index.html" aria-label="Beranda Pojok Berkah"><span class="brand-lockup" data-logo-fallback><img src="assets/img/logo-pojok-berkah.svg" alt="Pojok Berkah" width="182" height="40" decoding="async"></span><img class="brand-image" data-image-slot="logo" alt="Logo Pojok Berkah" width="34" height="34" decoding="async" hidden></a>
     <nav class="nav" id="main-nav-tentang" aria-label="Menu utama">
 <input type="checkbox" id="nav-check-tentang" class="nav-check" aria-label="Buka menu navigasi">
       <a href="index.html#karya">Unit &amp; Karya</a>
@@ -167,6 +178,14 @@ footer small{display:block;margin-top:18px;max-width:72ch}
       <article class="value"><h3>Mudah ditemukan</h3><p>Informasi layanan dirangkum agar Anda bisa menemukan tujuan tanpa harus berpindah-pindah mencari tautan.</p></article>
       <article class="value"><h3>Informasi yang jelas</h3><p>Setiap layanan punya halaman dan penjelasannya sendiri. Untuk gadai, hasil simulasi tetap berupa estimasi.</p></article>
       <article class="value"><h3>Ada jalur bantuan</h3><p>Jika masih ragu, Anda dapat menghubungi admin melalui WhatsApp untuk diarahkan ke layanan yang sesuai.</p></article>
+    </div>
+    <div class="brand-story">
+      <div class="brand-story-mark"><img src="assets/img/logo-pojok-berkah.svg" alt="Logo Pojok Berkah" width="209" height="46" loading="lazy" decoding="async"></div>
+      <div>
+        <h3>Makna logo Pojok Berkah</h3>
+        <p>Bentuk <strong>pojok (siku)</strong> melambangkan tempat kecil yang mudah disinggahi sekaligus alas yang menopang kepercayaan. <strong>Daun tunas emas</strong> yang tumbuh dari dalamnya melambangkan berkah yang hidup, bertumbuh, dan memberi manfaat.</p>
+        <blockquote>&ldquo;Berawal dari sebuah pojok, tumbuh membawa berkah.&rdquo;</blockquote>
+      </div>
     </div>
   </section>
 
@@ -211,7 +230,7 @@ footer small{display:block;margin-top:18px;max-width:72ch}
 </main>
 <footer class="wrap">
   <div class="footer-row">
-    <strong>Pojok Berkah</strong>
+    <span class="brand-lockup"><img src="assets/img/logo-pojok-berkah.svg" alt="Pojok Berkah" width="154" height="34" loading="lazy" decoding="async"></span>
     <nav aria-label="Tautan footer"><a href="index.html">Beranda</a><a href="tentang-kami.html" aria-current="page">Tentang kami</a><a href="artikel/">Artikel</a><a href="index.html#faq">FAQ</a><a href="kebijakan-privasi.html">Kebijakan Privasi</a><a href="syarat-ketentuan.html">Syarat &amp; Ketentuan</a><a href="mailto:admin@pojokberkah.online">Email admin</a></nav>
   </div>
   <small>Simulasi gadai bersifat estimasi. Pilih lembaga pembiayaan yang terdaftar dan diawasi OJK, dan baca perjanjian dengan teliti sebelum menyetujui.</small>

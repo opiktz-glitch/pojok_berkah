@@ -11,6 +11,10 @@ header{position:sticky;top:0;z-index:5;border-bottom:1px solid var(--line);backg
 .mark{width:34px;height:34px;display:grid;place-items:center;border-radius:9px;color:#fff;background:linear-gradient(135deg,var(--teal),var(--blue))}
 .brand-image{width:34px;height:34px;flex:0 0 34px;object-fit:contain}
 .brand-image[hidden]{display:none}
+.brand-lockup{display:inline-flex;align-items:center}
+.brand-lockup[hidden]{display:none}
+.brand-lockup img{display:block;height:38px;width:auto}
+footer .brand-lockup img{height:32px;width:auto}
 .top nav,.footer-nav{display:flex;flex-wrap:wrap;align-items:center;gap:10px 22px}
 .top nav a,.footer-nav a{color:var(--muted);font-size:.92rem;text-decoration:none}
 .top nav a:hover,.footer-nav a:hover{color:var(--ink);text-decoration:underline}

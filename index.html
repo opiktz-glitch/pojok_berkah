@@ -23,6 +23,7 @@
 <meta name="twitter:title" content="Pojok Berkah | Payung Usaha Belajar, Kuliner, &amp; Pembuatan Aplikasi">
 <meta name="twitter:description" content="Unit usaha Tryout TKA dan Alfi Kitchen, Aplikasi Parkir, serta layanan pembuatan website dan sistem digital untuk mitra usaha.">
 <meta name="twitter:image" content="https://pojokberkah.online/assets/img/og-image.jpg">
+<link rel="icon" type="image/svg+xml" href="assets/icons/favicon.svg">
 <link rel="icon" type="image/png" sizes="32x32" href="assets/icons/favicon-32x32.png">
 <link rel="icon" href="assets/icons/favicon.ico" sizes="any">
 <link rel="apple-touch-icon" sizes="180x180" href="assets/icons/apple-touch-icon.png">
@@ -46,6 +47,7 @@ header.bar{position:sticky;top:0;z-index:10;backdrop-filter:blur(14px);-webkit-b
 .logo{display:flex;align-items:center;gap:10px;text-decoration:none;font-family:var(--display);font-weight:700;font-size:1.15rem}
 .logo-text{display:flex;flex-direction:column;line-height:1.15}.logo-tagline{font-family:var(--body);font-size:.72rem;font-weight:500;color:var(--muted);letter-spacing:.01em}
 .brand-image{width:34px;height:34px;flex:0 0 34px;object-fit:contain}.brand-image[hidden]{display:none}
+.brand-lockup{display:inline-flex;align-items:center}.brand-lockup[hidden]{display:none}.brand-lockup img{display:block;height:40px;width:auto}
 .mark{width:34px;height:34px;border-radius:10px;display:grid;place-items:center;color:#fff;font-weight:800;background:linear-gradient(135deg,var(--teal),var(--blue))}
 .nav{display:flex;align-items:center;gap:26px}.nav a{text-decoration:none;color:var(--muted);font-weight:500}
 .nav a.btn-wa{padding:9px 18px;border-radius:999px;font-weight:600;min-height:44px;display:inline-flex;align-items:center}
@@ -63,14 +65,14 @@ header.bar{position:sticky;top:0;z-index:10;backdrop-filter:blur(14px);-webkit-b
 @media (max-width:860px){.nav a:not(.btn-wa):not(.nav-toggle){display:none}.nav-toggle{display:inline-flex}.hero{padding:56px 20px 60px}.hero-grid{grid-template-columns:1fr;gap:36px}.hero h1{font-size:2.5rem;max-width:none}}
 @media (max-width:480px){.hero h1{font-size:2.2rem}}
 </style>
-<link rel="stylesheet" href="assets/css/landing.css?v=20261226-1">
+<link rel="stylesheet" href="assets/css/landing.css?v=20261226-2">
 <link rel="stylesheet" href="assets/css/effects.css?v=20261212-2"></head>
 <body>
 <div class="bg" aria-hidden="true"></div>
 
 <header class="bar">
   <div class="wrap top">
-    <a class="logo" href="index.html#beranda"><span class="mark" data-logo-fallback>P</span><img class="brand-image" data-image-slot="logo" alt="Logo Pojok Berkah" width="34" height="34" decoding="async" hidden><span class="logo-text">Pojok Berkah<span class="logo-tagline">Ruang tumbuh untuk belajar dan usaha</span></span></a>
+    <a class="logo" href="#beranda" aria-label="Beranda Pojok Berkah"><picture class="brand-lockup" data-logo-fallback><source srcset="assets/img/logo-pojok-berkah-putih.svg" media="(prefers-color-scheme: dark)"><img src="assets/img/logo-pojok-berkah.svg" alt="Pojok Berkah" width="182" height="40" decoding="async"></picture><img class="brand-image" data-image-slot="logo" alt="Logo Pojok Berkah" width="34" height="34" decoding="async" hidden></a>
     <nav class="nav" id="main-nav" aria-label="Menu utama">
 <input type="checkbox" id="nav-check-index" class="nav-check" aria-label="Buka menu navigasi">
       <a href="#karya">Unit &amp; Karya</a>
@@ -308,7 +310,7 @@ header.bar{position:sticky;top:0;z-index:10;backdrop-filter:blur(14px);-webkit-b
 
 <footer class="wrap">
   <div class="cols">
-    <strong>Pojok Berkah</strong>
+    <picture class="brand-lockup"><source srcset="assets/img/logo-pojok-berkah-putih.svg" media="(prefers-color-scheme: dark)"><img src="assets/img/logo-pojok-berkah.svg" alt="Pojok Berkah" width="154" height="34" loading="lazy" decoding="async"></picture>
     <nav aria-label="Tautan footer">
       <a href="#beranda">Beranda</a>
       <a href="tentang-kami.html">Tentang kami</a>

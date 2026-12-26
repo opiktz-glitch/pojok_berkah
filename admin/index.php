@@ -318,13 +318,14 @@ if (is_string($flash) && $flash !== '') {
 <meta name="theme-color" content="#F4F8FC">
 <title>CMS | Pojok Berkah</title>
 <meta name="robots" content="noindex,nofollow,noarchive">
+<link rel="icon" type="image/svg+xml" href="<?= $adminUrlPrefix ?>assets/icons/favicon.svg">
 <link rel="icon" type="image/png" sizes="32x32" href="<?= $adminUrlPrefix ?>assets/icons/favicon-32x32.png">
 <link rel="icon" href="<?= $adminUrlPrefix ?>assets/icons/favicon.ico" sizes="any">
 <link rel="apple-touch-icon" sizes="180x180" href="<?= $adminUrlPrefix ?>assets/icons/apple-touch-icon.png">
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Sora:wght@600;700;800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="<?= $adminUrlPrefix ?>assets/css/design-tokens.css?v=20261212-5">
 <link rel="stylesheet" href="<?= $adminUrlPrefix ?>assets/css/components.css?v=20261225-2">
-<link rel="stylesheet" href="<?= $adminUrlPrefix ?>assets/css/admin.css?v=20261225-18">
+<link rel="stylesheet" href="<?= $adminUrlPrefix ?>assets/css/admin.css?v=20261226-1">
 <style>
 @media(max-width:420px){.wrap{width:min(100% - 28px,1040px)}.top nav{font-size:.84rem}.panel{padding:18px}}
 </style>
@@ -332,7 +333,7 @@ if (is_string($flash) && $flash !== '') {
 <body>
 <header>
   <div class="wrap top">
-    <a class="brand" href="<?= $adminUrlPrefix ?>index.html"><?php if ($imageSources['logo'] !== ''): ?><img class="brand-image" src="<?= escapeHtml($imageSources['logo']) ?>" alt=""><?php else: ?><span class="mark">P</span><?php endif; ?>Pojok Berkah <span style="font-family:var(--body);font-size:.78rem;font-weight:500;color:var(--muted)">/ CMS</span></a>
+    <a class="brand" href="<?= $adminUrlPrefix ?>index.html" aria-label="Beranda Pojok Berkah"><?php if ($imageSources['logo'] !== ''): ?><img class="brand-image" src="<?= escapeHtml($imageSources['logo']) ?>" alt="">Pojok Berkah <?php else: ?><img class="brand-lockup-admin" src="<?= $adminUrlPrefix ?>assets/img/logo-pojok-berkah.svg" alt="Pojok Berkah" width="154" height="34"><?php endif; ?><span style="font-family:var(--body);font-size:.78rem;font-weight:500;color:var(--muted)">/ CMS</span></a>
     <nav aria-label="Navigasi">
       <a href="<?= $adminUrlPrefix ?>index.html">Lihat situs</a>
       <a href="<?= $adminUrlPrefix ?>tentang-kami.html">Tentang kami</a>
