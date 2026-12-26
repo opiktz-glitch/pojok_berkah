@@ -90,7 +90,8 @@ footer nav a:hover{text-decoration:underline}
 
 footer.wrap{margin-top:56px;padding:36px 20px 44px;border-top:1px solid var(--line);color:var(--muted);font-size:.95rem}
 footer .cols{display:flex;flex-wrap:wrap;gap:16px 40px;justify-content:space-between;align-items:center}
-footer strong{color:#14664A;font-family:var(--display)}
+footer strong{color:#14664A;font-family:'Poppins',var(--display);font-weight:700;letter-spacing:-.01em}
+footer strong span{font-weight:500}
 footer nav{display:flex;flex-wrap:wrap;gap:8px 24px}
 footer nav a{text-decoration:none}footer nav a:hover{color:var(--ink);text-decoration:underline}
 footer small{display:block;margin-top:22px;max-width:72ch}
