@@ -10,6 +10,25 @@ Semua perubahan tercatat dalam file ini. Format berdasarkan [Keep a Changelog](h
 - **Draf ketentuan TKA:** Menambahkan halaman draf Syarat & Ketentuan dan Kebijakan Privasi yang diberi `noindex` sampai disetujui. Isi draf diselaraskan dengan implementasi TKA yang diperiksa, dengan hal yang belum terkonfirmasi tetap ditandai.
 - **SEO Tryout:** Menambahkan landing dan panduan ke sitemap dinamis; draf legal tidak dimasukkan.
 
+## [1.2.0] — 25–26 Desember 2026
+
+### Identitas Brand & Logo Baru
+- **Aset SVG Resmi:** Menambahkan `assets/icons/favicon.svg` (ikon tunggal untuk semua tab browser & admin), `assets/img/logo-pojok-berkah.svg`, serta `assets/img/logo-pojok-berkah-putih.svg` (mode gelap di `index.html`) dengan metadata dibersihkan agar ringan.
+- **Wordmark & Filosofi:** Menyelaraskan wordmark `Pojok Berkah` di footer (`#14664A`, Poppins 500/700) dan menambahkan kartu filosofi logo di `tentang-kami.html`.
+
+### Payung Usaha, Pemisahan Peran, & Landing Page
+- **Pemisahan Peran 3+3 (`services[]`):** Menambahkan kolom `role` (`unit`, `aplikasi`, `mitra`) di `admin/lib/services.php`, `tab-layanan.php`, dan `pbApplyServices()` untuk memisahkan *Unit usaha & aplikasi kami* (`Tryout TKA`, `Alfi Kitchen`, `Aplikasi Parkir`) dan *Website mitra yang kami bangun* (`Gadai BPKB`, `Moma Bread`, `Tiga Farm`).
+- **Preview Gambar Zero-JS:** Menambahkan lightbox gambar native HTML `popover` / `popovertarget` di kartu `#karya`.
+- **Struktur, Copy, & Navigasi:** Menghapus `#testimoni` placeholder, memindah `#layanan` dan `#alur` tepat setelah `#karya`, menambahkan CTA WhatsApp spesifik per kartu di `#layanan`, memperkuat `#keunggulan` & `#faq` beserta `FAQPage` JSON-LD, serta menyeragamkan Header (5 menu utama) dan Footer di seluruh halaman publik.
+
+### CMS Admin — Backup, Restore, & Migrasi Berversi (`v1`–`v2`)
+- Menambahkan `admin/lib/migrations.php`, `admin/actions/backup_migrasi.php`, dan `admin/views/tab-backup.php` (`admin.php?tab=backup`) untuk ekspor backup `.zip`/`.json`, restore dengan sanitasi & auto-backup lokal ke `data/backups/`, serta eksekusi migrasi skema berversi (`v1`, `v2`) langsung dari Admin.
+- Menyeragamkan UI Admin berbahasa Indonesia (`.file-picker`, tanpa placeholder teks kosong, konsistensi font & select) dan menambahkan `AGENTS.md`.
+
+### SEO & Halaman Legal
+- Memperbarui `kebijakan-privasi.html` (Cloudflare, CMS, dan batas peran mitra) serta `syarat-ketentuan.html`.
+- Menormalkan semua tautan internal beranda ke `./` (`https://pojokberkah.online/`) dan menambahkan redirect 301 `/index.html` → `/` di `.htaccess`.
+
 ## [1.1.0] — 17–18 Oktober 2026
 
 ### 🚀 Optimasi SEO Komprehensif & Pembersihan Kode
