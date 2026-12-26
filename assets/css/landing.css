@@ -90,7 +90,7 @@ footer nav a:hover{text-decoration:underline}
 
 footer.wrap{margin-top:56px;padding:36px 20px 44px;border-top:1px solid var(--line);color:var(--muted);font-size:.95rem}
 footer .cols{display:flex;flex-wrap:wrap;gap:16px 40px;justify-content:space-between;align-items:center}
-footer strong{color:var(--ink);font-family:var(--display)}
+footer strong{color:#14664A;font-family:var(--display)}
 footer nav{display:flex;flex-wrap:wrap;gap:8px 24px}
 footer nav a{text-decoration:none}footer nav a:hover{color:var(--ink);text-decoration:underline}
 footer small{display:block;margin-top:22px;max-width:72ch}
@@ -140,6 +140,7 @@ footer small{display:block;margin-top:22px;max-width:72ch}
   .faq summary::after{color:#67E8F9}
   .faq details[open]{border-color:rgba(103,232,249,.50)}
   .contact{border-color:rgba(232,236,247,.14)}
+  footer strong{color:#fff}
   .img-lightbox{background:#10192e;color:var(--ink)}
   .img-lightbox-close{background:rgba(255,255,255,.08);color:var(--ink)}
 }

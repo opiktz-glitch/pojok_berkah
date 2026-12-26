@@ -38,7 +38,7 @@ h1{font-size:2.8rem;line-height:1.12;margin-top:10px}
 .button-plain{border:1px solid var(--line);background:#fff}
 footer{padding:22px 0 32px;border-top:1px solid var(--line);color:var(--muted)}
 .footer-row{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap}
-footer strong{font-family:var(--display);color:var(--ink)}
+footer strong{font-family:var(--display);color:#14664A}
 .footer-nav{margin-top:14px}
 footer small{display:block;margin-top:18px;font-size:.82rem}
 .not-found{display:grid;grid-template-columns:1fr .8fr;align-items:center;gap:50px;min-height:390px}
