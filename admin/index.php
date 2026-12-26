@@ -318,7 +318,7 @@ if (is_string($flash) && $flash !== '') {
 <meta name="theme-color" content="#F4F8FC">
 <title>CMS | Pojok Berkah</title>
 <meta name="robots" content="noindex,nofollow,noarchive">
-<link rel="icon" type="image/svg+xml" href="<?= $adminUrlPrefix ?>assets/icons/favicon.svg">
+<link rel="icon" type="image/svg+xml" href="<?= $adminUrlPrefix ?>assets/icons/favicon.svg?v=20261226-1">
 <link rel="icon" type="image/png" sizes="32x32" href="<?= $adminUrlPrefix ?>assets/icons/favicon-32x32.png">
 <link rel="icon" href="<?= $adminUrlPrefix ?>assets/icons/favicon.ico" sizes="any">
 <link rel="apple-touch-icon" sizes="180x180" href="<?= $adminUrlPrefix ?>assets/icons/apple-touch-icon.png">
