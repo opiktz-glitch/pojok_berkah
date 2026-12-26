@@ -88,9 +88,8 @@ footer nav a:hover{text-decoration:underline}
 .contact p{margin-top:10px;color:var(--muted);max-width:44ch}
 .btn-wa2{max-width:100%;white-space:normal}
 
-footer{padding:54px 0 40px;color:var(--muted);font-size:.95rem}
+footer.wrap{margin-top:56px;padding:36px 20px 44px;border-top:1px solid var(--line);color:var(--muted);font-size:.95rem}
 footer .cols{display:flex;flex-wrap:wrap;gap:16px 40px;justify-content:space-between;align-items:center}
-footer .brand-lockup img{height:34px;width:auto}
 footer strong{color:var(--ink);font-family:var(--display)}
 footer nav{display:flex;flex-wrap:wrap;gap:8px 24px}
 footer nav a{text-decoration:none}footer nav a:hover{color:var(--ink);text-decoration:underline}
