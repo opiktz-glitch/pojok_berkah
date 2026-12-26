@@ -331,9 +331,9 @@ if (is_string($flash) && $flash !== '') {
 <body>
 <header>
   <div class="wrap top">
-    <a class="brand" href="<?= $adminUrlPrefix ?>index.html" aria-label="Beranda Pojok Berkah"><?php if ($imageSources['logo'] !== ''): ?><img class="brand-image" src="<?= escapeHtml($imageSources['logo']) ?>" alt="">Pojok Berkah <?php else: ?><img class="brand-lockup-admin" src="<?= $adminUrlPrefix ?>assets/img/logo-pojok-berkah.svg" alt="Pojok Berkah" width="154" height="34"><?php endif; ?><span style="font-family:var(--body);font-size:.78rem;font-weight:500;color:var(--muted)">/ CMS</span></a>
+    <a class="brand" href="<?= $adminUrlPrefix ?: './' ?>" aria-label="Beranda Pojok Berkah"><?php if ($imageSources['logo'] !== ''): ?><img class="brand-image" src="<?= escapeHtml($imageSources['logo']) ?>" alt="">Pojok Berkah <?php else: ?><img class="brand-lockup-admin" src="<?= $adminUrlPrefix ?>assets/img/logo-pojok-berkah.svg" alt="Pojok Berkah" width="154" height="34"><?php endif; ?><span style="font-family:var(--body);font-size:.78rem;font-weight:500;color:var(--muted)">/ CMS</span></a>
     <nav aria-label="Navigasi">
-      <a href="<?= $adminUrlPrefix ?>index.html">Lihat situs</a>
+      <a href="<?= $adminUrlPrefix ?: './' ?>">Lihat situs</a>
       <a href="<?= $adminUrlPrefix ?>tentang-kami.html">Tentang kami</a>
       <?php if ($isAuthenticated): ?>
         <form method="post" class="header-logout-form">
